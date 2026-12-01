@@ -319,6 +319,22 @@ export type ApprovalPolicy = {
     required: boolean;
 };
 
+export type ApproveDeviceLoginRequest = {
+    /**
+     * What the token may do. Leave out for `read` and `build`. `read` is
+     * always included.
+     */
+    abilities?: Array<TokenAbility> | null;
+    /**
+     * Unix time the token stops working. Leave out for 90 days.
+     */
+    expires_at?: number | null;
+    /**
+     * Apps the token may reach. Leave out or empty for every app you reach.
+     */
+    project_ids?: Array<string> | null;
+};
+
 /**
  * The lowest project role that may approve promotions into an environment.
  */
@@ -1513,6 +1529,43 @@ export type CreateSigningIdentityRequest = {
 
 export type DeleteNotificationChannelResponse = {
     deleted: boolean;
+};
+
+/**
+ * A device waiting for a person to approve it, as the approval page shows
+ * it.
+ */
+export type DeviceLoginRequestSummary = {
+    /**
+     * Abilities you may give the token.
+     */
+    available_abilities: Array<TokenAbility>;
+    /**
+     * What asks to sign in. The token is named after it.
+     */
+    client_name: string;
+    created_at: number;
+    expires_at: number;
+    /**
+     * The address the request came from, as the daemon saw it.
+     */
+    requester_ip?: string | null;
+    requester_user_agent?: string | null;
+    /**
+     * The role the token gets: your own.
+     */
+    role: UserRole;
+    status: DeviceLoginStatus;
+    /**
+     * The code, shown as `XXXX-XXXX`.
+     */
+    user_code: string;
+};
+
+export type DeviceLoginStatus = 'pending' | 'approved' | 'denied' | 'consumed' | 'expired';
+
+export type DeviceLoginTokenRequest = {
+    device_code: string;
 };
 
 /**
@@ -4614,6 +4667,41 @@ export type SourceRepository = IntegrationRepository & {
     provider: ScmProvider;
 };
 
+export type StartDeviceLoginRequest = {
+    /**
+     * What asks to sign in, such as "oore CLI on build-box". The API token
+     * is named after it. Shown to the person who approves.
+     */
+    client_name?: string | null;
+};
+
+export type StartDeviceLoginResponse = {
+    /**
+     * Secret the device polls with. Keep it on the device.
+     */
+    device_code: string;
+    /**
+     * Seconds until the codes stop working.
+     */
+    expires_in: number;
+    /**
+     * Seconds to wait between polls.
+     */
+    interval: number;
+    /**
+     * Short code the person confirms in the browser, shown as `XXXX-XXXX`.
+     */
+    user_code: string;
+    /**
+     * Web page where a signed-in person approves the code.
+     */
+    verification_url: string;
+    /**
+     * The same page with the code filled in.
+     */
+    verification_url_complete: string;
+};
+
 /**
  * Where a step sits relative to the platform builds. Android signing and the
  * iOS export seam apply to `build` steps only.
@@ -6265,6 +6353,190 @@ export type GetAuditLogActivityResponses = {
 };
 
 export type GetAuditLogActivityResponse = GetAuditLogActivityResponses[keyof GetAuditLogActivityResponses];
+
+export type GetDeviceLoginData = {
+    body?: never;
+    path: {
+        /**
+         * Code the device shows, with or without the dash
+         */
+        user_code: string;
+    };
+    query?: never;
+    url: '/v1/auth/device/requests/{user_code}';
+};
+
+export type GetDeviceLoginErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+    /**
+     * Signed in with an API token, or not allowed to create tokens
+     */
+    403: ApiError;
+    /**
+     * No such code
+     */
+    404: ApiError;
+};
+
+export type GetDeviceLoginError = GetDeviceLoginErrors[keyof GetDeviceLoginErrors];
+
+export type GetDeviceLoginResponses = {
+    /**
+     * The request
+     */
+    200: DeviceLoginRequestSummary;
+};
+
+export type GetDeviceLoginResponse = GetDeviceLoginResponses[keyof GetDeviceLoginResponses];
+
+export type ApproveDeviceLoginData = {
+    body: ApproveDeviceLoginRequest;
+    path: {
+        /**
+         * Code the device shows, with or without the dash
+         */
+        user_code: string;
+    };
+    query?: never;
+    url: '/v1/auth/device/requests/{user_code}/approve';
+};
+
+export type ApproveDeviceLoginErrors = {
+    /**
+     * Invalid abilities, apps or expiry
+     */
+    400: ApiError;
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+    /**
+     * Signed in with an API token, or asking for more than you have
+     */
+    403: ApiError;
+    /**
+     * No such code
+     */
+    404: ApiError;
+    /**
+     * Already approved, denied or expired
+     */
+    409: ApiError;
+};
+
+export type ApproveDeviceLoginError = ApproveDeviceLoginErrors[keyof ApproveDeviceLoginErrors];
+
+export type ApproveDeviceLoginResponses = {
+    /**
+     * Approved
+     */
+    200: DeviceLoginRequestSummary;
+};
+
+export type ApproveDeviceLoginResponse = ApproveDeviceLoginResponses[keyof ApproveDeviceLoginResponses];
+
+export type DenyDeviceLoginData = {
+    body?: never;
+    path: {
+        /**
+         * Code the device shows, with or without the dash
+         */
+        user_code: string;
+    };
+    query?: never;
+    url: '/v1/auth/device/requests/{user_code}/deny';
+};
+
+export type DenyDeviceLoginErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+    /**
+     * Signed in with an API token
+     */
+    403: ApiError;
+    /**
+     * No such code
+     */
+    404: ApiError;
+    /**
+     * Already approved, denied or expired
+     */
+    409: ApiError;
+};
+
+export type DenyDeviceLoginError = DenyDeviceLoginErrors[keyof DenyDeviceLoginErrors];
+
+export type DenyDeviceLoginResponses = {
+    /**
+     * Denied
+     */
+    200: DeviceLoginRequestSummary;
+};
+
+export type DenyDeviceLoginResponse = DenyDeviceLoginResponses[keyof DenyDeviceLoginResponses];
+
+export type StartDeviceLoginData = {
+    body: StartDeviceLoginRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/auth/device/start';
+};
+
+export type StartDeviceLoginErrors = {
+    /**
+     * Setup is not complete
+     */
+    409: ApiError;
+    /**
+     * Too many sign-in requests
+     */
+    429: ApiError;
+};
+
+export type StartDeviceLoginError = StartDeviceLoginErrors[keyof StartDeviceLoginErrors];
+
+export type StartDeviceLoginResponses = {
+    /**
+     * Codes issued
+     */
+    200: StartDeviceLoginResponse;
+};
+
+export type StartDeviceLoginResponse2 = StartDeviceLoginResponses[keyof StartDeviceLoginResponses];
+
+export type PollDeviceLoginData = {
+    body: DeviceLoginTokenRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/auth/device/token';
+};
+
+export type PollDeviceLoginErrors = {
+    /**
+     * authorization_pending, slow_down, access_denied, expired_token or invalid_device_code
+     */
+    400: ApiError;
+    /**
+     * Too many polls from this address
+     */
+    429: ApiError;
+};
+
+export type PollDeviceLoginError = PollDeviceLoginErrors[keyof PollDeviceLoginErrors];
+
+export type PollDeviceLoginResponses = {
+    /**
+     * Approved: the new API token, shown once
+     */
+    200: CreateApiTokenResponse;
+};
+
+export type PollDeviceLoginResponse = PollDeviceLoginResponses[keyof PollDeviceLoginResponses];
 
 export type LocalLoginData = {
     body: LocalLoginRequest;
