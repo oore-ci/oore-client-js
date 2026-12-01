@@ -2,11 +2,13 @@
 
 import * as v from 'valibot'
 import { vAuditLogCategory } from './v-audit-log-category.js'
+import { vUserKind } from './v-user-kind.js'
 
 export const vAuditLogEntry = v.object({
     action: v.string(),
     actor_email: v.nullish(v.string()),
     actor_id: v.nullish(v.string()),
+    actor_kind: v.nullish(vUserKind),
     actor_name: v.nullish(v.string()),
     build_id: v.nullish(v.string()),
     build_number: v.nullish(v.pipe(v.union([

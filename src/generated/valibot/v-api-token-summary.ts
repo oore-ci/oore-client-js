@@ -22,6 +22,7 @@ export const vApiTokenSummary = v.object({
     id: v.string(),
     is_expired: v.boolean(),
     is_revoked: v.boolean(),
+    issued_by_email: v.nullish(v.string()),
     last_used_at: v.nullish(v.pipe(v.union([
         v.number(),
         v.string(),
@@ -30,5 +31,6 @@ export const vApiTokenSummary = v.object({
     name: v.string(),
     prefix: v.string(),
     project_ids: v.optional(v.array(v.string())),
-    role: vUserRole
+    role: vUserRole,
+    service_account: v.optional(v.boolean())
 });

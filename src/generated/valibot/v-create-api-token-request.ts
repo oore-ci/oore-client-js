@@ -12,5 +12,6 @@ export const vCreateApiTokenRequest = v.object({
     ]), v.transform(x => BigInt(x)), v.minValue(BigInt('-9223372036854775808'), 'Invalid value: Expected int64 to be >= -9223372036854775808'), v.maxValue(BigInt('9223372036854775807'), 'Invalid value: Expected int64 to be <= 9223372036854775807'))),
     name: v.string(),
     project_ids: v.nullish(v.array(v.string())),
-    role: v.string()
+    role: v.string(),
+    service_account_id: v.nullish(v.string())
 });
