@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.49.0](https://github.com/oore-ci/oore-client-js/compare/v0.48.0...v0.49.0) (2026-12-01)
+
+
+### Features
+
+* MCP OAuth consent in the API spec ([#124](https://github.com/oore-ci/oore-client-js/issues/124)) ([bc81b78](https://github.com/oore-ci/oore-client-js/commit/bc81b78673215675a3bf1a5f3337d2d471d691c7))
+
 ## [0.48.0](https://github.com/oore-ci/oore-client-js/compare/v0.47.0...v0.48.0) (2026-12-01)
 
 
