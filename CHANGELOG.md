@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.48.0](https://github.com/oore-ci/oore-client-js/compare/v0.47.0...v0.48.0) (2026-12-01)
+
+
+### Features
+
+* approval requests in the API spec ([#122](https://github.com/oore-ci/oore-client-js/issues/122)) ([1484a94](https://github.com/oore-ci/oore-client-js/commit/1484a945f39ec063a914e00d14fb1fe0a305723d))
+
 ## [0.47.0](https://github.com/oore-ci/oore-client-js/compare/v0.46.0...v0.47.0) (2026-12-01)
 
 
