@@ -412,6 +412,28 @@ export type ApproveDeviceLoginRequest = {
     project_ids?: Array<string> | null;
 };
 
+export type ApproveMcpOAuthRequest = {
+    /**
+     * What the token may do. Leave out for `read` and `build`. `read` is
+     * always included.
+     */
+    abilities?: Array<TokenAbility> | null;
+    /**
+     * Abilities whose calls wait for a person to approve them ("ask a
+     * person first"): any of `build`, `release_operate`, `release_manage`
+     * and `manage` the token holds.
+     */
+    approval_abilities?: Array<TokenAbility> | null;
+    /**
+     * Unix time the token stops working. Leave out for 90 days.
+     */
+    expires_at?: number | null;
+    /**
+     * Apps the token may reach. Leave out or empty for every app you reach.
+     */
+    project_ids?: Array<string> | null;
+};
+
 /**
  * The lowest project role that may approve promotions into an environment.
  */
@@ -2630,6 +2652,79 @@ export type LocalLoginResponse = {
 
 export type LogoutResponse = {
     ok: boolean;
+};
+
+/**
+ * The outcome of approving or denying a client.
+ */
+export type McpOAuthDecision = {
+    /**
+     * Send the browser here: the client's redirect URI with the
+     * authorization code, or with `error=access_denied`.
+     */
+    redirect_to: string;
+    status: McpOAuthRequestStatus;
+};
+
+export type McpOAuthRequestStatus = 'pending' | 'approved' | 'denied' | 'consumed' | 'expired';
+
+/**
+ * A chat client asking to connect to Oore's MCP server, as the consent
+ * page shows it.
+ */
+export type McpOAuthRequestSummary = {
+    /**
+     * Abilities you may give the token.
+     */
+    available_abilities: Array<TokenAbility>;
+    /**
+     * The host of `client_id`, the part people can check.
+     */
+    client_host: string;
+    /**
+     * The client's identifier: the HTTPS URL of its metadata document.
+     */
+    client_id: string;
+    /**
+     * The name the client gives itself. The token is named after it.
+     */
+    client_name: string;
+    /**
+     * The client's home page, from its metadata document.
+     */
+    client_uri?: string | null;
+    created_at: number;
+    expires_at: number;
+    /**
+     * The client's logo, from its metadata document.
+     */
+    logo_uri?: string | null;
+    /**
+     * The host of `redirect_uri`.
+     */
+    redirect_host: string;
+    /**
+     * The browser returns to a program on this computer (`localhost`),
+     * which any app on it could pretend to be.
+     */
+    redirect_is_local: boolean;
+    /**
+     * Where the browser goes after you decide.
+     */
+    redirect_uri: string;
+    /**
+     * Abilities the client asked for. Only a suggestion: you decide.
+     */
+    requested_abilities: Array<TokenAbility>;
+    /**
+     * The address the request came from, as the daemon saw it.
+     */
+    requester_ip?: string | null;
+    /**
+     * The role the token gets: your own.
+     */
+    role: UserRole;
+    status: McpOAuthRequestStatus;
 };
 
 export type NotificationChannel = {
@@ -8864,6 +8959,132 @@ export type DeleteLatestInstallLinkResponses = {
 };
 
 export type DeleteLatestInstallLinkResponse = DeleteLatestInstallLinkResponses[keyof DeleteLatestInstallLinkResponses];
+
+export type GetMcpOauthRequestData = {
+    body?: never;
+    path: {
+        /**
+         * Request id from the consent page link
+         */
+        request: string;
+    };
+    query?: never;
+    url: '/v1/mcp/oauth/requests/{request}';
+};
+
+export type GetMcpOauthRequestErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+    /**
+     * Signed in with an API token, or not allowed to create tokens
+     */
+    403: ApiError;
+    /**
+     * No such request, or MCP is off
+     */
+    404: ApiError;
+};
+
+export type GetMcpOauthRequestError = GetMcpOauthRequestErrors[keyof GetMcpOauthRequestErrors];
+
+export type GetMcpOauthRequestResponses = {
+    /**
+     * The request
+     */
+    200: McpOAuthRequestSummary;
+};
+
+export type GetMcpOauthRequestResponse = GetMcpOauthRequestResponses[keyof GetMcpOauthRequestResponses];
+
+export type ApproveMcpOauthRequestData = {
+    body: ApproveMcpOAuthRequest;
+    path: {
+        /**
+         * Request id from the consent page link
+         */
+        request: string;
+    };
+    query?: never;
+    url: '/v1/mcp/oauth/requests/{request}/approve';
+};
+
+export type ApproveMcpOauthRequestErrors = {
+    /**
+     * Invalid abilities, apps or expiry
+     */
+    400: ApiError;
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+    /**
+     * Signed in with an API token, or asking for more than you have
+     */
+    403: ApiError;
+    /**
+     * No such request, or MCP is off
+     */
+    404: ApiError;
+    /**
+     * Already approved, denied or expired
+     */
+    409: ApiError;
+};
+
+export type ApproveMcpOauthRequestError = ApproveMcpOauthRequestErrors[keyof ApproveMcpOauthRequestErrors];
+
+export type ApproveMcpOauthRequestResponses = {
+    /**
+     * Approved
+     */
+    200: McpOAuthDecision;
+};
+
+export type ApproveMcpOauthRequestResponse = ApproveMcpOauthRequestResponses[keyof ApproveMcpOauthRequestResponses];
+
+export type DenyMcpOauthRequestData = {
+    body?: never;
+    path: {
+        /**
+         * Request id from the consent page link
+         */
+        request: string;
+    };
+    query?: never;
+    url: '/v1/mcp/oauth/requests/{request}/deny';
+};
+
+export type DenyMcpOauthRequestErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+    /**
+     * Signed in with an API token
+     */
+    403: ApiError;
+    /**
+     * No such request, or MCP is off
+     */
+    404: ApiError;
+    /**
+     * Already approved, denied or expired
+     */
+    409: ApiError;
+};
+
+export type DenyMcpOauthRequestError = DenyMcpOauthRequestErrors[keyof DenyMcpOauthRequestErrors];
+
+export type DenyMcpOauthRequestResponses = {
+    /**
+     * Denied
+     */
+    200: McpOAuthDecision;
+};
+
+export type DenyMcpOauthRequestResponse = DenyMcpOauthRequestResponses[keyof DenyMcpOauthRequestResponses];
 
 export type GetInstanceMetaData = {
     body?: never;
