@@ -666,6 +666,11 @@ export type BuildChangelogPreviewResponse = {
     base_commit?: string | null;
     markdown: string;
     target_commit: string;
+    /**
+     * Subject line of `target_commit` when it was resolved from the branch
+     * head. Absent when the request named a commit.
+     */
+    target_commit_title?: string | null;
 };
 
 export type BuildContext = {
