@@ -136,6 +136,10 @@ export type ApiTokenSummary = {
     id: string;
     is_expired: boolean;
     is_revoked: boolean;
+    /**
+     * The person who made a service account's token.
+     */
+    issued_by_email?: string | null;
     last_used_at?: number | null;
     name: string;
     prefix: string;
@@ -144,6 +148,11 @@ export type ApiTokenSummary = {
      */
     project_ids?: Array<string>;
     role: UserRole;
+    /**
+     * Whether the token acts as a service account (`created_by`) rather
+     * than a person.
+     */
+    service_account?: boolean;
 };
 
 export type AppStoreConnectKeyResponse = {
@@ -449,6 +458,7 @@ export type AuditLogEntry = {
     action: string;
     actor_email?: string | null;
     actor_id?: string | null;
+    actor_kind?: null | UserKind;
     /**
      * The actor's display name, when they have one.
      */
@@ -1189,6 +1199,11 @@ export type CreateApiTokenRequest = {
      */
     project_ids?: Array<string> | null;
     role: string;
+    /**
+     * Make the token for this service account instead of yourself. The
+     * token acts as the service account. Owners and admins only.
+     */
+    service_account_id?: string | null;
 };
 
 export type CreateApiTokenResponse = {
@@ -1464,6 +1479,21 @@ export type CreateScopedDownloadTokenResponse = {
 export type CreateSecretRequest = {
     name: string;
     value: string;
+};
+
+export type CreateServiceAccountRequest = {
+    /**
+     * Shown wherever the account acts, such as "deploy-bot".
+     */
+    name: string;
+    /**
+     * `admin`, `developer` or `qa_viewer`. Only the owner can make an admin.
+     */
+    role: string;
+};
+
+export type CreateServiceAccountResponse = {
+    user: User;
 };
 
 /**
@@ -5173,12 +5203,26 @@ export type User = {
     avatar_url?: string | null;
     created_at: number;
     display_name?: string | null;
+    /**
+     * A person's email. Service accounts get a placeholder address that
+     * cannot receive mail.
+     */
     email: string;
     id: string;
+    /**
+     * A person, or a service account that cannot sign in.
+     */
+    kind?: UserKind;
     role: UserRole;
     status: UserStatus;
     updated_at: number;
 };
+
+/**
+ * Whether an account is a person or a service account. Service accounts
+ * cannot sign in; they own API tokens for CI jobs and agents.
+ */
+export type UserKind = 'person' | 'service';
 
 export type UserProfileResponse = {
     user: User;
@@ -13329,6 +13373,39 @@ export type RotateInstanceSecretResponses = {
 
 export type RotateInstanceSecretResponse = RotateInstanceSecretResponses[keyof RotateInstanceSecretResponses];
 
+export type CreateServiceAccountData = {
+    body: CreateServiceAccountRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/service-accounts';
+};
+
+export type CreateServiceAccountErrors = {
+    /**
+     * Invalid input
+     */
+    400: ApiError;
+    /**
+     * Forbidden
+     */
+    403: ApiError;
+    /**
+     * A service account with this name exists
+     */
+    409: ApiError;
+};
+
+export type CreateServiceAccountError = CreateServiceAccountErrors[keyof CreateServiceAccountErrors];
+
+export type CreateServiceAccountResponses = {
+    /**
+     * Service account created
+     */
+    201: CreateServiceAccountResponse;
+};
+
+export type CreateServiceAccountResponse2 = CreateServiceAccountResponses[keyof CreateServiceAccountResponses];
+
 export type GetArtifactStorageSettingsData = {
     body?: never;
     path?: never;
@@ -14537,6 +14614,10 @@ export type ListUsersData = {
          * Page offset
          */
         offset?: number;
+        /**
+         * Only people, or only service accounts
+         */
+        kind?: UserKind;
     };
     url: '/v1/users';
 };
