@@ -5,6 +5,7 @@ import { vTokenAbility } from './v-token-ability.js'
 
 export const vCreateApiTokenResponse = v.object({
     abilities: v.optional(v.array(vTokenAbility)),
+    approval_abilities: v.optional(v.array(vTokenAbility)),
     created_at: v.pipe(v.union([
         v.number(),
         v.string(),

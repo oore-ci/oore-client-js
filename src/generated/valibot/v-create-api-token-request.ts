@@ -5,6 +5,7 @@ import { vTokenAbility } from './v-token-ability.js'
 
 export const vCreateApiTokenRequest = v.object({
     abilities: v.nullish(v.array(vTokenAbility)),
+    approval_abilities: v.nullish(v.array(vTokenAbility)),
     expires_at: v.nullish(v.pipe(v.union([
         v.number(),
         v.string(),

@@ -129,6 +129,10 @@ export type ApiTokenSummary = {
      * implied by its role.
      */
     abilities_chosen?: boolean;
+    /**
+     * Abilities whose calls wait for a person to approve them.
+     */
+    approval_abilities?: Array<TokenAbility>;
     created_at: number;
     created_by: string;
     created_by_email: string;
@@ -319,12 +323,85 @@ export type ApprovalPolicy = {
     required: boolean;
 };
 
+/**
+ * A call an API token made that waits for a person to approve it ("ask a
+ * person first"). A gated call answers 202 with this.
+ */
+export type ApprovalRequest = {
+    /**
+     * The ability the call needs.
+     */
+    ability: TokenAbility;
+    /**
+     * Whether the caller may approve or deny it.
+     */
+    can_decide?: boolean;
+    created_at: number;
+    decided_at?: number | null;
+    decided_by_email?: string | null;
+    expires_at: number;
+    id: string;
+    method: string;
+    /**
+     * Path and query of the call.
+     */
+    path: string;
+    project_id?: string | null;
+    project_name?: string | null;
+    /**
+     * The JSON body of the call, with secret-looking values hidden.
+     */
+    request_body?: unknown;
+    /**
+     * Email of the person who owns the token.
+     */
+    requested_by_email: string;
+    result?: null | ApprovalRequestResult;
+    status: ApprovalRequestStatus;
+    /**
+     * What the call does, in a few words.
+     */
+    summary: string;
+    token_id: string;
+    token_name: string;
+    /**
+     * The page in Oore where a person approves or denies it, when the
+     * instance has a public web address.
+     */
+    url?: string | null;
+};
+
+/**
+ * The answer of an approved call, as the API gave it.
+ */
+export type ApprovalRequestResult = {
+    /**
+     * The JSON body it answered with, when it was JSON.
+     */
+    body?: unknown;
+    /**
+     * The HTTP status the call answered with.
+     */
+    status: number;
+};
+
+/**
+ * Where an approval request stands.
+ */
+export type ApprovalRequestStatus = 'pending' | 'running' | 'approved' | 'failed' | 'denied' | 'expired';
+
 export type ApproveDeviceLoginRequest = {
     /**
      * What the token may do. Leave out for `read` and `build`. `read` is
      * always included.
      */
     abilities?: Array<TokenAbility> | null;
+    /**
+     * Abilities whose calls wait for a person to approve them ("ask a
+     * person first"): any of `build`, `release_operate`, `release_manage`
+     * and `manage` the token holds.
+     */
+    approval_abilities?: Array<TokenAbility> | null;
     /**
      * Unix time the token stops working. Leave out for 90 days.
      */
@@ -1210,6 +1287,13 @@ export type CreateApiTokenRequest = {
      */
     abilities?: Array<TokenAbility> | null;
     /**
+     * Abilities whose calls wait for a person to approve them ("ask a
+     * person first"): any of `build`, `release_operate`, `release_manage`
+     * and `manage` the token holds. A token made with a token keeps that
+     * token's list.
+     */
+    approval_abilities?: Array<TokenAbility> | null;
+    /**
      * Unix time the token stops working. Leave out for a token that never
      * expires; the web UI and CLI suggest 90 days.
      */
@@ -1232,6 +1316,10 @@ export type CreateApiTokenResponse = {
      * Abilities the token holds.
      */
     abilities?: Array<TokenAbility>;
+    /**
+     * Abilities whose calls wait for a person to approve them.
+     */
+    approval_abilities?: Array<TokenAbility>;
     created_at: number;
     expires_at?: number | null;
     id: string;
@@ -2334,6 +2422,11 @@ export type ListApiTokensResponse = {
 
 export type ListAppStoreConnectKeysResponse = {
     keys: Array<AppStoreConnectKeySummary>;
+};
+
+export type ListApprovalRequestsResponse = {
+    approval_requests: Array<ApprovalRequest>;
+    total: number;
 };
 
 export type ListArtifactDownloadTokensResponse = {
@@ -5865,6 +5958,166 @@ export type UpdateAppStoreConnectKeyResponses = {
 };
 
 export type UpdateAppStoreConnectKeyResponse = UpdateAppStoreConnectKeyResponses[keyof UpdateAppStoreConnectKeyResponses];
+
+export type ListApprovalRequestsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * pending, running, approved, failed, denied, expired or all
+         */
+        status?: string;
+        /**
+         * Page size (1-100, default 50)
+         */
+        limit?: number;
+        /**
+         * Page offset
+         */
+        offset?: number;
+    };
+    url: '/v1/approval-requests';
+};
+
+export type ListApprovalRequestsErrors = {
+    /**
+     * Invalid status
+     */
+    400: ApiError;
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+};
+
+export type ListApprovalRequestsError = ListApprovalRequestsErrors[keyof ListApprovalRequestsErrors];
+
+export type ListApprovalRequestsResponses = {
+    /**
+     * Approval requests
+     */
+    200: ListApprovalRequestsResponse;
+};
+
+export type ListApprovalRequestsResponse2 = ListApprovalRequestsResponses[keyof ListApprovalRequestsResponses];
+
+export type GetApprovalRequestData = {
+    body?: never;
+    path: {
+        /**
+         * Approval request ID
+         */
+        approval_request_id: string;
+    };
+    query?: never;
+    url: '/v1/approval-requests/{approval_request_id}';
+};
+
+export type GetApprovalRequestErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+    /**
+     * Not found
+     */
+    404: ApiError;
+};
+
+export type GetApprovalRequestError = GetApprovalRequestErrors[keyof GetApprovalRequestErrors];
+
+export type GetApprovalRequestResponses = {
+    /**
+     * Approval request
+     */
+    200: ApprovalRequest;
+};
+
+export type GetApprovalRequestResponse = GetApprovalRequestResponses[keyof GetApprovalRequestResponses];
+
+export type ApproveApprovalRequestData = {
+    body?: never;
+    path: {
+        /**
+         * Approval request ID
+         */
+        approval_request_id: string;
+    };
+    query?: never;
+    url: '/v1/approval-requests/{approval_request_id}/approve';
+};
+
+export type ApproveApprovalRequestErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+    /**
+     * An API token, or a person without the right to make the call
+     */
+    403: ApiError;
+    /**
+     * Not found
+     */
+    404: ApiError;
+    /**
+     * No longer pending, or the token was revoked or expired
+     */
+    409: ApiError;
+};
+
+export type ApproveApprovalRequestError = ApproveApprovalRequestErrors[keyof ApproveApprovalRequestErrors];
+
+export type ApproveApprovalRequestResponses = {
+    /**
+     * Approved; the call ran and `result` holds its answer
+     */
+    200: ApprovalRequest;
+};
+
+export type ApproveApprovalRequestResponse = ApproveApprovalRequestResponses[keyof ApproveApprovalRequestResponses];
+
+export type DenyApprovalRequestData = {
+    body?: never;
+    path: {
+        /**
+         * Approval request ID
+         */
+        approval_request_id: string;
+    };
+    query?: never;
+    url: '/v1/approval-requests/{approval_request_id}/deny';
+};
+
+export type DenyApprovalRequestErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ApiError;
+    /**
+     * Not allowed to decide
+     */
+    403: ApiError;
+    /**
+     * Not found
+     */
+    404: ApiError;
+    /**
+     * No longer pending
+     */
+    409: ApiError;
+};
+
+export type DenyApprovalRequestError = DenyApprovalRequestErrors[keyof DenyApprovalRequestErrors];
+
+export type DenyApprovalRequestResponses = {
+    /**
+     * Denied
+     */
+    200: ApprovalRequest;
+};
+
+export type DenyApprovalRequestResponse = DenyApprovalRequestResponses[keyof DenyApprovalRequestResponses];
 
 export type RevokeScopedDownloadTokenData = {
     body?: never;

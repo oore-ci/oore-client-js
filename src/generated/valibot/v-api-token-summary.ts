@@ -7,6 +7,7 @@ import { vUserRole } from './v-user-role.js'
 export const vApiTokenSummary = v.object({
     abilities: v.optional(v.array(vTokenAbility)),
     abilities_chosen: v.optional(v.boolean()),
+    approval_abilities: v.optional(v.array(vTokenAbility)),
     created_at: v.pipe(v.union([
         v.number(),
         v.string(),
