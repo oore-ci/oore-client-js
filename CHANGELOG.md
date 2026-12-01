@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.46.0](https://github.com/oore-ci/oore-client-js/compare/v0.45.0...v0.46.0) (2026-12-01)
+
+
+### Features
+
+* head commit title on the changelog preview ([#119](https://github.com/oore-ci/oore-client-js/issues/119)) ([047dcf2](https://github.com/oore-ci/oore-client-js/commit/047dcf21cb186dcbf7f6317eb86f18389ee88b04))
+* service accounts in the API spec (T5) ([#117](https://github.com/oore-ci/oore-client-js/issues/117)) ([dd53444](https://github.com/oore-ci/oore-client-js/commit/dd534440fe70d158952271f9794a5c51b40a4e8d))
+
 ## [0.45.0](https://github.com/oore-ci/oore-client-js/compare/v0.44.0...v0.45.0) (2026-11-16)
 
 
