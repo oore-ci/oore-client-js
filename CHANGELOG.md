@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.0](https://github.com/oore-ci/oore-client-js/compare/v0.46.0...v0.47.0) (2026-12-01)
+
+
+### Features
+
+* device sign-in in the API spec ([#120](https://github.com/oore-ci/oore-client-js/issues/120)) ([dbca7df](https://github.com/oore-ci/oore-client-js/commit/dbca7df269ce9293bb688eceb6032d71a2f24b40))
+
 ## [0.46.0](https://github.com/oore-ci/oore-client-js/compare/v0.45.0...v0.46.0) (2026-12-01)
 
 
