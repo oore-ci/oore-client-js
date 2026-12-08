@@ -14,6 +14,75 @@ export type AddProjectMemberResponse = {
 };
 
 /**
+ * Who explains failed builds. `anthropic` calls the Claude API;
+ * `openai_compatible` calls any `/chat/completions` endpoint, such as
+ * OpenAI, OpenRouter or a local Ollama. New values may be added.
+ */
+export type AiProvider = 'anthropic' | 'openai_compatible';
+
+/**
+ * `GET /v1/settings/ai`: whether failed builds can be explained by a
+ * language model, and with which one. The API key itself is never returned.
+ */
+export type AiSettings = {
+    /**
+     * The last four characters of the key, to tell keys apart.
+     */
+    api_key_last4?: string | null;
+    /**
+     * Explain each failed build as soon as it fails, instead of when
+     * someone asks. Capped per hour.
+     */
+    auto_explain: boolean;
+    /**
+     * The provider's API address. For `openai_compatible` it is required and
+     * includes the version path, such as `https://api.openai.com/v1` or
+     * `http://localhost:11434/v1`. For `anthropic` it is absent, meaning
+     * `https://api.anthropic.com`, or a gateway's address without `/v1`.
+     */
+    base_url?: string | null;
+    /**
+     * Model calls in the last 24 hours, against `daily_limit`.
+     */
+    calls_today: number;
+    /**
+     * Most model calls the instance makes in 24 hours.
+     */
+    daily_limit: number;
+    /**
+     * Off until the owner turns it on. While off, nothing is sent anywhere.
+     */
+    enabled: boolean;
+    has_api_key: boolean;
+    /**
+     * Model ID, such as `claude-opus-5-5`.
+     */
+    model: string;
+    provider: AiProvider;
+    updated_at?: number | null;
+};
+
+/**
+ * `POST /v1/settings/ai/test`: one short call to the configured provider.
+ */
+export type AiSettingsTestResponse = {
+    /**
+     * Why the call failed: `ai_auth_failed`, `ai_rate_limited`,
+     * `ai_timeout`, `ai_refused` or `ai_provider_error`.
+     */
+    code?: string | null;
+    /**
+     * The provider's own words, when it gave some.
+     */
+    message?: string | null;
+    /**
+     * The model that answered, as the provider named it.
+     */
+    model?: string | null;
+    ok: boolean;
+};
+
+/**
  * Diagnostics counted by severity.
  */
 export type AnalyzerCounts = {
@@ -887,6 +956,45 @@ export type BuildEvent = {
     id: string;
     reason?: string | null;
     to_status: string;
+};
+
+/**
+ * A language model's explanation of why a build failed and how to fix it,
+ * written from the build's diagnosis (failed step, its log, failed tests).
+ * The text is model-written: check it before acting on it. `cause` and
+ * `fix_steps` may hold `backticks` around commands and paths.
+ */
+export type BuildExplanation = {
+    build_id: string;
+    category?: null | FailureCategory;
+    /**
+     * Why it broke, in a few sentences. Set when `ready`.
+     */
+    cause?: string | null;
+    confidence?: null | ExplanationConfidence;
+    error?: null | ExplanationError;
+    finished_at?: number | null;
+    /**
+     * What to do about it, in order. May be empty.
+     */
+    fix_steps?: Array<string>;
+    model: string;
+    provider: AiProvider;
+    /**
+     * Log lines the explanation rests on, exactly as in the log. May be
+     * empty.
+     */
+    relevant_lines?: Array<string>;
+    requested_at: number;
+    /**
+     * User ID of who asked; absent when it was written automatically.
+     */
+    requested_by?: string | null;
+    status: ExplanationStatus;
+    /**
+     * One sentence: what broke. Set when `ready`.
+     */
+    summary?: string | null;
 };
 
 /**
@@ -1900,6 +2008,39 @@ export type EventStreamResync = {
 };
 
 /**
+ * `POST /v1/builds/{build_id}/explanation`.
+ */
+export type ExplainBuildRequest = {
+    /**
+     * Write a new explanation even when one exists. Ignored for one written
+     * in the last 5 minutes.
+     */
+    refresh?: boolean;
+};
+
+/**
+ * How sure the model is of its explanation. New values may be added.
+ */
+export type ExplanationConfidence = 'high' | 'medium' | 'low';
+
+/**
+ * Why writing an explanation failed.
+ */
+export type ExplanationError = {
+    /**
+     * `ai_auth_failed`, `ai_rate_limited`, `ai_timeout`, `ai_refused`,
+     * `ai_provider_error` or `ai_limit_reached`.
+     */
+    code: string;
+    message: string;
+};
+
+/**
+ * Where an explanation is. New values may be added.
+ */
+export type ExplanationStatus = 'pending' | 'ready' | 'failed';
+
+/**
  * The pipeline settings to write out as a `version: 2` `.oore.yaml`.
  */
 export type ExportPipelineYamlRequest = {
@@ -1982,6 +2123,11 @@ export type FailingPipelineInsights = {
     project_id: string;
     project_name: string;
 };
+
+/**
+ * What kind of failure it is. New values may be added.
+ */
+export type FailureCategory = 'code' | 'dependencies' | 'config' | 'signing' | 'infrastructure' | 'flaky' | 'unknown';
 
 /**
  * A test that failed and then passed on the same commit, so the failure
@@ -5241,6 +5387,21 @@ export type TrustedProxySettingsResponse = {
 };
 
 /**
+ * `PUT /v1/settings/ai`. Absent fields keep their value; an empty string
+ * clears `base_url` or `api_key`. Changing `provider` or `base_url` removes
+ * the stored key unless `api_key` is sent too, so a key never goes to an
+ * address it was not entered for.
+ */
+export type UpdateAiSettingsRequest = {
+    api_key?: string | null;
+    auto_explain?: boolean | null;
+    base_url?: string | null;
+    enabled?: boolean | null;
+    model?: string | null;
+    provider?: null | AiProvider;
+};
+
+/**
  * Rename a shared key or replace it. Omitted fields keep their stored value;
  * a new `key_id` requires a new private key.
  */
@@ -7483,6 +7644,85 @@ export type GetBuildDiagnosisResponses = {
 };
 
 export type GetBuildDiagnosisResponse = GetBuildDiagnosisResponses[keyof GetBuildDiagnosisResponses];
+
+export type GetBuildExplanationData = {
+    body?: never;
+    path: {
+        /**
+         * Build ID
+         */
+        build_id: string;
+    };
+    query?: never;
+    url: '/v1/builds/{build_id}/explanation';
+};
+
+export type GetBuildExplanationErrors = {
+    /**
+     * Build not found, or never explained (`explanation_not_found`)
+     */
+    404: ApiError;
+};
+
+export type GetBuildExplanationError = GetBuildExplanationErrors[keyof GetBuildExplanationErrors];
+
+export type GetBuildExplanationResponses = {
+    /**
+     * Explanation
+     */
+    200: BuildExplanation;
+};
+
+export type GetBuildExplanationResponse = GetBuildExplanationResponses[keyof GetBuildExplanationResponses];
+
+export type ExplainBuildData = {
+    /**
+     * Optional
+     */
+    body?: null | ExplainBuildRequest;
+    path: {
+        /**
+         * Build ID
+         */
+        build_id: string;
+    };
+    query?: never;
+    url: '/v1/builds/{build_id}/explanation';
+};
+
+export type ExplainBuildErrors = {
+    /**
+     * Not allowed to run builds in this app
+     */
+    403: ApiError;
+    /**
+     * Build not found
+     */
+    404: ApiError;
+    /**
+     * AI explanations are off (`ai_not_enabled`), or the build did not fail or has nothing to explain
+     */
+    409: ApiError;
+    /**
+     * The instance's daily limit of model calls is reached (`ai_limit_reached`)
+     */
+    429: ApiError;
+};
+
+export type ExplainBuildError = ExplainBuildErrors[keyof ExplainBuildErrors];
+
+export type ExplainBuildResponses = {
+    /**
+     * Stored explanation
+     */
+    200: BuildExplanation;
+    /**
+     * Being written
+     */
+    202: BuildExplanation;
+};
+
+export type ExplainBuildResponse = ExplainBuildResponses[keyof ExplainBuildResponses];
 
 export type GetBuildFailureHintData = {
     body?: never;
@@ -14199,6 +14439,89 @@ export type CreateServiceAccountResponses = {
 };
 
 export type CreateServiceAccountResponse2 = CreateServiceAccountResponses[keyof CreateServiceAccountResponses];
+
+export type GetAiSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/settings/ai';
+};
+
+export type GetAiSettingsErrors = {
+    /**
+     * Forbidden
+     */
+    403: ApiError;
+};
+
+export type GetAiSettingsError = GetAiSettingsErrors[keyof GetAiSettingsErrors];
+
+export type GetAiSettingsResponses = {
+    /**
+     * AI settings
+     */
+    200: AiSettings;
+};
+
+export type GetAiSettingsResponse = GetAiSettingsResponses[keyof GetAiSettingsResponses];
+
+export type UpdateAiSettingsData = {
+    body: UpdateAiSettingsRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/settings/ai';
+};
+
+export type UpdateAiSettingsErrors = {
+    /**
+     * Invalid input
+     */
+    400: ApiError;
+    /**
+     * Owner only
+     */
+    403: ApiError;
+};
+
+export type UpdateAiSettingsError = UpdateAiSettingsErrors[keyof UpdateAiSettingsErrors];
+
+export type UpdateAiSettingsResponses = {
+    /**
+     * AI settings updated
+     */
+    200: AiSettings;
+};
+
+export type UpdateAiSettingsResponse = UpdateAiSettingsResponses[keyof UpdateAiSettingsResponses];
+
+export type TestAiSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/settings/ai/test';
+};
+
+export type TestAiSettingsErrors = {
+    /**
+     * Not configured
+     */
+    400: ApiError;
+    /**
+     * Owner only
+     */
+    403: ApiError;
+};
+
+export type TestAiSettingsError = TestAiSettingsErrors[keyof TestAiSettingsErrors];
+
+export type TestAiSettingsResponses = {
+    /**
+     * Test result; `ok` false with `code` when the provider failed
+     */
+    200: AiSettingsTestResponse;
+};
+
+export type TestAiSettingsResponse = TestAiSettingsResponses[keyof TestAiSettingsResponses];
 
 export type GetArtifactStorageSettingsData = {
     body?: never;
