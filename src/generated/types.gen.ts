@@ -816,6 +816,11 @@ export type BuildDetailResponse = {
     release_notes?: null | VersionReleaseNotes;
     retention?: null | BuildRetention;
     /**
+     * Step retries of this build, newest first. For a release rehearsal,
+     * these are the builds that released its files.
+     */
+    retries?: Array<BuildRetryRef>;
+    /**
      * Steps of this finished build that `POST /v1/builds/{build_id}/retry-step`
      * can run again without rebuilding.
      */
@@ -1137,6 +1142,20 @@ export type BuildRetention = {
      * Its outcome is one the retention policy keeps.
      */
     kept_by_status: boolean;
+};
+
+/**
+ * A later build that ran some of a build's store uploads again from its
+ * stored files.
+ */
+export type BuildRetryRef = {
+    build_number: number;
+    id: string;
+    /**
+     * The uploads it runs, such as `publish-play`.
+     */
+    retry_steps: Array<string>;
+    status: string;
 };
 
 /**
