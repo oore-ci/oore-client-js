@@ -1230,7 +1230,27 @@ export type BuildTestResultsResponse = {
      * How many recent test-reporting builds the history and flaky check cover.
      */
     history_window: number;
+    /**
+     * Totals per step that reported tests, in the order they reported.
+     */
+    steps?: Array<BuildTestStepResult>;
     summary?: null | BuildTestSummary;
+};
+
+/**
+ * Test totals of one build step.
+ */
+export type BuildTestStepResult = {
+    /**
+     * Simulator or emulator the step ran on, such as `iPhone 16 (iOS 18.2)`.
+     */
+    device?: string | null;
+    duration_ms: number;
+    failed: number;
+    passed: number;
+    skipped: number;
+    step: string;
+    total: number;
 };
 
 /**
@@ -4442,6 +4462,10 @@ export type RunnerTestFailure = {
  * Test results parsed by the runner from one build step.
  */
 export type RunnerTestReport = {
+    /**
+     * Simulator or emulator the step ran on, such as `iPhone 16 (iOS 18.2)`.
+     */
+    device?: string | null;
     duration_ms: number;
     failed: number;
     /**

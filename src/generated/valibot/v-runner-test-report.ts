@@ -4,6 +4,7 @@ import * as v from 'valibot'
 import { vRunnerTestFailure } from './v-runner-test-failure.js'
 
 export const vRunnerTestReport = v.object({
+    device: v.nullish(v.string()),
     duration_ms: v.pipe(v.union([
         v.number(),
         v.string(),
