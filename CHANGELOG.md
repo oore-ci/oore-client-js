@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.52.0](https://github.com/oore-ci/oore-client-js/compare/v0.51.0...v0.52.0) (2026-12-08)
+
+
+### Features
+
+* AI explanations of failed builds in the API spec ([#130](https://github.com/oore-ci/oore-client-js/issues/130)) ([052dbe9](https://github.com/oore-ci/oore-client-js/commit/052dbe9955c42a727f4f8c88566f624497dd690d))
+
 ## [0.51.0](https://github.com/oore-ci/oore-client-js/compare/v0.50.0...v0.51.0) (2026-12-08)
 
 
