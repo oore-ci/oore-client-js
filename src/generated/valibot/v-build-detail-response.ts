@@ -5,6 +5,7 @@ import { vBuild } from './v-build.js'
 import { vBuildEvent } from './v-build-event.js'
 import { vBuildQueueEstimate } from './v-build-queue-estimate.js'
 import { vBuildRetention } from './v-build-retention.js'
+import { vBuildRetryRef } from './v-build-retry-ref.js'
 import { vVersionReleaseNotes } from './v-version-release-notes.js'
 
 export const vBuildDetailResponse = v.object({
@@ -13,5 +14,6 @@ export const vBuildDetailResponse = v.object({
     queue: v.nullish(vBuildQueueEstimate),
     release_notes: v.nullish(vVersionReleaseNotes),
     retention: v.nullish(vBuildRetention),
+    retries: v.optional(v.array(vBuildRetryRef)),
     retryable_steps: v.optional(v.array(v.string()))
 });

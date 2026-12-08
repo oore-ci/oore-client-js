@@ -65,6 +65,7 @@ export { vBuildQueueSnapshot } from './generated/valibot/v-build-queue-snapshot.
 export { vBuildReference } from './generated/valibot/v-build-reference.js'
 export { vBuildReleaseOutcome } from './generated/valibot/v-build-release-outcome.js'
 export { vBuildRetention } from './generated/valibot/v-build-retention.js'
+export { vBuildRetryRef } from './generated/valibot/v-build-retry-ref.js'
 export { vBuildShareRecipient } from './generated/valibot/v-build-share-recipient.js'
 export { vBuildShare } from './generated/valibot/v-build-share.js'
 export { vBuildSizeBaseline } from './generated/valibot/v-build-size-baseline.js'
