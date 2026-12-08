@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.51.0](https://github.com/oore-ci/oore-client-js/compare/v0.50.0...v0.51.0) (2026-12-08)
+
+
+### Features
+
+* device and per-step totals on build test results ([#128](https://github.com/oore-ci/oore-client-js/issues/128)) ([c6cfb1e](https://github.com/oore-ci/oore-client-js/commit/c6cfb1e51d748e3d8027b50969f1cb365d1a2a8d))
+
 ## [0.50.0](https://github.com/oore-ci/oore-client-js/compare/v0.49.0...v0.50.0) (2026-12-08)
 
 
