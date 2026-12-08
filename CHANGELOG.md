@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.50.0](https://github.com/oore-ci/oore-client-js/compare/v0.49.0...v0.50.0) (2026-12-08)
+
+
+### Features
+
+* build retries on build detail (BuildRetryRef) ([#126](https://github.com/oore-ci/oore-client-js/issues/126)) ([3a19777](https://github.com/oore-ci/oore-client-js/commit/3a1977721eb5ee31236cb65233d23014ceedf521))
+
 ## [0.49.0](https://github.com/oore-ci/oore-client-js/compare/v0.48.0...v0.49.0) (2026-12-01)
 
 
