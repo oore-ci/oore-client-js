@@ -825,6 +825,12 @@ export type BuildAnalysisResponse = {
 };
 
 export type BuildApproval = {
+    /**
+     * For a pending approval on a single build: whether the caller may
+     * approve or reject it. A build that publishes to a track with an
+     * approval rule is decided by that track's approvers.
+     */
+    can_decide?: boolean | null;
     decided_at?: number | null;
     decided_by?: string | null;
     reason?: string | null;
@@ -3129,7 +3135,9 @@ export type PipelineAndroidSigningResponse = {
 
 export type PipelineAppStorePublishResponse = {
     /**
-     * Whether the pipeline's iOS signing exports App Store IPAs.
+     * Whether builds can export App Store IPAs: the pipeline's iOS signing
+     * does, or the app's signing library has an App Store distribution
+     * identity a workflow can use.
      */
     app_store_export: boolean;
     config: AppStorePublishConfig;
