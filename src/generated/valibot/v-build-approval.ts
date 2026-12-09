@@ -4,6 +4,7 @@ import * as v from 'valibot'
 import { vBuildApprovalState } from './v-build-approval-state.js'
 
 export const vBuildApproval = v.object({
+    can_decide: v.nullish(v.boolean()),
     decided_at: v.nullish(v.pipe(v.union([
         v.number(),
         v.string(),
