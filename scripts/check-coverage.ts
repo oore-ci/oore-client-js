@@ -37,15 +37,20 @@ const pascalCase = (value: string): string => {
 const schema = (await Bun.file(
   new URL('../openapi/openapi.json', import.meta.url),
 ).json()) as OpenApiDocument
-const sdk = await Bun.file(
-  new URL('../src/generated/sdk.gen.ts', import.meta.url),
-).text()
-const reactQuery = await Bun.file(
-  new URL('../src/generated/@tanstack/react-query.gen.ts', import.meta.url),
-).text()
-const solidQuery = await Bun.file(
-  new URL('../src/generated/@tanstack/solid-query.gen.ts', import.meta.url),
-).text()
+// The operations are split into one module per API area.
+const readAll = async (directory: string): Promise<string> => {
+  const paths = Array.from(
+    new Bun.Glob('*.gen.ts').scanSync({
+      absolute: true,
+      cwd: new URL(directory, import.meta.url).pathname,
+    }),
+  )
+  const texts = await Promise.all(paths.map((path) => Bun.file(path).text()))
+  return texts.join('\n')
+}
+const sdk = await readAll('../src/generated/sdk/')
+const reactQuery = await readAll('../src/generated/@tanstack/react-query/')
+const solidQuery = await readAll('../src/generated/@tanstack/solid-query/')
 const msw = await Bun.file(new URL('../src/msw.ts', import.meta.url)).text()
 const types = await Bun.file(
   new URL('../src/generated/types.gen.ts', import.meta.url),
