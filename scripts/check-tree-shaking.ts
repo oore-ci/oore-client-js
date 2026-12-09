@@ -21,6 +21,12 @@ const cases: ReadonlyArray<TreeShakeCase> = [
     required: '/v1/projects',
   },
   {
+    entrypoint: 'tests/fixtures/tree-shake-solid-query.ts',
+    forbidden: ['/v1/users', '/v1/pipelines', '/v1/builds'],
+    name: 'solid-query',
+    required: '/v1/projects',
+  },
+  {
     entrypoint: 'tests/fixtures/tree-shake-msw.ts',
     forbidden: ['/v1/users', '/v1/pipelines', '/v1/builds'],
     name: 'msw',

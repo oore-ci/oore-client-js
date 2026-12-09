@@ -8,6 +8,10 @@ const entries: ReadonlyArray<AdapterEntry> = [
     generatedPath: '../src/generated/@tanstack/react-query.gen.ts',
     outputPath: '../src/react-query.ts',
   },
+  {
+    generatedPath: '../src/generated/@tanstack/solid-query.gen.ts',
+    outputPath: '../src/solid-query.ts',
+  },
 ]
 
 const collect = (source: string, kind: 'const' | 'type'): Array<string> =>

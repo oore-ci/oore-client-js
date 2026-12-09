@@ -43,6 +43,9 @@ const sdk = await Bun.file(
 const reactQuery = await Bun.file(
   new URL('../src/generated/@tanstack/react-query.gen.ts', import.meta.url),
 ).text()
+const solidQuery = await Bun.file(
+  new URL('../src/generated/@tanstack/solid-query.gen.ts', import.meta.url),
+).text()
 const msw = await Bun.file(new URL('../src/msw.ts', import.meta.url)).text()
 const types = await Bun.file(
   new URL('../src/generated/types.gen.ts', import.meta.url),
@@ -84,6 +87,9 @@ for (const operation of operations) {
     if (!reactQuery.includes(`export const ${name}Options =`)) {
       missing.push(`query-options:${name}`)
     }
+    if (!solidQuery.includes(`export const ${name}Options =`)) {
+      missing.push(`solid-query-options:${name}`)
+    }
     if (
       !reactQuery.includes(
         `use${pascal}Query = (options`) ||
@@ -94,6 +100,9 @@ for (const operation of operations) {
   } else if (operation.method !== 'get') {
     if (!reactQuery.includes(`export const ${name}Mutation =`)) {
       missing.push(`mutation-options:${name}`)
+    }
+    if (!solidQuery.includes(`export const ${name}Mutation =`)) {
+      missing.push(`solid-mutation-options:${name}`)
     }
     if (
       !reactQuery.includes(`export const use${pascal}Mutation =`) ||
@@ -118,5 +127,5 @@ if (missing.length) {
 }
 
 console.log(
-  `Verified ${operations.length} operations and ${schemaNames.length} schemas across core, React Query, MSW, types, and Valibot.`,
+  `Verified ${operations.length} operations and ${schemaNames.length} schemas across core, React Query, Solid Query, MSW, types, and Valibot.`,
 )
