@@ -88,7 +88,7 @@
     "check:tree-shaking": "bun run scripts/check-tree-shaking.ts",
     "clean": "rm -rf dist .tmp",
     "fetch-schema": "bun run scripts/fetch-schema.ts",
-    "generate": "bunx openapi-ts -f openapi-ts.config.ts && bun run scripts/generate-valibot-modules.ts && bun run scripts/generate-msw-entry.ts && bun run scripts/generate-adapter-entries.ts",
+    "generate": "bunx openapi-ts -f openapi-ts.config.ts && bun run scripts/generate-valibot-modules.ts && bun run scripts/generate-msw-entry.ts && bun run scripts/generate-adapter-entries.ts && bun run scripts/generate-operation-modules.ts",
     "test": "bun test",
     "typecheck": "bunx tsc -p tsconfig.json"
   },
