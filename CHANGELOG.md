@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.54.0](https://github.com/oore-ci/oore-client-js/compare/v0.53.0...v0.54.0) (2026-12-09)
+
+
+### Features
+
+* Solid Query entrypoint with the same tagged keys ([#132](https://github.com/oore-ci/oore-client-js/issues/132)) ([1bdf043](https://github.com/oore-ci/oore-client-js/commit/1bdf043f9eeb0a26f33551ec5a75a678dc2806f3))
+
 ## [0.53.0](https://github.com/oore-ci/oore-client-js/compare/v0.52.0...v0.53.0) (2026-12-09)
 
 
