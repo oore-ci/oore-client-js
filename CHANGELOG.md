@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.53.0](https://github.com/oore-ci/oore-client-js/compare/v0.52.0...v0.53.0) (2026-12-09)
+
+
+### Features
+
+* can_decide on a build's pending approval in the API spec ([#133](https://github.com/oore-ci/oore-client-js/issues/133)) ([7f2da5b](https://github.com/oore-ci/oore-client-js/commit/7f2da5bc501a1493a2d3d6f9c7db6381ee5284fd))
+
 ## [0.52.0](https://github.com/oore-ci/oore-client-js/compare/v0.51.0...v0.52.0) (2026-12-08)
 
 
