@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.55.0](https://github.com/oore-ci/oore-client-js/compare/v0.54.0...v0.55.0) (2026-12-09)
+
+
+### Features
+
+* one module per API area for the generated operations ([#136](https://github.com/oore-ci/oore-client-js/issues/136)) ([69aff41](https://github.com/oore-ci/oore-client-js/commit/69aff41093b79b315c1b2b3110f7850f05ba1cc9))
+
 ## [0.54.0](https://github.com/oore-ci/oore-client-js/compare/v0.53.0...v0.54.0) (2026-12-09)
 
 
