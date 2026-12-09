@@ -32,6 +32,13 @@ export default defineConfig({
       useQuery: true,
     },
     {
+      name: '@tanstack/solid-query',
+      mutationKeys: { tags: true },
+      mutationOptions: true,
+      queryKeys: { tags: true },
+      queryOptions: true,
+    },
+    {
       metadata: false,
       name: 'valibot',
     },

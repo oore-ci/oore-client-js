@@ -40,6 +40,7 @@ const expected = [
   './operations',
   './package.json',
   './react-query',
+  './solid-query',
   './valibot',
 ]
 
@@ -79,7 +80,7 @@ for (const [subpath, target] of Object.entries(packageJson.exports)) {
 }
 
 const rootRuntime = await Bun.file(new URL('dist/index.js', root)).text()
-for (const adapter of ['react-query.js', 'msw.js', 'valibot.js', 'cli/']) {
+for (const adapter of ['react-query.js', 'solid-query.js', 'msw.js', 'valibot.js', 'cli/']) {
   if (rootRuntime.includes(adapter)) {
     throw new Error(`The root entrypoint must not import ${adapter}`)
   }

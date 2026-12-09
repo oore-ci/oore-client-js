@@ -213,6 +213,22 @@ oore-dev status
 
 The command is named `oore-dev` so it doesn't clash with `oore`, the operator CLI that installs and runs the Oore daemon.
 
+## Solid Query
+
+Install `@tanstack/solid-query` 6 (for Solid 2.0) when using this entrypoint.
+
+```ts
+import { useQuery } from '@tanstack/solid-query'
+import { createOoreClient } from '@oore/client/client'
+import { listProjectsOptions } from '@oore/client/solid-query'
+
+const client = createOoreClient({ baseUrl: 'http://127.0.0.1:8787' })
+
+const projects = useQuery(() => listProjectsOptions({ client, query: { limit: 20 } }))
+```
+
+Query keys, query option factories, and mutation option factories are generated for every compatible operation. The keys match the React Query entrypoint, tags included, so cache invalidation code works with either.
+
 ## Entrypoints
 
 | Import | Contents |
@@ -224,11 +240,12 @@ The command is named `oore-dev` so it doesn't clash with `oore`, the operator CL
 | `@oore/client/events` | Typed live event stream helper |
 | `@oore/client/logs` | Typed build-log stream helper |
 | `@oore/client/react-query` | React Query keys, option factories, and hooks |
+| `@oore/client/solid-query` | Solid Query keys and option factories |
 | `@oore/client/msw` | Generated MSW handler factories |
 | `@oore/client/msw/scenarios` | Deterministic, stateful Oore scenarios |
 | `@oore/client/valibot` | Generated Valibot schemas |
 
-The root entrypoint does not load React Query, MSW, or Valibot. The package has no default export and declares `sideEffects: false`.
+The root entrypoint does not load React Query, Solid Query, MSW, or Valibot. The package has no default export and declares `sideEffects: false`.
 
 ## Generation
 
