@@ -261,6 +261,6 @@ The package ships the exact spec it was generated from as `@oore/client/openapi.
 
 ## Releases
 
-GitHub Actions checks every pull request and every push to `main`. A daily scheduled workflow fetches `apps/docs/public/openapi.json` from the newest published oore.build release; when the schema changes, it regenerates the package, runs the full check, and opens or updates a reviewable pull request. The fetch fails if the new schema drops an operation or component schema, unless `OORE_ALLOW_SCHEMA_REMOVALS=true` is set.
+GitHub Actions checks every pull request and every push to `main`. A daily scheduled workflow fetches `contracts/openapi.json` from the newest published Oore release (falling back to `apps/docs/public/openapi.json` on that same tag only for a 404); when the schema changes, it regenerates the package, runs the full check, and opens or updates a reviewable pull request. The fetch fails if the new schema drops an operation or component schema, unless `OORE_ALLOW_SCHEMA_REMOVALS=true` is set.
 
 Conventional commits feed Release Please. Its version pull request is opened with the workflow token, which doesn't trigger `pull_request` workflows, so the release workflow dispatches CI on that branch. Merging the version pull request creates a GitHub Release, reruns the package checks from that tag, and publishes `@oore/client` through npm trusted publishing, skipping the publish when that version is already on npm. GitHub Actions are pinned to immutable commits and the publish job uses no long-lived npm token.
