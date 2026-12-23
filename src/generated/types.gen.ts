@@ -5349,7 +5349,7 @@ export type TesterGroupRequest = {
  * What an API token may do, on top of its role. A token may do the least
  * of its creator's own rights, its role, its abilities and its app list.
  */
-export type TokenAbility = 'read' | 'build' | 'release_operate' | 'release_manage' | 'manage';
+export type TokenAbility = 'read' | 'read_admin' | 'build' | 'release_operate' | 'release_manage' | 'manage';
 
 export type TriggerConfig = {
     /**

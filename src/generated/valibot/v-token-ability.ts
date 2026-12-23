@@ -4,6 +4,7 @@ import * as v from 'valibot'
 
 export const vTokenAbility = v.picklist([
     'read',
+    'read_admin',
     'build',
     'release_operate',
     'release_manage',
