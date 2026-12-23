@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.56.0](https://github.com/oore-ci/oore-client-js/compare/v0.55.0...v0.56.0) (2026-12-23)
+
+
+### Features
+
+* add the read_admin token ability ([#140](https://github.com/oore-ci/oore-client-js/issues/140)) ([7134ee2](https://github.com/oore-ci/oore-client-js/commit/7134ee2ae7046434885bca87fcfe9e77c360db47))
+
+
+### Bug Fixes
+
+* **schema:** fetch tagged core contracts with legacy release fallback ([#138](https://github.com/oore-ci/oore-client-js/issues/138)) ([3fd7d6c](https://github.com/oore-ci/oore-client-js/commit/3fd7d6c864258f54061980b4cf01cc88a9f74ba7))
+
 ## [0.55.0](https://github.com/oore-ci/oore-client-js/compare/v0.54.0...v0.55.0) (2026-12-09)
 
 
