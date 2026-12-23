@@ -2,6 +2,7 @@
 
 import * as v from 'valibot'
 import { vBuildPlatform } from './v-build-platform.js'
+import { vBuildStatus } from './v-build-status.js'
 import { vProjectRole } from './v-project-role.js'
 import { vScmProvider } from './v-scm-provider.js'
 
@@ -23,6 +24,12 @@ export const vProject = v.object({
         v.string(),
         v.bigint()
     ]), v.transform(x => BigInt(x)), v.minValue(BigInt('-9223372036854775808'), 'Invalid value: Expected int64 to be >= -9223372036854775808'), v.maxValue(BigInt('9223372036854775807'), 'Invalid value: Expected int64 to be <= 9223372036854775807'))),
+    last_build_finished_at: v.nullish(v.pipe(v.union([
+        v.number(),
+        v.string(),
+        v.bigint()
+    ]), v.transform(x => BigInt(x)), v.minValue(BigInt('-9223372036854775808'), 'Invalid value: Expected int64 to be >= -9223372036854775808'), v.maxValue(BigInt('9223372036854775807'), 'Invalid value: Expected int64 to be <= 9223372036854775807'))),
+    last_build_status: v.nullish(vBuildStatus),
     live_version: v.nullish(v.string()),
     name: v.string(),
     platforms: v.array(vBuildPlatform),

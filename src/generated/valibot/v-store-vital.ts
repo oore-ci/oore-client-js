@@ -6,7 +6,10 @@ import { vStoreVitalPoint } from './v-store-vital-point.js'
 
 export const vStoreVital = v.object({
     kind: vStoreVitalKind,
+    measured_through: v.nullish(v.string()),
+    over_since: v.nullish(v.string()),
     points: v.array(vStoreVitalPoint),
+    previous: v.nullish(v.number()),
     threshold: v.nullish(v.number()),
     unit: v.string(),
     value: v.nullish(v.number())
