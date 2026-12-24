@@ -1092,7 +1092,8 @@ export type BuildInsightsResponse = {
      */
     duration: DurationPercentiles;
     /**
-     * Up to five pipelines with the most failures in the window.
+     * Pipelines with failures in the window, longest current streak first.
+     * Up to `failing_limit`, five unless asked for more.
      */
     failing_pipelines: Array<FailingPipelineInsights>;
     /**
@@ -2014,6 +2015,38 @@ export type EventStreamResync = {
 };
 
 /**
+ * A certificate or provisioning profile that expires soon or already has.
+ */
+export type ExpiringSigning = {
+    /**
+     * The app a profile is for.
+     */
+    bundle_id?: string | null;
+    expires_at: number;
+    /**
+     * Set when the file is in the app's signing library.
+     */
+    identity_id?: string | null;
+    /**
+     * Stays the same for the same file.
+     */
+    key: string;
+    kind: ExpiringSigningKind;
+    /**
+     * Name of the signing identity or pipeline that holds the file.
+     */
+    name: string;
+    /**
+     * Set when the file is kept on a pipeline.
+     */
+    pipeline_id?: string | null;
+    project_id: string;
+    project_name: string;
+};
+
+export type ExpiringSigningKind = 'certificate' | 'profile';
+
+/**
  * `POST /v1/builds/{build_id}/explanation`.
  */
 export type ExplainBuildRequest = {
@@ -2687,6 +2720,13 @@ export type ListBuildsResponse = {
     total: number;
 };
 
+export type ListExpiringSigningResponse = {
+    /**
+     * Soonest first; what already expired comes before the rest.
+     */
+    signing: Array<ExpiringSigning>;
+};
+
 export type ListInstallationsResponse = {
     installations: Array<IntegrationInstallation>;
 };
@@ -2805,6 +2845,17 @@ export type ListSourceRepositoriesResponse = {
 
 export type ListTesterGroupsResponse = {
     groups: Array<TesterGroup>;
+};
+
+export type ListUserProjectsResponse = {
+    /**
+     * An owner or admin opens every app, whatever `projects` says.
+     */
+    all_projects: boolean;
+    /**
+     * The apps the user is a member of, by name.
+     */
+    projects: Array<UserProject>;
 };
 
 export type ListUsersResponse = {
@@ -3486,6 +3537,11 @@ export type Project = {
      */
     last_build_at?: number | null;
     /**
+     * When the build behind `last_build_status` finished.
+     */
+    last_build_finished_at?: number | null;
+    last_build_status?: null | BuildStatus;
+    /**
      * Version of the newest store release that is rolling out or complete.
      */
     live_version?: string | null;
@@ -3766,6 +3822,16 @@ export type RecentFeedback = {
     feedback: BuildFeedback;
     project_id: string;
     project_name: string;
+};
+
+/**
+ * `POST /v1/store-vitals/refresh`: read the stores now.
+ */
+export type RefreshStoreVitalsRequest = {
+    /**
+     * Only this project's apps. Omitted reads every app the caller can see.
+     */
+    project_id?: string | null;
 };
 
 export type RegisterIosDeviceRequest = {
@@ -5109,6 +5175,17 @@ export type StepResult = {
 };
 
 /**
+ * An app version a store names.
+ */
+export type StoreAppVersion = {
+    version_code: number;
+    /**
+     * Known when a build or release of the app has this version code.
+     */
+    version_name?: string | null;
+};
+
+/**
  * Store health of one app: a project shipped to one store under one package name or bundle id.
  */
 export type StoreAppVitals = {
@@ -5121,7 +5198,8 @@ export type StoreAppVitals = {
      */
     error?: string | null;
     /**
-     * Most-reported issues of the last 28 days. Google Play only.
+     * The issues that reached the most people in the last 28 days. Google
+     * Play only.
      */
     issues: Array<StoreErrorIssue>;
     project_id: string;
@@ -5131,6 +5209,11 @@ export type StoreAppVitals = {
      */
     refreshed_at?: number | null;
     store: ReleaseStore;
+    /**
+     * Up to 20 app versions in use, newest version code first. Google Play
+     * only; absent until the store has been read for them.
+     */
+    versions?: Array<StoreVersionVitals> | null;
     vitals: Array<StoreVital>;
 };
 
@@ -5139,11 +5222,13 @@ export type StoreAppVitals = {
  */
 export type StoreErrorIssue = {
     cause: string;
+    first_version?: null | StoreAppVersion;
     /**
      * `crash` or `anr`.
      */
     kind: string;
     last_reported_at?: number | null;
+    last_version?: null | StoreAppVersion;
     location: string;
     reports: number;
     /**
@@ -5213,12 +5298,53 @@ export type StoreSyncResponse = {
     errors: Array<string>;
 };
 
+/**
+ * Store health of one app version on the newest day with data.
+ */
+export type StoreVersionVitals = {
+    /**
+     * 7-day user-weighted user-perceived ANR rate, 0..1.
+     */
+    anr_rate?: number | null;
+    /**
+     * 7-day user-weighted user-perceived crash rate, 0..1.
+     */
+    crash_rate?: number | null;
+    /**
+     * `users` as a part of everyone who used the app that day, 0..1. Someone
+     * who updated counts in both versions, so shares need not add up to 1.
+     */
+    share?: number | null;
+    /**
+     * People who used this version that day, rounded by the store.
+     */
+    users?: number | null;
+    version_code: number;
+    /**
+     * Known when a build or release of the app has this version code.
+     */
+    version_name?: string | null;
+};
+
 export type StoreVital = {
     kind: StoreVitalKind;
+    /**
+     * `YYYY-MM-DD` of the last day `value` covers. Google Play only.
+     */
+    measured_through?: string | null;
+    /**
+     * `YYYY-MM-DD` of the first day of the current unbroken stretch at or
+     * over `threshold`, looking back 57 days. Google Play only.
+     */
+    over_since?: string | null;
     /**
      * Oldest first.
      */
     points: Array<StoreVitalPoint>;
+    /**
+     * The same 28-day rate, 28 days before `measured_through`. Google Play only.
+     */
+    previous?: number | null;
     /**
      * Where the store starts treating the value as bad: Play's bad-behavior
      * threshold, or Apple's recommended goal.
@@ -5247,11 +5373,41 @@ export type StoreVitalPoint = {
      * `YYYY-MM-DD` for Google Play, the app version for the App Store.
      */
     label: string;
+    /**
+     * People active that day, the number the rate is measured on. Rounded by
+     * the store. Google Play only.
+     */
+    users?: number | null;
     value?: number | null;
+};
+
+/**
+ * How far a refresh got, counted in store entries: one app in one store.
+ */
+export type StoreVitalsRefresh = {
+    /**
+     * Entries of `read` the store refused; their `error` says why.
+     */
+    failed: number;
+    /**
+     * Entries read by this refresh or moments before it, also those the
+     * store refused.
+     */
+    read: number;
+    /**
+     * Entries the refresh was asked for.
+     */
+    total: number;
+    /**
+     * Entries not read yet: `total` less `read`. They are read on their
+     * schedule, or by asking again.
+     */
+    waiting: number;
 };
 
 export type StoreVitalsResponse = {
     apps: Array<StoreAppVitals>;
+    refresh?: null | StoreVitalsRefresh;
 };
 
 export type StreamTokenResponse = {
@@ -5706,6 +5862,11 @@ export type User = {
      * A person, or a service account that cannot sign in.
      */
     kind?: UserKind;
+    /**
+     * How many apps the user can open; for owners and admins that is every
+     * app. Only in the user list.
+     */
+    project_count?: number | null;
     role: UserRole;
     status: UserStatus;
     updated_at: number;
@@ -5719,6 +5880,18 @@ export type UserKind = 'person' | 'service';
 
 export type UserProfileResponse = {
     user: User;
+};
+
+/**
+ * An app a user can open.
+ */
+export type UserProject = {
+    project_id: string;
+    project_name: string;
+    /**
+     * What the user can do in the app. A QA viewer is always a viewer.
+     */
+    role: ProjectRole;
 };
 
 export type UserRole = 'owner' | 'admin' | 'developer' | 'qa_viewer';
@@ -7302,7 +7475,7 @@ export type ListBuildsData = {
          */
         created_before?: number;
         /**
-         * Search builds, case-insensitively, by build number (with or without #), part of the branch, the start of the commit SHA, or part of the pipeline or project name. At most 200 characters.
+         * Search builds, case-insensitively, by build number (with or without #), part of the branch, the start of the commit SHA or app version, or part of the commit title, commit author, pipeline or project name. At most 200 characters.
          */
         q?: string;
         /**
@@ -7389,6 +7562,10 @@ export type GetBuildInsightsData = {
          * Caller's UTC offset for daily buckets, -720 to 840 (default 0)
          */
         utc_offset_minutes?: number;
+        /**
+         * Most failing pipelines to list, 1 to 200 (default 5)
+         */
+        failing_limit?: number;
     };
     url: '/v1/builds/insights';
 };
@@ -15467,6 +15644,36 @@ export type SetupTrustedProxyConfigureResponses = {
 
 export type SetupTrustedProxyConfigureResponse2 = SetupTrustedProxyConfigureResponses[keyof SetupTrustedProxyConfigureResponses];
 
+export type ListExpiringSigningData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * How many days ahead to look, 1 to 365 (default 30)
+         */
+        days?: number;
+    };
+    url: '/v1/signing/expiring';
+};
+
+export type ListExpiringSigningErrors = {
+    /**
+     * Invalid input
+     */
+    400: ApiError;
+};
+
+export type ListExpiringSigningError = ListExpiringSigningErrors[keyof ListExpiringSigningErrors];
+
+export type ListExpiringSigningResponses = {
+    /**
+     * Expiring files, soonest first
+     */
+    200: ListExpiringSigningResponse;
+};
+
+export type ListExpiringSigningResponse2 = ListExpiringSigningResponses[keyof ListExpiringSigningResponses];
+
 export type GetStoreVitalsData = {
     body?: never;
     path?: never;
@@ -15484,11 +15691,23 @@ export type GetStoreVitalsResponses = {
 export type GetStoreVitalsResponse = GetStoreVitalsResponses[keyof GetStoreVitalsResponses];
 
 export type RefreshStoreVitalsData = {
-    body?: never;
+    /**
+     * Optional app
+     */
+    body?: null | RefreshStoreVitalsRequest;
     path?: never;
     query?: never;
     url: '/v1/store-vitals/refresh';
 };
+
+export type RefreshStoreVitalsErrors = {
+    /**
+     * Project not found
+     */
+    404: ApiError;
+};
+
+export type RefreshStoreVitalsError = RefreshStoreVitalsErrors[keyof RefreshStoreVitalsErrors];
 
 export type RefreshStoreVitalsResponses = {
     /**
@@ -15990,6 +16209,40 @@ export type ReEnableUserResponses = {
 };
 
 export type ReEnableUserResponse2 = ReEnableUserResponses[keyof ReEnableUserResponses];
+
+export type ListUserProjectsData = {
+    body?: never;
+    path: {
+        /**
+         * User ID
+         */
+        user_id: string;
+    };
+    query?: never;
+    url: '/v1/users/{user_id}/projects';
+};
+
+export type ListUserProjectsErrors = {
+    /**
+     * Forbidden
+     */
+    403: ApiError;
+    /**
+     * User not found
+     */
+    404: ApiError;
+};
+
+export type ListUserProjectsError = ListUserProjectsErrors[keyof ListUserProjectsErrors];
+
+export type ListUserProjectsResponses = {
+    /**
+     * The user's apps
+     */
+    200: ListUserProjectsResponse;
+};
+
+export type ListUserProjectsResponse2 = ListUserProjectsResponses[keyof ListUserProjectsResponses];
 
 export type UpdateUserRoleData = {
     body: UpdateUserRoleRequest;

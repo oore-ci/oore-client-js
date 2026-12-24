@@ -2,7 +2,9 @@
 
 import * as v from 'valibot'
 import { vStoreAppVitals } from './v-store-app-vitals.js'
+import { vStoreVitalsRefresh } from './v-store-vitals-refresh.js'
 
 export const vStoreVitalsResponse = v.object({
-    apps: v.array(vStoreAppVitals)
+    apps: v.array(vStoreAppVitals),
+    refresh: v.nullish(vStoreVitalsRefresh)
 });

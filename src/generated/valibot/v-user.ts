@@ -16,6 +16,11 @@ export const vUser = v.object({
     email: v.string(),
     id: v.string(),
     kind: v.optional(vUserKind),
+    project_count: v.nullish(v.pipe(v.union([
+        v.number(),
+        v.string(),
+        v.bigint()
+    ]), v.transform(x => BigInt(x)), v.minValue(BigInt('-9223372036854775808'), 'Invalid value: Expected int64 to be >= -9223372036854775808'), v.maxValue(BigInt('9223372036854775807'), 'Invalid value: Expected int64 to be <= 9223372036854775807'))),
     role: vUserRole,
     status: vUserStatus,
     updated_at: v.pipe(v.union([
