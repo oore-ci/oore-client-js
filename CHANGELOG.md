@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.59.0](https://github.com/oore-ci/oore-client-js/compare/v0.58.0...v0.59.0) (2026-12-24)
+
+
+### Features
+
+* **schema:** Firebase connection, version use and TestFlight usage ([#145](https://github.com/oore-ci/oore-client-js/issues/145)) ([1fc3914](https://github.com/oore-ci/oore-client-js/commit/1fc39141afa2b359fd21434bf6a30133a8caf4d6))
+
+
+### Bug Fixes
+
+* **schema:** list Firebase with the app's stores ([#147](https://github.com/oore-ci/oore-client-js/issues/147)) ([86a0b5e](https://github.com/oore-ci/oore-client-js/commit/86a0b5e4ddf385c4ab961087c7213066be0cbbe0))
+
 ## [0.58.0](https://github.com/oore-ci/oore-client-js/compare/v0.57.0...v0.58.0) (2026-12-24)
 
 
