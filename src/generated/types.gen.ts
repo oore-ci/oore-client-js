@@ -3992,6 +3992,7 @@ export type Release = {
      * together. App Store releases only.
      */
     store_status?: string | null;
+    testflight_usage?: null | TestflightUsage;
     /**
      * Play track, or TestFlight group / `app_store`.
      */
@@ -5525,6 +5526,21 @@ export type TesterGroupRequest = {
      * 1 to 80 characters, unique on the instance.
      */
     name: string;
+};
+
+/**
+ * TestFlight's counts for one build, over all the tester groups that have it.
+ */
+export type TestflightUsage = {
+    crashes: number;
+    feedback: number;
+    installs: number;
+    invites: number;
+    /**
+     * When Oore read the counts.
+     */
+    read_at: number;
+    sessions: number;
 };
 
 /**
