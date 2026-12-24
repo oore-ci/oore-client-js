@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.58.0](https://github.com/oore-ci/oore-client-js/compare/v0.57.0...v0.58.0) (2026-12-24)
+
+
+### Features
+
+* **schema:** app logos ([#143](https://github.com/oore-ci/oore-client-js/issues/143)) ([3a7b8b4](https://github.com/oore-ci/oore-client-js/commit/3a7b8b412db18c089b9ae5c1ca03c99efa4efe0a))
+
 ## [0.57.0](https://github.com/oore-ci/oore-client-js/compare/v0.56.0...v0.57.0) (2026-12-24)
 
 
