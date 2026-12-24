@@ -2781,6 +2781,17 @@ export type ListProjectEnvironmentsResponse = {
     promotions: Array<EnvironmentPromotion>;
 };
 
+export type ListProjectLogosResponse = {
+    /**
+     * One for each app that has a logo.
+     */
+    logos: Array<ProjectLogo>;
+    /**
+     * Oore has yet to look for the logo of some app.
+     */
+    pending: boolean;
+};
+
 export type ListProjectMemberCandidatesResponse = {
     candidates: Array<ProjectMemberCandidate>;
 };
@@ -3694,6 +3705,21 @@ export type ProjectGooglePlayConnection = {
     service_account_secret_present: boolean;
     updated_at: number;
 };
+
+export type ProjectLogo = {
+    project_id: string;
+    source: ProjectLogoSource;
+    /**
+     * Path of the image on this Oore. It needs no session, cannot be
+     * guessed, and is a new one whenever the picture changes.
+     */
+    url: string;
+};
+
+/**
+ * Where an app's logo comes from.
+ */
+export type ProjectLogoSource = 'custom' | 'app' | 'repository';
 
 export type ProjectMember = {
     created_at: number;
@@ -5740,6 +5766,13 @@ export type UpdateProjectEnvironmentRequest = {
 export type UpdateProjectGooglePlayConnectionRequest = {
     package_name?: string | null;
     service_account_secret: string;
+};
+
+export type UpdateProjectLogoRequest = {
+    /**
+     * A PNG, JPEG or WebP image, base64 encoded, at most 5 MiB decoded.
+     */
+    image_base64: string;
 };
 
 export type UpdateProjectMemberRequest = {
@@ -10596,6 +10629,22 @@ export type ListPipelineWorkflowsResponses = {
 
 export type ListPipelineWorkflowsResponse = ListPipelineWorkflowsResponses[keyof ListPipelineWorkflowsResponses];
 
+export type ListProjectLogosData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/project-logos';
+};
+
+export type ListProjectLogosResponses = {
+    /**
+     * Logos
+     */
+    200: ListProjectLogosResponse;
+};
+
+export type ListProjectLogosResponse2 = ListProjectLogosResponses[keyof ListProjectLogosResponses];
+
 export type ListProjectsData = {
     body?: never;
     path?: never;
@@ -11211,6 +11260,82 @@ export type AddProjectFavoriteResponses = {
 };
 
 export type AddProjectFavoriteResponse = AddProjectFavoriteResponses[keyof AddProjectFavoriteResponses];
+
+export type RemoveProjectLogoData = {
+    body?: never;
+    path: {
+        /**
+         * Project ID
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/v1/projects/{project_id}/logo';
+};
+
+export type RemoveProjectLogoErrors = {
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Project not found
+     */
+    404: ApiError;
+};
+
+export type RemoveProjectLogoError = RemoveProjectLogoErrors[keyof RemoveProjectLogoErrors];
+
+export type RemoveProjectLogoResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type RemoveProjectLogoResponse = RemoveProjectLogoResponses[keyof RemoveProjectLogoResponses];
+
+export type SetProjectLogoData = {
+    body: UpdateProjectLogoRequest;
+    path: {
+        /**
+         * Project ID
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/v1/projects/{project_id}/logo';
+};
+
+export type SetProjectLogoErrors = {
+    /**
+     * Not an image Oore can read
+     */
+    400: ApiError;
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Project not found
+     */
+    404: ApiError;
+    /**
+     * Image larger than 5 MiB
+     */
+    413: ApiError;
+};
+
+export type SetProjectLogoError = SetProjectLogoErrors[keyof SetProjectLogoErrors];
+
+export type SetProjectLogoResponses = {
+    /**
+     * Logo saved
+     */
+    200: ProjectLogo;
+};
+
+export type SetProjectLogoResponse = SetProjectLogoResponses[keyof SetProjectLogoResponses];
 
 export type ListProjectMembersData = {
     body?: never;
@@ -12426,6 +12551,36 @@ export type TestProjectGooglePlayConnectionResponses = {
 };
 
 export type TestProjectGooglePlayConnectionResponse = TestProjectGooglePlayConnectionResponses[keyof TestProjectGooglePlayConnectionResponses];
+
+export type GetProjectLogoImageData = {
+    body?: never;
+    path: {
+        /**
+         * Key from the logo's `url`
+         */
+        key: string;
+    };
+    query?: never;
+    url: '/v1/public/project-logos/{key}';
+};
+
+export type GetProjectLogoImageErrors = {
+    /**
+     * No such logo
+     */
+    404: ApiError;
+};
+
+export type GetProjectLogoImageError = GetProjectLogoImageErrors[keyof GetProjectLogoImageErrors];
+
+export type GetProjectLogoImageResponses = {
+    /**
+     * Logo
+     */
+    200: BinaryPayload;
+};
+
+export type GetProjectLogoImageResponse = GetProjectLogoImageResponses[keyof GetProjectLogoImageResponses];
 
 export type GetSetupStatusData = {
     body?: never;
