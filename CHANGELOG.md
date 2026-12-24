@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.57.0](https://github.com/oore-ci/oore-client-js/compare/v0.56.0...v0.57.0) (2026-12-24)
+
+
+### Features
+
+* **schema:** vitals per version, expiring signing and a person's apps ([#141](https://github.com/oore-ci/oore-client-js/issues/141)) ([a01b642](https://github.com/oore-ci/oore-client-js/commit/a01b6426bad2b291a8ef45959b91aae1ed84b540))
+
 ## [0.56.0](https://github.com/oore-ci/oore-client-js/compare/v0.55.0...v0.56.0) (2026-12-23)
 
 
