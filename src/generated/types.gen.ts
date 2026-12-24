@@ -3687,6 +3687,49 @@ export type ProjectEnvironment = {
     updated_at: number;
 };
 
+export type ProjectFirebaseApp = {
+    /**
+     * Such as `1:1234567890:android:321abc456def7890`.
+     */
+    app_id: string;
+    /**
+     * Why the newest read failed.
+     */
+    error?: string | null;
+    /**
+     * `android` or `ios`.
+     */
+    platform: string;
+    /**
+     * When Oore last read Crashlytics for it.
+     */
+    read_at?: number | null;
+};
+
+/**
+ * The Firebase project an app reports its crashes to.
+ */
+export type ProjectFirebaseConnection = {
+    apps: Array<ProjectFirebaseApp>;
+    /**
+     * The secret holding the service account JSON key.
+     */
+    service_account_secret: string;
+    /**
+     * Whether the app can read a secret with that name.
+     */
+    service_account_secret_present: boolean;
+    updated_at: number;
+};
+
+/**
+ * `GET /v1/projects/{project_id}/firebase`
+ */
+export type ProjectFirebaseResponse = {
+    connection?: null | ProjectFirebaseConnection;
+    project_id: string;
+};
+
 /**
  * An app's Google Play connection: the service account key its pipelines
  * upload with, and the app's package.
@@ -3801,6 +3844,18 @@ export type ProjectStoresResponse = {
      */
     overrides: Array<ProjectStoreOverride>;
     project_id: string;
+};
+
+/**
+ * `GET /v1/projects/{project_id}/version-use`
+ */
+export type ProjectVersionUseResponse = {
+    /**
+     * Whether the app is connected to Firebase, which counts all of this.
+     */
+    connected: boolean;
+    project_id: string;
+    stores: Array<StoreVersionUse>;
 };
 
 export type PromotionDecisionRequest = {
@@ -5326,6 +5381,30 @@ export type StoreSyncResponse = {
 };
 
 /**
+ * Who has each version of an app on one store.
+ */
+export type StoreVersionUse = {
+    /**
+     * The UTC days of every version's `shares`, oldest first. The last one is
+     * today, which is not over.
+     */
+    days: Array<string>;
+    /**
+     * Why the newest read failed; the numbers are then from `read_at`.
+     */
+    error?: string | null;
+    /**
+     * When Crashlytics said this. Absent until it was first read.
+     */
+    read_at?: number | null;
+    store: ReleaseStore;
+    /**
+     * Newest version first.
+     */
+    versions: Array<VersionUse>;
+};
+
+/**
  * Store health of one app version on the newest day with data.
  */
 export type StoreVersionVitals = {
@@ -5777,6 +5856,15 @@ export type UpdateProjectEnvironmentRequest = {
 };
 
 /**
+ * `PUT /v1/projects/{project_id}/firebase`. At least one app ID is needed.
+ */
+export type UpdateProjectFirebaseRequest = {
+    android_app_id?: string | null;
+    ios_app_id?: string | null;
+    service_account_secret: string;
+};
+
+/**
  * `PUT /v1/projects/{project_id}/stores/google-play`
  */
 export type UpdateProjectGooglePlayConnectionRequest = {
@@ -5974,6 +6062,47 @@ export type ValidatePipelineResponse = {
 };
 
 /**
+ * An older version over the same days, so both rates mean the same.
+ */
+export type VersionComparison = {
+    build: string;
+    crash_free: number;
+    devices: number;
+    version_name: string;
+};
+
+/**
+ * A crash or ANR Crashlytics grouped.
+ */
+export type VersionIssue = {
+    /**
+     * Devices it happened on in the last 7 days.
+     */
+    devices?: number | null;
+    id: string;
+    /**
+     * `crash` or `anr`.
+     */
+    kind: string;
+    /**
+     * Closed in Crashlytics before, and back in this version.
+     */
+    regressed: boolean;
+    /**
+     * Usually the error.
+     */
+    subtitle: string;
+    /**
+     * Usually the file or method it happened in.
+     */
+    title: string;
+    /**
+     * The issue in the Firebase console.
+     */
+    url?: string | null;
+};
+
+/**
  * The release notes of one app version (such as 2.5.1). Every build of the
  * version shows them, and every store upload and promotion of it sends
  * them: TestFlight "What to Test", App Store "What's New" and Google Play.
@@ -6002,6 +6131,37 @@ export type VersionReleaseNotes = {
      * Who last edited the notes in Oore.
      */
     updated_by?: string | null;
+    version_name: string;
+};
+
+/**
+ * Who has one build of an app and how it does for them. Crashlytics counts
+ * installations of the app that opened it, not everyone who has it.
+ */
+export type VersionUse = {
+    /**
+     * Android version code or iOS build number.
+     */
+    build: string;
+    compared?: null | VersionComparison;
+    /**
+     * The part of those devices it never crashed on, 0..1.
+     */
+    crash_free?: number | null;
+    /**
+     * Devices that opened it in the last 7 days.
+     */
+    devices?: number | null;
+    /**
+     * Crashes and ANRs first seen in it or back in it, most devices first,
+     * up to 10. Absent for versions that are not among the 3 newest.
+     */
+    new_issues?: Array<VersionIssue> | null;
+    /**
+     * Its part of the devices that opened the app, for each of the store's
+     * `days`, 0..1. A device that updated counts in both versions that day.
+     */
+    shares?: Array<number | null>;
     version_name: string;
 };
 
@@ -11277,6 +11437,112 @@ export type AddProjectFavoriteResponses = {
 
 export type AddProjectFavoriteResponse = AddProjectFavoriteResponses[keyof AddProjectFavoriteResponses];
 
+export type DeleteProjectFirebaseData = {
+    body?: never;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/v1/projects/{project_id}/firebase';
+};
+
+export type DeleteProjectFirebaseErrors = {
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * App not found
+     */
+    404: ApiError;
+};
+
+export type DeleteProjectFirebaseError = DeleteProjectFirebaseErrors[keyof DeleteProjectFirebaseErrors];
+
+export type DeleteProjectFirebaseResponses = {
+    /**
+     * Firebase connection
+     */
+    200: ProjectFirebaseResponse;
+};
+
+export type DeleteProjectFirebaseResponse = DeleteProjectFirebaseResponses[keyof DeleteProjectFirebaseResponses];
+
+export type GetProjectFirebaseData = {
+    body?: never;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/v1/projects/{project_id}/firebase';
+};
+
+export type GetProjectFirebaseErrors = {
+    /**
+     * App not found
+     */
+    404: ApiError;
+};
+
+export type GetProjectFirebaseError = GetProjectFirebaseErrors[keyof GetProjectFirebaseErrors];
+
+export type GetProjectFirebaseResponses = {
+    /**
+     * Firebase connection
+     */
+    200: ProjectFirebaseResponse;
+};
+
+export type GetProjectFirebaseResponse = GetProjectFirebaseResponses[keyof GetProjectFirebaseResponses];
+
+export type UpdateProjectFirebaseData = {
+    body: UpdateProjectFirebaseRequest;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/v1/projects/{project_id}/firebase';
+};
+
+export type UpdateProjectFirebaseErrors = {
+    /**
+     * Invalid app ID, or Crashlytics refused; the message says what to change
+     */
+    400: ApiError;
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * App not found
+     */
+    404: ApiError;
+    /**
+     * Google did not answer
+     */
+    502: ApiError;
+};
+
+export type UpdateProjectFirebaseError = UpdateProjectFirebaseErrors[keyof UpdateProjectFirebaseErrors];
+
+export type UpdateProjectFirebaseResponses = {
+    /**
+     * Firebase connection
+     */
+    200: ProjectFirebaseResponse;
+};
+
+export type UpdateProjectFirebaseResponse = UpdateProjectFirebaseResponses[keyof UpdateProjectFirebaseResponses];
+
 export type RemoveProjectLogoData = {
     body?: never;
     path: {
@@ -12567,6 +12833,36 @@ export type TestProjectGooglePlayConnectionResponses = {
 };
 
 export type TestProjectGooglePlayConnectionResponse = TestProjectGooglePlayConnectionResponses[keyof TestProjectGooglePlayConnectionResponses];
+
+export type GetProjectVersionUseData = {
+    body?: never;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/v1/projects/{project_id}/version-use';
+};
+
+export type GetProjectVersionUseErrors = {
+    /**
+     * App not found
+     */
+    404: ApiError;
+};
+
+export type GetProjectVersionUseError = GetProjectVersionUseErrors[keyof GetProjectVersionUseErrors];
+
+export type GetProjectVersionUseResponses = {
+    /**
+     * Use of each version
+     */
+    200: ProjectVersionUseResponse;
+};
+
+export type GetProjectVersionUseResponse = GetProjectVersionUseResponses[keyof GetProjectVersionUseResponses];
 
 export type GetProjectLogoImageData = {
     body?: never;
