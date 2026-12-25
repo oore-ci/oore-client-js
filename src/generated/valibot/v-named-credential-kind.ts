@@ -2,6 +2,4 @@
 
 import * as v from 'valibot'
 
-export const vDeletePipelineSecretQuery = v.object({
-    force: v.optional(v.boolean())
-});
+export const vNamedCredentialKind = v.picklist(['secret', 'signing_identity']);

@@ -2,6 +2,7 @@
 
 import * as v from 'valibot'
 import { vCredentialKind } from './v-credential-kind.js'
+import { vCredentialMention } from './v-credential-mention.js'
 import { vCredentialUse } from './v-credential-use.js'
 import { vSecretScope } from './v-secret-scope.js'
 
@@ -21,15 +22,18 @@ export const vCredential = v.object({
     issuer_id: v.nullish(v.string()),
     kind: vCredentialKind,
     name: v.string(),
+    named_in: v.optional(v.array(vCredentialMention)),
     overridden: v.optional(v.boolean()),
     pipeline_id: v.nullish(v.string()),
     pipeline_name: v.nullish(v.string()),
     project_id: v.nullish(v.string()),
+    project_name: v.nullish(v.string()),
     scope: vSecretScope,
     updated_at: v.pipe(v.union([
         v.number(),
         v.string(),
         v.bigint()
     ]), v.transform(x => BigInt(x)), v.minValue(BigInt('-9223372036854775808'), 'Invalid value: Expected int64 to be >= -9223372036854775808'), v.maxValue(BigInt('9223372036854775807'), 'Invalid value: Expected int64 to be <= 9223372036854775807')),
+    updated_by: v.nullish(v.string()),
     used_by: v.optional(v.array(vCredentialUse))
 });
