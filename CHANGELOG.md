@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.67.0](https://github.com/oore-ci/oore-client-js/compare/v0.66.0...v0.67.0) (2026-12-25)
+
+
+### Features
+
+* **schema:** retry a step once per key, and default a token's role to its maker's ([#168](https://github.com/oore-ci/oore-client-js/issues/168)) ([b56bd10](https://github.com/oore-ci/oore-client-js/commit/b56bd1097c9f55839c82f8645c506597bcfa73d4))
+
 ## [0.66.0](https://github.com/oore-ci/oore-client-js/compare/v0.65.0...v0.66.0) (2026-12-25)
 
 
