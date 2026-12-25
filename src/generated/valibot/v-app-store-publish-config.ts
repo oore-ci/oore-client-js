@@ -5,6 +5,7 @@ import { vAppStoreDestination } from './v-app-store-destination.js'
 import { vAppStoreListing } from './v-app-store-listing.js'
 import { vAppStoreReleaseNote } from './v-app-store-release-note.js'
 import { vAppStoreReleaseType } from './v-app-store-release-type.js'
+import { vPhasedReleasePolicy } from './v-phased-release-policy.js'
 import { vPublishPreflight } from './v-publish-preflight.js'
 
 export const vAppStorePublishConfig = v.object({
@@ -15,6 +16,7 @@ export const vAppStorePublishConfig = v.object({
     listing: v.optional(v.array(vAppStoreListing)),
     listing_dir: v.nullish(v.string()),
     phased_release: v.optional(v.boolean()),
+    phased_release_policy: v.nullish(vPhasedReleasePolicy),
     preflight: v.optional(vPublishPreflight),
     release_notes: v.array(vAppStoreReleaseNote),
     release_notes_dir: v.nullish(v.string()),
