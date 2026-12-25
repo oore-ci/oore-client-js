@@ -2,6 +2,6 @@
 
 import * as v from 'valibot'
 
-export const vDeleteInstanceSecretQuery = v.object({
-    force: v.optional(v.boolean())
+export const vDetachCredentialRequest = v.strictObject({
+    project_id: v.nullish(v.string())
 });

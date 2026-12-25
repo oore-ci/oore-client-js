@@ -2,6 +2,6 @@
 
 import * as v from 'valibot'
 
-export const vDeleteAppStoreConnectKeyQuery = v.object({
-    force: v.optional(v.boolean())
+export const vUpdateCredentialPath = v.object({
+    id: v.string()
 });

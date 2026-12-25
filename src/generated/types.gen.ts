@@ -1801,20 +1801,30 @@ export type Credential = {
      */
     name: string;
     /**
+     * Pipeline files that name it. They do not stop a deletion, but builds
+     * from them fail once it is gone or renamed.
+     */
+    named_in?: Array<CredentialMention>;
+    /**
      * The app has a secret of the same name, which wins over this one.
      */
     overridden?: boolean;
     pipeline_id?: string | null;
     pipeline_name?: string | null;
     project_id?: string | null;
+    project_name?: string | null;
     /**
      * `instance` belongs to the organization and every app can use it.
      */
     scope: SecretScope;
     updated_at: number;
     /**
-     * Connections and pipeline settings that use it. Pipeline files and
-     * commands that name it are not listed.
+     * The name or email of who added or last changed it.
+     */
+    updated_by?: string | null;
+    /**
+     * Connections and pipeline settings that use it. It cannot be deleted
+     * until it is removed from all of them.
      */
     used_by?: Array<CredentialUse>;
 };
@@ -1823,6 +1833,19 @@ export type Credential = {
  * What a stored credential is.
  */
 export type CredentialKind = 'secret' | 'google_service_account' | 'app_store_connect_key' | 'android_keystore' | 'ios_distribution';
+
+/**
+ * A pipeline file that names a stored credential, as Oore last read it on
+ * the app's default branch. Oore cannot change the file.
+ */
+export type CredentialMention = {
+    /**
+     * The file's path in the app's repository.
+     */
+    path: string;
+    project_id: string;
+    project_name: string;
+};
 
 /**
  * What a stored credential is used for.
@@ -1845,6 +1868,23 @@ export type CredentialUse = {
 
 export type DeleteNotificationChannelResponse = {
     deleted: boolean;
+};
+
+/**
+ * Remove a stored credential from what uses it, without deleting it.
+ */
+export type DetachCredentialRequest = {
+    /**
+     * The app to remove it from. Without it, every app.
+     */
+    project_id?: string | null;
+};
+
+export type DetachCredentialResponse = {
+    /**
+     * The uses it was removed from.
+     */
+    removed: Array<CredentialUse>;
 };
 
 /**
@@ -2998,6 +3038,19 @@ export type McpOAuthRequestSummary = {
     role: UserRole;
     status: McpOAuthRequestStatus;
 };
+
+/**
+ * A secret or signing identity that a pipeline file names.
+ */
+export type NamedCredential = {
+    kind: NamedCredentialKind;
+    name: string;
+};
+
+/**
+ * What a pipeline file calls a stored credential.
+ */
+export type NamedCredentialKind = 'secret' | 'signing_identity';
 
 export type NotificationChannel = {
     channel_type: NotificationChannelType;
@@ -4378,6 +4431,10 @@ export type RepositoryWorkflowExecutionPreview = {
  * Secret-free representation of a repository-owned pipeline config.
  */
 export type RepositoryWorkflowPreview = {
+    /**
+     * Secrets and signing identities the file names.
+     */
+    credentials?: Array<NamedCredential>;
     errors: Array<string>;
     execution?: null | RepositoryWorkflowExecutionPreview;
     path: string;
@@ -5754,6 +5811,17 @@ export type UpdateAiSettingsRequest = {
 };
 
 /**
+ * Change a stored Android keystore. What is left out stays as it is.
+ */
+export type UpdateAndroidKeystoreInput = {
+    key_alias?: string | null;
+    key_password?: string | null;
+    keystore_base64?: string | null;
+    keystore_filename?: string | null;
+    store_password?: string | null;
+};
+
+/**
  * Rename a shared key or replace it. Omitted fields keep their stored value;
  * a new `key_id` requires a new private key.
  */
@@ -5774,6 +5842,22 @@ export type UpdateArtifactStorageSettingsRequest = {
     secret_access_key?: string | null;
 };
 
+/**
+ * Rename a stored credential, or change who can use it. What uses it
+ * follows the new name.
+ */
+export type UpdateCredentialRequest = {
+    name?: string | null;
+    /**
+     * The one app that keeps it. Refused while another app uses it.
+     */
+    project_id?: string | null;
+    /**
+     * `true` shares it with every app of the organization.
+     */
+    shared?: boolean | null;
+};
+
 export type UpdateExternalAccessNetworkSettingsRequest = {
     allowed_origins: Array<string>;
     artifact_delivery_url?: string | null;
@@ -5789,6 +5873,26 @@ export type UpdateInstancePreferencesRequest = {
     mcp_enabled?: boolean | null;
     remote_auth_mode?: null | RemoteAuthMode;
     runtime_mode?: null | RuntimeMode;
+};
+
+/**
+ * Change a stored iOS certificate or its profiles. What is left out stays
+ * as it is.
+ */
+export type UpdateIosDistributionInput = {
+    /**
+     * Bundle IDs whose stored profile stays. A new profile for the same
+     * bundle ID wins.
+     */
+    keep_bundle_ids?: Array<string> | null;
+    p12_base64?: string | null;
+    p12_filename?: string | null;
+    p12_password?: string | null;
+    /**
+     * New provisioning profiles. They take the place of all stored ones,
+     * except those `keep_bundle_ids` names.
+     */
+    profiles?: Array<IosProfileInput> | null;
 };
 
 export type UpdateJobStatusRequest = {
@@ -5981,12 +6085,11 @@ export type UpdateRunnerResponse = {
 };
 
 /**
- * Rename an identity, or replace its material (the whole input for its
- * kind).
+ * Rename an identity, or change its material.
  */
 export type UpdateSigningIdentityRequest = {
-    android?: null | AndroidKeystoreInput;
-    ios?: null | IosDistributionInput;
+    android?: null | UpdateAndroidKeystoreInput;
+    ios?: null | UpdateIosDistributionInput;
     name?: string | null;
 };
 
@@ -6620,12 +6723,7 @@ export type DeleteAppStoreConnectKeyData = {
          */
         id: string;
     };
-    query?: {
-        /**
-         * Delete it even when apps or pipelines use it
-         */
-        force?: boolean;
-    };
+    query?: never;
     url: '/v1/app-store-connect-keys/{id}';
 };
 
@@ -8810,7 +8908,12 @@ export type GetBuildTestResultsResponse = GetBuildTestResultsResponses[keyof Get
 export type ListInstanceCredentialsData = {
     body?: never;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Also list what each app keeps for itself
+         */
+        apps?: boolean;
+    };
     url: '/v1/credentials';
 };
 
@@ -8831,6 +8934,120 @@ export type ListInstanceCredentialsResponses = {
 };
 
 export type ListInstanceCredentialsResponse = ListInstanceCredentialsResponses[keyof ListInstanceCredentialsResponses];
+
+export type DeleteCredentialData = {
+    body?: never;
+    path: {
+        /**
+         * Credential ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/v1/credentials/{id}';
+};
+
+export type DeleteCredentialErrors = {
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Credential not found
+     */
+    404: ApiError;
+    /**
+     * Apps or pipelines still use it
+     */
+    409: ApiError;
+};
+
+export type DeleteCredentialError = DeleteCredentialErrors[keyof DeleteCredentialErrors];
+
+export type DeleteCredentialResponses = {
+    /**
+     * Deleted
+     */
+    200: OkResponse;
+};
+
+export type DeleteCredentialResponse = DeleteCredentialResponses[keyof DeleteCredentialResponses];
+
+export type UpdateCredentialData = {
+    body: UpdateCredentialRequest;
+    path: {
+        /**
+         * Credential ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/v1/credentials/{id}';
+};
+
+export type UpdateCredentialErrors = {
+    /**
+     * Invalid name or owner
+     */
+    400: ApiError;
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Credential not found
+     */
+    404: ApiError;
+    /**
+     * The name is taken, or another app uses it
+     */
+    409: ApiError;
+};
+
+export type UpdateCredentialError = UpdateCredentialErrors[keyof UpdateCredentialErrors];
+
+export type UpdateCredentialResponses = {
+    /**
+     * Saved
+     */
+    200: OkResponse;
+};
+
+export type UpdateCredentialResponse = UpdateCredentialResponses[keyof UpdateCredentialResponses];
+
+export type DetachCredentialData = {
+    body: DetachCredentialRequest;
+    path: {
+        /**
+         * Credential ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/v1/credentials/{id}/detach';
+};
+
+export type DetachCredentialErrors = {
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Credential not found
+     */
+    404: ApiError;
+};
+
+export type DetachCredentialError = DetachCredentialErrors[keyof DetachCredentialErrors];
+
+export type DetachCredentialResponses = {
+    /**
+     * Removed
+     */
+    200: DetachCredentialResponse;
+};
+
+export type DetachCredentialResponse2 = DetachCredentialResponses[keyof DetachCredentialResponses];
 
 export type GetDeviceRegistrationData = {
     body?: never;
@@ -10429,12 +10646,7 @@ export type DeletePipelineSecretData = {
          */
         name: string;
     };
-    query?: {
-        /**
-         * Delete even when Google Play or Firebase uses the secret
-         */
-        force?: boolean;
-    };
+    query?: never;
     url: '/v1/pipelines/{pipeline_id}/secrets/{name}';
 };
 
@@ -12222,12 +12434,7 @@ export type DeleteProjectSecretData = {
          */
         name: string;
     };
-    query?: {
-        /**
-         * Delete even when Google Play or Firebase uses the secret
-         */
-        force?: boolean;
-    };
+    query?: never;
     url: '/v1/projects/{project_id}/secrets/{name}';
 };
 
@@ -12362,12 +12569,7 @@ export type DeleteSigningIdentityData = {
          */
         identity_id: string;
     };
-    query?: {
-        /**
-         * Delete it even when pipelines sign with it
-         */
-        force?: boolean;
-    };
+    query?: never;
     url: '/v1/projects/{project_id}/signing-identities/{identity_id}';
 };
 
@@ -14951,12 +15153,7 @@ export type DeleteInstanceSecretData = {
          */
         name: string;
     };
-    query?: {
-        /**
-         * Delete even when Google Play or Firebase uses the secret
-         */
-        force?: boolean;
-    };
+    query?: never;
     url: '/v1/secrets/{name}';
 };
 

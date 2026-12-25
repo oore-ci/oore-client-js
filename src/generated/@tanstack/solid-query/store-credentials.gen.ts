@@ -47,7 +47,7 @@ export const deleteAppStoreConnectKeyMutationKey = (options?: Partial<Options<De
 /**
  * Delete App Store Connect key
  *
- * Refused while an app or a pipeline uses the key, unless `force` is set. Then those apps are disconnected from App Store Connect, and pipelines that sign with the key stop signing. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
+ * Refused while an app or a pipeline uses the key. Remove it from them first with `POST /v1/credentials/{id}/detach`. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
  */
 export const deleteAppStoreConnectKeyMutation = (options?: Partial<Options<DeleteAppStoreConnectKeyData>>): MutationOptions<DeleteAppStoreConnectKeyResponse, DeleteAppStoreConnectKeyError, Options<DeleteAppStoreConnectKeyData>> => {
     const mutationOptions: MutationOptions<DeleteAppStoreConnectKeyResponse, DeleteAppStoreConnectKeyError, Options<DeleteAppStoreConnectKeyData>> = {

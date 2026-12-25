@@ -295,7 +295,7 @@ export const deleteSigningIdentityMutationKey = (options?: Partial<Options<Delet
 /**
  * Delete a signing identity
  *
- * Refused while a pipeline or its workflow settings pick it, unless `force` is set. Then signing is turned off in those pipelines.
+ * Refused while a pipeline signs with it. Remove it from them first with `POST /v1/credentials/{id}/detach`.
  */
 export const deleteSigningIdentityMutation = (options?: Partial<Options<DeleteSigningIdentityData>>): MutationOptions<DeleteSigningIdentityResponse, DeleteSigningIdentityError, Options<DeleteSigningIdentityData>> => {
     const mutationOptions: MutationOptions<DeleteSigningIdentityResponse, DeleteSigningIdentityError, Options<DeleteSigningIdentityData>> = {
@@ -312,7 +312,9 @@ export const deleteSigningIdentityMutation = (options?: Partial<Options<DeleteSi
 export const updateSigningIdentityMutationKey = (options?: Partial<Options<UpdateSigningIdentityData>>) => createMutationKey('updateSigningIdentity', options, ['Projects']);
 
 /**
- * Rename a signing identity or replace its material
+ * Rename a signing identity or change its material
+ *
+ * What the request leaves out stays as it is, so one profile or a password can be replaced alone.
  */
 export const updateSigningIdentityMutation = (options?: Partial<Options<UpdateSigningIdentityData>>): MutationOptions<UpdateSigningIdentityResponse, UpdateSigningIdentityError, Options<UpdateSigningIdentityData>> => {
     const mutationOptions: MutationOptions<UpdateSigningIdentityResponse, UpdateSigningIdentityError, Options<UpdateSigningIdentityData>> = {

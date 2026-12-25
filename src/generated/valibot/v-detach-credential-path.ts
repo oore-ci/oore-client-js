@@ -2,6 +2,6 @@
 
 import * as v from 'valibot'
 
-export const vDeleteSigningIdentityQuery = v.object({
-    force: v.optional(v.boolean())
+export const vDetachCredentialPath = v.object({
+    id: v.string()
 });

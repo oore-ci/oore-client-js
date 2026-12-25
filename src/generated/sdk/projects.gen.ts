@@ -190,7 +190,7 @@ export const createSigningIdentity = <ThrowOnError extends boolean = true>(optio
 /**
  * Delete a signing identity
  *
- * Refused while a pipeline or its workflow settings pick it, unless `force` is set. Then signing is turned off in those pipelines.
+ * Refused while a pipeline signs with it. Remove it from them first with `POST /v1/credentials/{id}/detach`.
  */
 export const deleteSigningIdentity = <ThrowOnError extends boolean = true>(options: Options<DeleteSigningIdentityData, ThrowOnError>): RequestResult<DeleteSigningIdentityResponses, DeleteSigningIdentityErrors, ThrowOnError, 'data'> => options.client.delete<DeleteSigningIdentityResponses, DeleteSigningIdentityErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
@@ -200,7 +200,9 @@ export const deleteSigningIdentity = <ThrowOnError extends boolean = true>(optio
 });
 
 /**
- * Rename a signing identity or replace its material
+ * Rename a signing identity or change its material
+ *
+ * What the request leaves out stays as it is, so one profile or a password can be replaced alone.
  */
 export const updateSigningIdentity = <ThrowOnError extends boolean = true>(options: Options<UpdateSigningIdentityData, ThrowOnError>): RequestResult<UpdateSigningIdentityResponses, UpdateSigningIdentityErrors, ThrowOnError, 'data'> => options.client.patch<UpdateSigningIdentityResponses, UpdateSigningIdentityErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',

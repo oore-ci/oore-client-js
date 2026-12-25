@@ -35,7 +35,7 @@ export const createAppStoreConnectKey = <ThrowOnError extends boolean = true>(op
 /**
  * Delete App Store Connect key
  *
- * Refused while an app or a pipeline uses the key, unless `force` is set. Then those apps are disconnected from App Store Connect, and pipelines that sign with the key stop signing. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
+ * Refused while an app or a pipeline uses the key. Remove it from them first with `POST /v1/credentials/{id}/detach`. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
  */
 export const deleteAppStoreConnectKey = <ThrowOnError extends boolean = true>(options: Options<DeleteAppStoreConnectKeyData, ThrowOnError>): RequestResult<DeleteAppStoreConnectKeyResponses, DeleteAppStoreConnectKeyErrors, ThrowOnError, 'data'> => options.client.delete<DeleteAppStoreConnectKeyResponses, DeleteAppStoreConnectKeyErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',

@@ -2,6 +2,6 @@
 
 import * as v from 'valibot'
 
-export const vDeleteProjectSecretQuery = v.object({
-    force: v.optional(v.boolean())
+export const vDeleteCredentialPath = v.object({
+    id: v.string()
 });
