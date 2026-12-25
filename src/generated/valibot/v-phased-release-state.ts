@@ -2,6 +2,8 @@
 
 import * as v from 'valibot'
 
-export const vListPipelineIosDevicesPath = v.object({
-    pipeline_id: v.string()
-});
+export const vPhasedReleaseState = v.picklist([
+    'waiting',
+    'active',
+    'paused'
+]);

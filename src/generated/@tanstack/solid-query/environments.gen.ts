@@ -28,7 +28,7 @@ export const createProjectEnvironmentMutationKey = (options?: Partial<Options<Cr
 /**
  * Create environment
  *
- * Adds an environment at the end of the promotion path. Requires the project maintainer role. A release recorded on the environment's store and track belongs to it.
+ * Adds an environment at the end of the promotion path. Requires the project maintainer role, and the right to change notification channels to set `notification_channel_id`. A release recorded on the environment's store and track belongs to it.
  */
 export const createProjectEnvironmentMutation = (options?: Partial<Options<CreateProjectEnvironmentData>>): MutationOptions<CreateProjectEnvironmentResponse, CreateProjectEnvironmentError, Options<CreateProjectEnvironmentData>> => {
     const mutationOptions: MutationOptions<CreateProjectEnvironmentResponse, CreateProjectEnvironmentError, Options<CreateProjectEnvironmentData>> = {
@@ -66,7 +66,7 @@ export const updateProjectEnvironmentMutationKey = (options?: Partial<Options<Up
 /**
  * Update environment
  *
- * Changes the name, track, approval rule, rollout policy or position. Requires the project maintainer role.
+ * Changes the name, track, approval rule, rollout policy, notification channel or position. Requires the project maintainer role, and the right to change notification channels to set `notification_channel_id`.
  */
 export const updateProjectEnvironmentMutation = (options?: Partial<Options<UpdateProjectEnvironmentData>>): MutationOptions<UpdateProjectEnvironmentResponse, UpdateProjectEnvironmentError, Options<UpdateProjectEnvironmentData>> => {
     const mutationOptions: MutationOptions<UpdateProjectEnvironmentResponse, UpdateProjectEnvironmentError, Options<UpdateProjectEnvironmentData>> = {

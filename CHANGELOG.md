@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.62.0](https://github.com/oore-ci/oore-client-js/compare/v0.61.0...v0.62.0) (2026-12-25)
+
+
+### Features
+
+* **schema:** phased release status and policy ([#154](https://github.com/oore-ci/oore-client-js/issues/154)) ([785eeaf](https://github.com/oore-ci/oore-client-js/commit/785eeaf74f5fafa7e51f9f82008c7503a554e3bb))
+
+## [0.61.0](https://github.com/oore-ci/oore-client-js/compare/v0.60.0...v0.61.0) (2026-12-25)
+
+
+### Features
+
+* **schema:** notification channel on environments ([#153](https://github.com/oore-ci/oore-client-js/issues/153)) ([830ae99](https://github.com/oore-ci/oore-client-js/commit/830ae990de8866ee4029b36f88e55ca803971f0f))
+
+## [0.60.0](https://github.com/oore-ci/oore-client-js/compare/v0.59.0...v0.60.0) (2026-12-25)
+
+
+### Features
+
+* **schema:** add submission schedules and the release calendar ([#152](https://github.com/oore-ci/oore-client-js/issues/152)) ([6175faa](https://github.com/oore-ci/oore-client-js/commit/6175faaf25d16e3824ae41a5b2d0f114d90bd0c6))
+
+
+### Bug Fixes
+
+* **cli:** keep a saved token with the URL it was saved for ([#148](https://github.com/oore-ci/oore-client-js/issues/148)) ([35f41d3](https://github.com/oore-ci/oore-client-js/commit/35f41d3549e66080b9f5b97115f4012da50fcc24))
+* fix six small client bugs from the code audit ([#150](https://github.com/oore-ci/oore-client-js/issues/150)) ([a06bc54](https://github.com/oore-ci/oore-client-js/commit/a06bc54d891d9228dcf03b0373c8e97820afccc6))
+
 ## [0.59.0](https://github.com/oore-ci/oore-client-js/compare/v0.58.0...v0.59.0) (2026-12-24)
 
 

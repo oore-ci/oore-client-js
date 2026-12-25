@@ -2,6 +2,6 @@
 
 import * as v from 'valibot'
 
-export const vSyncPipelineIosSigningPath = v.object({
-    pipeline_id: v.string()
+export const vCancelSubmissionPath = v.object({
+    release_id: v.string()
 });

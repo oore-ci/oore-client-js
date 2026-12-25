@@ -2,7 +2,7 @@
 
 import { type DefaultBodyType, http, type HttpHandler, HttpResponse, type HttpResponseResolver, type RequestHandlerOptions as RequestHandlerOptions2 } from 'msw';
 
-import type { AbortArtifactData, AbortArtifactResponses, AddProjectFavoriteResponses, AddProjectMemberData, AddProjectMemberResponses, AppendBuildLogsData, AppendBuildLogsResponses, ApproveApprovalRequestResponses, ApproveBuildData, ApproveBuildResponses, ApproveDeviceLoginData, ApproveDeviceLoginResponses, ApproveMcpOauthRequestData, ApproveMcpOauthRequestResponses, ApprovePromotionData, ApprovePromotionResponses, ApproveReleaseData, ApproveReleaseResponses, AttachScheduleReleaseData, AttachScheduleReleaseResponses, BrowseLocalGitDirectoriesResponses, CancelBuildResponses, CheckGitlabPersonalTokenResponses, CheckJobAppStorePreflightData, CheckJobAppStorePreflightResponses, ClaimJobData, ClaimJobResponses, ClientOptions, CompleteArtifactData, CompleteArtifactResponses, CompleteReleaseData, CompleteReleaseResponses, CompleteSetupResponses, ConfigureExternalAccessOidcData, ConfigureExternalAccessOidcResponses, ConfigureOidcData, ConfigureOidcResponses, CreateApiTokenData, CreateApiTokenResponses, CreateAppStoreConnectKeyData, CreateAppStoreConnectKeyResponses, CreateArtifactData, CreateArtifactInstallLinkResponses, CreateArtifactResponses, CreateBuildData, CreateBuildFeedbackData, CreateBuildFeedbackResponses, CreateBuildResponses, CreateDeviceRegistrationData, CreateDeviceRegistrationResponses, CreateInstanceSecretData, CreateInstanceSecretResponses, CreateLatestInstallLinkData, CreateLatestInstallLinkResponses, CreateLocalGitIntegrationData, CreateLocalGitIntegrationResponses, CreateNotificationChannelData, CreateNotificationChannelResponses, CreatePipelineData, CreatePipelineResponses, CreatePipelineSecretData, CreatePipelineSecretResponses, CreateProjectData, CreateProjectEnvironmentData, CreateProjectEnvironmentResponses, CreateProjectResponses, CreateProjectSecretData, CreateProjectSecretResponses, CreateReleaseData, CreateReleaseResponses, CreateSampleProjectResponses, CreateScopedDownloadTokenData, CreateScopedDownloadTokenResponses, CreateServiceAccountData, CreateServiceAccountResponses, CreateSigningIdentityData, CreateSigningIdentityResponses, CreateStreamTokenResponses, CreateTesterGroupData, CreateTesterGroupResponses, DeleteAppStoreConnectKeyResponses, DeleteInstanceSecretResponses, DeleteIntegrationResponses, DeleteLatestInstallLinkResponses, DeleteLocalGitIntegrationResponses, DeleteNotificationChannelResponses, DeletePipelineResponses, DeletePipelineSecretResponses, DeleteProjectAppStoreConnectionResponses, DeleteProjectEnvironmentResponses, DeleteProjectFirebaseResponses, DeleteProjectGooglePlayConnectionResponses, DeleteProjectResponses, DeleteProjectRetentionResponses, DeleteProjectSecretResponses, DeleteReleaseFreezeResponses, DeleteRunnerResponses, DeleteSigningIdentityResponses, DeleteTesterGroupResponses, DeleteUserResponses, DenyApprovalRequestResponses, DenyDeviceLoginResponses, DenyMcpOauthRequestResponses, DetachScheduleReleaseData, DetachScheduleReleaseResponses, DetectProjectAppResponses, DiscoverRepositoryWorkflowsResponses, DownloadLocalArtifactInstallResponses, DownloadLocalArtifactLegacyResponses, DownloadLocalArtifactResponses, DraftReleaseNotesResponses, ExplainBuildData, ExplainBuildResponses, ExportPipelineYamlData, ExportPipelineYamlResponses, FrontendPairData, FrontendPairResponses, GenerateDownloadLinkResponses, GetAiSettingsResponses, GetApprovalRequestResponses, GetArtifactStorageSettingsResponses, GetAuditLogActivityResponses, GetBuildAnalysisResponses, GetBuildDiagnosisResponses, GetBuildExplanationResponses, GetBuildFailureHintResponses, GetBuildFeedbackScreenshotResponses, GetBuildInsightsResponses, GetBuildLogsResponses, GetBuildRehearsalResponses, GetBuildResponses, GetBuildSizeReportResponses, GetBuildTestResultsResponses, GetBuildTrendsResponses, GetDeviceLoginResponses, GetDeviceRegistrationResponses, GetExternalAccessNetworkSettingsResponses, GetExternalAccessOidcResponses, GetExternalAccessPreflightResponses, GetExternalAccessTrustedProxySettingsResponses, GetInboxResponses, GetInstanceMetaResponses, GetInstancePreferencesResponses, GetIntegrationResponses, GetIosInstallManifestResponses, GetIosInstallManifestV1Responses, GetJobAndroidSigningResponses, GetJobIosSigningResponses, GetJobPublishPlanResponses, GetJobRetryArtifactsResponses, GetJobSecretsResponses, GetJobStatusResponses, GetMcpOauthRequestResponses, GetMeResponses, GetNotificationChannelResponses, GetNotificationPreferencesResponses, GetOpenapiSpecResponses, GetPipelineAndroidSigningResponses, GetPipelineAppStorePublishResponses, GetPipelineGooglePlayPublishResponses, GetPipelineIosSigningResponses, GetPipelinePublishReadinessResponses, GetPipelineResponses, GetProjectFirebaseResponses, GetProjectLogoImageResponses, GetProjectResponses, GetProjectRetentionResponses, GetProjectStoresResponses, GetProjectVersionUseResponses, GetPromotionReadinessResponses, GetReleaseNotesResponses, GetReleaseResponses, GetRetentionLastCleanupResponses, GetRetentionPolicyResponses, GetRunnerResponses, GetRuntimeUpdatePreflightResponses, GetRuntimeUpdateStatusResponses, GetSetupStatusResponses, GetSetupSummaryResponses, GetStoreVitalsResponses, GetWebPushConfigResponses, GetWeeklyDigestResponses, GithubCallbackResponses, GithubCompleteData, GithubCompleteResponses, GithubCreatePageResponses, GithubInstalledResponses, GithubStartData, GithubStartResponses, GithubWebhookResponses, GitlabAuthorizeData, GitlabAuthorizeResponses, GitlabCallbackResponses, GitlabCheckoutDiscoveryResponses, GitlabCheckoutUploadPackData, GitlabCheckoutUploadPackResponses, GitlabStartData, GitlabStartResponses, GitlabWebhookResponses, HaltReleaseData, HaltReleaseResponses, HealthzResponses, ImportPipelineYamlData, ImportPipelineYamlResponses, InviteUserData, InviteUserResponses, KeepBuildResponses, ListAllPipelinesResponses, ListApiTokensResponses, ListApprovalRequestsResponses, ListAppStoreConnectKeysResponses, ListArtifactsResponses, ListAuditLogsResponses, ListBuildActorsResponses, ListBuildArtifactsData, ListBuildArtifactsResponses, ListBuildFeedbackResponses, ListBuildInstallsResponses, ListBuildSharesResponses, ListBuildsResponses, ListExpiringSigningResponses, ListInstallationsResponses, ListInstanceSecretsResponses, ListIntegrationsResponses, ListLatestInstallLinksResponses, ListLocalGitIntegrationsResponses, ListNotificationChannelsResponses, ListNotificationDeliveriesResponses, ListOperatorIncidentsResponses, ListPipelineIosDevicesResponses, ListPipelineSecretsResponses, ListPipelinesResponses, ListPipelineWorkflowSettingsResponses, ListPipelineWorkflowsResponses, ListProjectArtifactsResponses, ListProjectEnvironmentsResponses, ListProjectLogosResponses, ListProjectMemberCandidatesResponses, ListProjectMembersResponses, ListProjectSecretsResponses, ListProjectsResponses, ListRecentFeedbackResponses, ListReleaseEventsResponses, ListReleaseFreezesResponses, ListReleasesResponses, ListRepositoriesResponses, ListRepositoryConfigFilesResponses, ListRunnersResponses, ListScopedDownloadTokensResponses, ListSigningIdentitiesResponses, ListSourceRepositoriesResponses, ListTesterGroupsResponses, ListUserProjectsResponses, ListUsersResponses, LocalLoginData, LocalLoginResponses, LogoutResponses, MarkOperatorIncidentReadResponses, MarkRejectedReleaseData, MarkRejectedReleaseResponses, MarkSentForReviewReleaseData, MarkSentForReviewReleaseResponses, MetricsResponses, OidcCallbackData, OidcCallbackResponses, OidcStartResponses, PauseReleaseData, PauseReleaseResponses, PlanPipelineData, PlanPipelineResponses, PollDeviceLoginData, PollDeviceLoginResponses, PreviewBuildChangelogResponses, PromoteBuildData, PromoteBuildResponses, PullFromReviewReleaseData, PullFromReviewReleaseResponses, PurgeRunnerCachesResponses, RaiseReleaseData, RaiseReleaseResponses, ReadyzResponses, ReEnableUserResponses, RefreshRepositoryConfigFilesResponses, RefreshStoreVitalsData, RefreshStoreVitalsResponses, RegisterPipelineIosDeviceData, RegisterPipelineIosDeviceResponses, RegisterRunnerData, RegisterRunnerResponses, RejectBuildData, RejectBuildResponses, RejectPromotionData, RejectPromotionResponses, ReleaseNowReleaseData, ReleaseNowReleaseResponses, RemoveProjectFavoriteResponses, RemoveProjectLogoResponses, RemoveProjectMemberResponses, ReplaceGitlabPersonalTokenData, ReplaceGitlabPersonalTokenResponses, ReportBuildIdentityData, ReportBuildIdentityResponses, ReportJobAnalysisData, ReportJobAnalysisResponses, ReportJobPublishResultData, ReportJobPublishResultResponses, ReportJobRehearsalData, ReportJobRehearsalResponses, ReportJobTestResultsData, ReportJobTestResultsResponses, RepositoryAvatarResponses, RerunBuildResponses, ResubmitReleaseData, ResubmitReleaseResponses, ResumeReleaseData, ResumeReleaseResponses, RetryBuildStepData, RetryBuildStepResponses, RetryReleaseData, RetryReleaseResponses, RevokeApiTokenResponses, RevokeScopedDownloadTokenResponses, RotateGitlabRepositoryWebhookSecretResponses, RotateInstanceSecretData, RotateInstanceSecretResponses, RotatePipelineSecretData, RotatePipelineSecretResponses, RotateProjectSecretData, RotateProjectSecretResponses, RunnerHeartbeatData, RunnerHeartbeatResponses, SendBuildToGroupData, SendBuildToGroupResponses, SendTestWebPushResponses, SendWeeklyDigestResponses, SetProjectLogoData, SetProjectLogoResponses, SetReleaseFreezeData, SetReleaseFreezeResponses, SetupLocalOwnerCreateData, SetupLocalOwnerCreateResponses, SetupOidcStartData, SetupOidcStartResponses, SetupOidcVerifyData, SetupOidcVerifyResponses, SetupOwnerClaimTrustedProxyResponses, SetupPreferencesData, SetupPreferencesResponses, SetupTrustedProxyConfigureData, SetupTrustedProxyConfigureResponses, StartDeviceLoginData, StartDeviceLoginResponses, StartRuntimeUpdateResponses, StreamBuildLogsResponses, StreamEventsResponses, SubscribeWebPushData, SubscribeWebPushResponses, SyncInstallationsData, SyncInstallationsResponses, SyncPipelineIosSigningResponses, SyncStoreReleasesData, SyncStoreReleasesResponses, TestAiSettingsResponses, TestNotificationChannelResponses, TestOidcConnectionData, TestOidcConnectionResponses, TestProjectAppStoreConnectionData, TestProjectAppStoreConnectionResponses, TestProjectGooglePlayConnectionData, TestProjectGooglePlayConnectionResponses, TrustedProxyLoginResponses, UnkeepBuildResponses, UnsubscribeWebPushData, UnsubscribeWebPushResponses, UpdateAiSettingsData, UpdateAiSettingsResponses, UpdateAppStoreConnectKeyData, UpdateAppStoreConnectKeyResponses, UpdateArtifactStorageSettingsData, UpdateArtifactStorageSettingsResponses, UpdateExternalAccessNetworkSettingsData, UpdateExternalAccessNetworkSettingsResponses, UpdateExternalAccessTrustedProxySettingsData, UpdateExternalAccessTrustedProxySettingsResponses, UpdateInstancePreferencesData, UpdateInstancePreferencesResponses, UpdateJobStatusData, UpdateJobStatusResponses, UpdateNotificationChannelData, UpdateNotificationChannelResponses, UpdateNotificationPreferencesData, UpdateNotificationPreferencesResponses, UpdatePipelineAndroidSigningData, UpdatePipelineAndroidSigningResponses, UpdatePipelineAppStorePublishData, UpdatePipelineAppStorePublishResponses, UpdatePipelineData, UpdatePipelineGooglePlayPublishData, UpdatePipelineGooglePlayPublishResponses, UpdatePipelineIosSigningData, UpdatePipelineIosSigningResponses, UpdatePipelineResponses, UpdatePipelineWorkflowSettingsData, UpdatePipelineWorkflowSettingsResponses, UpdateProjectAppStoreConnectionData, UpdateProjectAppStoreConnectionResponses, UpdateProjectData, UpdateProjectEnvironmentData, UpdateProjectEnvironmentResponses, UpdateProjectFirebaseData, UpdateProjectFirebaseResponses, UpdateProjectGooglePlayConnectionData, UpdateProjectGooglePlayConnectionResponses, UpdateProjectMemberData, UpdateProjectMemberResponses, UpdateProjectResponses, UpdateProjectRetentionData, UpdateProjectRetentionResponses, UpdateReleaseNotesData, UpdateReleaseNotesResponses, UpdateRetentionPolicyData, UpdateRetentionPolicyResponses, UpdateRunnerData, UpdateRunnerResponses, UpdateSigningIdentityData, UpdateSigningIdentityResponses, UpdateTesterGroupData, UpdateTesterGroupResponses, UpdateUserRoleData, UpdateUserRoleResponses, UploadLocalArtifactData, UploadLocalArtifactResponses, ValidatePipelineData, ValidatePipelineResponses, VerifyBootstrapTokenData, VerifyBootstrapTokenResponses } from './types.gen.js';
+import type { AbortArtifactData, AbortArtifactResponses, AddProjectFavoriteResponses, AddProjectMemberData, AddProjectMemberResponses, AppendBuildLogsData, AppendBuildLogsResponses, ApproveApprovalRequestResponses, ApproveBuildData, ApproveBuildResponses, ApproveDeviceLoginData, ApproveDeviceLoginResponses, ApproveMcpOauthRequestData, ApproveMcpOauthRequestResponses, ApprovePromotionData, ApprovePromotionResponses, ApproveReleaseData, ApproveReleaseResponses, AttachScheduleReleaseData, AttachScheduleReleaseResponses, BrowseLocalGitDirectoriesResponses, CancelBuildResponses, CancelSubmissionResponses, CheckGitlabPersonalTokenResponses, CheckJobAppStorePreflightData, CheckJobAppStorePreflightResponses, ClaimJobData, ClaimJobResponses, ClientOptions, CompleteArtifactData, CompleteArtifactResponses, CompleteReleaseData, CompleteReleaseResponses, CompleteSetupResponses, ConfigureExternalAccessOidcData, ConfigureExternalAccessOidcResponses, ConfigureOidcData, ConfigureOidcResponses, CreateApiTokenData, CreateApiTokenResponses, CreateAppStoreConnectKeyData, CreateAppStoreConnectKeyResponses, CreateArtifactData, CreateArtifactInstallLinkResponses, CreateArtifactResponses, CreateBuildData, CreateBuildFeedbackData, CreateBuildFeedbackResponses, CreateBuildResponses, CreateDeviceRegistrationData, CreateDeviceRegistrationResponses, CreateInstanceSecretData, CreateInstanceSecretResponses, CreateLatestInstallLinkData, CreateLatestInstallLinkResponses, CreateLocalGitIntegrationData, CreateLocalGitIntegrationResponses, CreateNotificationChannelData, CreateNotificationChannelResponses, CreatePipelineData, CreatePipelineResponses, CreatePipelineSecretData, CreatePipelineSecretResponses, CreateProjectData, CreateProjectEnvironmentData, CreateProjectEnvironmentResponses, CreateProjectResponses, CreateProjectSecretData, CreateProjectSecretResponses, CreateReleaseData, CreateReleaseResponses, CreateSampleProjectResponses, CreateScopedDownloadTokenData, CreateScopedDownloadTokenResponses, CreateServiceAccountData, CreateServiceAccountResponses, CreateSigningIdentityData, CreateSigningIdentityResponses, CreateStreamTokenResponses, CreateTesterGroupData, CreateTesterGroupResponses, DeleteAppStoreConnectKeyResponses, DeleteInstanceSecretResponses, DeleteIntegrationResponses, DeleteLatestInstallLinkResponses, DeleteLocalGitIntegrationResponses, DeleteNotificationChannelResponses, DeletePipelineResponses, DeletePipelineSecretResponses, DeleteProjectAppStoreConnectionResponses, DeleteProjectEnvironmentResponses, DeleteProjectFirebaseResponses, DeleteProjectGooglePlayConnectionResponses, DeleteProjectResponses, DeleteProjectRetentionResponses, DeleteProjectSecretResponses, DeleteReleaseFreezeResponses, DeleteRunnerResponses, DeleteSigningIdentityResponses, DeleteTesterGroupResponses, DeleteUserResponses, DenyApprovalRequestResponses, DenyDeviceLoginResponses, DenyMcpOauthRequestResponses, DetachScheduleReleaseData, DetachScheduleReleaseResponses, DetectProjectAppResponses, DiscoverRepositoryWorkflowsResponses, DownloadLocalArtifactInstallResponses, DownloadLocalArtifactLegacyResponses, DownloadLocalArtifactResponses, DraftReleaseNotesResponses, ExplainBuildData, ExplainBuildResponses, ExportPipelineYamlData, ExportPipelineYamlResponses, FrontendPairData, FrontendPairResponses, GenerateDownloadLinkResponses, GetAiSettingsResponses, GetApprovalRequestResponses, GetArtifactStorageSettingsResponses, GetAuditLogActivityResponses, GetBuildAnalysisResponses, GetBuildDiagnosisResponses, GetBuildExplanationResponses, GetBuildFailureHintResponses, GetBuildFeedbackScreenshotResponses, GetBuildInsightsResponses, GetBuildLogsResponses, GetBuildRehearsalResponses, GetBuildResponses, GetBuildSizeReportResponses, GetBuildTestResultsResponses, GetBuildTrendsResponses, GetDeviceLoginResponses, GetDeviceRegistrationResponses, GetExternalAccessNetworkSettingsResponses, GetExternalAccessOidcResponses, GetExternalAccessPreflightResponses, GetExternalAccessTrustedProxySettingsResponses, GetInboxResponses, GetInstanceMetaResponses, GetInstancePreferencesResponses, GetIntegrationResponses, GetIosInstallManifestResponses, GetIosInstallManifestV1Responses, GetJobAndroidSigningResponses, GetJobIosSigningResponses, GetJobPublishPlanResponses, GetJobRetryArtifactsResponses, GetJobSecretsResponses, GetJobStatusResponses, GetMcpOauthRequestResponses, GetMeResponses, GetNotificationChannelResponses, GetNotificationPreferencesResponses, GetOpenapiSpecResponses, GetPipelinePublishReadinessResponses, GetPipelineResponses, GetProjectFirebaseResponses, GetProjectLogoImageResponses, GetProjectResponses, GetProjectRetentionResponses, GetProjectStoresResponses, GetProjectVersionUseResponses, GetPromotionReadinessResponses, GetReleaseCalendarResponses, GetReleaseNotesResponses, GetReleaseResponses, GetRetentionLastCleanupResponses, GetRetentionPolicyResponses, GetRunnerResponses, GetRuntimeUpdatePreflightResponses, GetRuntimeUpdateStatusResponses, GetSetupStatusResponses, GetSetupSummaryResponses, GetStoreVitalsResponses, GetWebPushConfigResponses, GetWeeklyDigestResponses, GithubCallbackResponses, GithubCompleteData, GithubCompleteResponses, GithubCreatePageResponses, GithubInstalledResponses, GithubStartData, GithubStartResponses, GithubWebhookResponses, GitlabAuthorizeData, GitlabAuthorizeResponses, GitlabCallbackResponses, GitlabCheckoutDiscoveryResponses, GitlabCheckoutUploadPackData, GitlabCheckoutUploadPackResponses, GitlabStartData, GitlabStartResponses, GitlabWebhookResponses, HaltReleaseData, HaltReleaseResponses, HealthzResponses, ImportPipelineYamlData, ImportPipelineYamlResponses, InviteUserData, InviteUserResponses, KeepBuildResponses, ListAllPipelinesResponses, ListApiTokensResponses, ListApprovalRequestsResponses, ListAppStoreConnectKeysResponses, ListArtifactsResponses, ListAuditLogsResponses, ListBuildActorsResponses, ListBuildArtifactsData, ListBuildArtifactsResponses, ListBuildFeedbackResponses, ListBuildInstallsResponses, ListBuildSharesResponses, ListBuildsResponses, ListExpiringSigningResponses, ListInstallationsResponses, ListInstanceSecretsResponses, ListIntegrationsResponses, ListLatestInstallLinksResponses, ListLocalGitIntegrationsResponses, ListNotificationChannelsResponses, ListNotificationDeliveriesResponses, ListOperatorIncidentsResponses, ListPipelineSecretsResponses, ListPipelinesResponses, ListPipelineWorkflowSettingsResponses, ListPipelineWorkflowsResponses, ListProjectArtifactsResponses, ListProjectEnvironmentsResponses, ListProjectLogosResponses, ListProjectMemberCandidatesResponses, ListProjectMembersResponses, ListProjectSecretsResponses, ListProjectsResponses, ListRecentFeedbackResponses, ListReleaseEventsResponses, ListReleaseFreezesResponses, ListReleasesResponses, ListRepositoriesResponses, ListRepositoryConfigFilesResponses, ListRunnersResponses, ListScopedDownloadTokensResponses, ListSigningIdentitiesResponses, ListSourceRepositoriesResponses, ListTesterGroupsResponses, ListUserProjectsResponses, ListUsersResponses, LocalLoginData, LocalLoginResponses, LogoutResponses, MarkOperatorIncidentReadResponses, MarkRejectedReleaseData, MarkRejectedReleaseResponses, MarkSentForReviewReleaseData, MarkSentForReviewReleaseResponses, MetricsResponses, OidcCallbackData, OidcCallbackResponses, OidcStartResponses, PauseReleaseData, PauseReleaseResponses, PlanPipelineData, PlanPipelineRefResponses, PlanPipelineResponses, PollDeviceLoginData, PollDeviceLoginResponses, PreviewBuildChangelogResponses, PromoteBuildData, PromoteBuildResponses, PullFromReviewReleaseData, PullFromReviewReleaseResponses, PurgeRunnerCachesResponses, RaiseReleaseData, RaiseReleaseResponses, ReadyzResponses, ReEnableUserResponses, RefreshRepositoryConfigFilesResponses, RefreshStoreVitalsData, RefreshStoreVitalsResponses, RegisterRunnerData, RegisterRunnerResponses, RejectBuildData, RejectBuildResponses, RejectPromotionData, RejectPromotionResponses, ReleaseNowReleaseData, ReleaseNowReleaseResponses, RemoveProjectFavoriteResponses, RemoveProjectLogoResponses, RemoveProjectMemberResponses, ReplaceGitlabPersonalTokenData, ReplaceGitlabPersonalTokenResponses, ReportBuildIdentityData, ReportBuildIdentityResponses, ReportJobAnalysisData, ReportJobAnalysisResponses, ReportJobPublishResultData, ReportJobPublishResultResponses, ReportJobRehearsalData, ReportJobRehearsalResponses, ReportJobTestResultsData, ReportJobTestResultsResponses, RepositoryAvatarResponses, RerunBuildResponses, ResubmitReleaseData, ResubmitReleaseResponses, ResumeReleaseData, ResumeReleaseResponses, RetryBuildStepData, RetryBuildStepResponses, RetryReleaseData, RetryReleaseResponses, RevokeApiTokenResponses, RevokeScopedDownloadTokenResponses, RotateGitlabRepositoryWebhookSecretResponses, RotateInstanceSecretData, RotateInstanceSecretResponses, RotatePipelineSecretData, RotatePipelineSecretResponses, RotateProjectSecretData, RotateProjectSecretResponses, RunnerHeartbeatData, RunnerHeartbeatResponses, ScheduleSubmissionData, ScheduleSubmissionResponses, SendBuildToGroupData, SendBuildToGroupResponses, SendTestWebPushResponses, SendWeeklyDigestResponses, SetProjectLogoData, SetProjectLogoResponses, SetReleaseFreezeData, SetReleaseFreezeResponses, SetupLocalOwnerCreateData, SetupLocalOwnerCreateResponses, SetupOidcStartData, SetupOidcStartResponses, SetupOidcVerifyData, SetupOidcVerifyResponses, SetupOwnerClaimTrustedProxyResponses, SetupPreferencesData, SetupPreferencesResponses, SetupTrustedProxyConfigureData, SetupTrustedProxyConfigureResponses, StartDeviceLoginData, StartDeviceLoginResponses, StartRuntimeUpdateResponses, StreamBuildLogsResponses, StreamEventsResponses, SubscribeWebPushData, SubscribeWebPushResponses, SyncInstallationsData, SyncInstallationsResponses, SyncStoreReleasesData, SyncStoreReleasesResponses, TestAiSettingsResponses, TestNotificationChannelResponses, TestOidcConnectionData, TestOidcConnectionResponses, TestProjectAppStoreConnectionData, TestProjectAppStoreConnectionResponses, TestProjectGooglePlayConnectionData, TestProjectGooglePlayConnectionResponses, TrustedProxyLoginResponses, UnkeepBuildResponses, UnsubscribeWebPushData, UnsubscribeWebPushResponses, UpdateAiSettingsData, UpdateAiSettingsResponses, UpdateAppStoreConnectKeyData, UpdateAppStoreConnectKeyResponses, UpdateArtifactStorageSettingsData, UpdateArtifactStorageSettingsResponses, UpdateExternalAccessNetworkSettingsData, UpdateExternalAccessNetworkSettingsResponses, UpdateExternalAccessTrustedProxySettingsData, UpdateExternalAccessTrustedProxySettingsResponses, UpdateInstancePreferencesData, UpdateInstancePreferencesResponses, UpdateJobStatusData, UpdateJobStatusResponses, UpdateNotificationChannelData, UpdateNotificationChannelResponses, UpdateNotificationPreferencesData, UpdateNotificationPreferencesResponses, UpdatePipelineData, UpdatePipelineResponses, UpdatePipelineWorkflowSettingsData, UpdatePipelineWorkflowSettingsResponses, UpdateProjectAppStoreConnectionData, UpdateProjectAppStoreConnectionResponses, UpdateProjectData, UpdateProjectEnvironmentData, UpdateProjectEnvironmentResponses, UpdateProjectFirebaseData, UpdateProjectFirebaseResponses, UpdateProjectGooglePlayConnectionData, UpdateProjectGooglePlayConnectionResponses, UpdateProjectMemberData, UpdateProjectMemberResponses, UpdateProjectResponses, UpdateProjectRetentionData, UpdateProjectRetentionResponses, UpdateReleaseNotesData, UpdateReleaseNotesResponses, UpdateRetentionPolicyData, UpdateRetentionPolicyResponses, UpdateRunnerData, UpdateRunnerResponses, UpdateSigningIdentityData, UpdateSigningIdentityResponses, UpdateTesterGroupData, UpdateTesterGroupResponses, UpdateUserRoleData, UpdateUserRoleResponses, UploadLocalArtifactData, UploadLocalArtifactResponses, ValidatePipelineData, ValidatePipelineResponses, VerifyBootstrapTokenData, VerifyBootstrapTokenResponses } from './types.gen.js';
 
 export type RequestHandlerOptions = RequestHandlerOptions2 & {
     baseUrl?: ClientOptions['baseUrl'];
@@ -3337,68 +3337,6 @@ export function handleUpdatePipeline(response?: HandleUpdatePipelineResponse | H
     }, options);
 }
 
-export type HandleGetPipelineAndroidSigningResponse = {
-    body: GetPipelineAndroidSigningResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `GET /v1/pipelines/{pipeline_id}/android-signing` operation.
- */
-export function handleGetPipelineAndroidSigning(response?: HandleGetPipelineAndroidSigningResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, never>, options?: RequestHandlerOptions): HttpHandler {
-    return http.get<{
-        pipeline_id: string;
-    }, never>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/android-signing`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
-export type HandleUpdatePipelineAndroidSigningResponse = {
-    body: UpdatePipelineAndroidSigningResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `PUT /v1/pipelines/{pipeline_id}/android-signing` operation.
- */
-export function handleUpdatePipelineAndroidSigning(response?: HandleUpdatePipelineAndroidSigningResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, UpdatePipelineAndroidSigningData['body']>, options?: RequestHandlerOptions): HttpHandler {
-    return http.put<{
-        pipeline_id: string;
-    }, UpdatePipelineAndroidSigningData['body']>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/android-signing`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
 export type HandleCreateDeviceRegistrationResponse = {
     body: CreateDeviceRegistrationResponses[200];
     status?: 200;
@@ -3413,161 +3351,6 @@ export function handleCreateDeviceRegistration(response?: HandleCreateDeviceRegi
     return http.post<{
         pipeline_id: string;
     }, CreateDeviceRegistrationData['body']>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/device-registrations`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
-export type HandleGetPipelineIosSigningResponse = {
-    body: GetPipelineIosSigningResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `GET /v1/pipelines/{pipeline_id}/ios-signing` operation.
- */
-export function handleGetPipelineIosSigning(response?: HandleGetPipelineIosSigningResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, never>, options?: RequestHandlerOptions): HttpHandler {
-    return http.get<{
-        pipeline_id: string;
-    }, never>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/ios-signing`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
-export type HandleUpdatePipelineIosSigningResponse = {
-    body: UpdatePipelineIosSigningResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `PUT /v1/pipelines/{pipeline_id}/ios-signing` operation.
- */
-export function handleUpdatePipelineIosSigning(response?: HandleUpdatePipelineIosSigningResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, UpdatePipelineIosSigningData['body']>, options?: RequestHandlerOptions): HttpHandler {
-    return http.put<{
-        pipeline_id: string;
-    }, UpdatePipelineIosSigningData['body']>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/ios-signing`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
-export type HandleListPipelineIosDevicesResponse = {
-    body: ListPipelineIosDevicesResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `GET /v1/pipelines/{pipeline_id}/ios-signing/devices` operation.
- */
-export function handleListPipelineIosDevices(response?: HandleListPipelineIosDevicesResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, never>, options?: RequestHandlerOptions): HttpHandler {
-    return http.get<{
-        pipeline_id: string;
-    }, never>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/ios-signing/devices`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
-export type HandleRegisterPipelineIosDeviceResponse = {
-    body: RegisterPipelineIosDeviceResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `POST /v1/pipelines/{pipeline_id}/ios-signing/devices/register` operation.
- */
-export function handleRegisterPipelineIosDevice(response?: HandleRegisterPipelineIosDeviceResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, RegisterPipelineIosDeviceData['body']>, options?: RequestHandlerOptions): HttpHandler {
-    return http.post<{
-        pipeline_id: string;
-    }, RegisterPipelineIosDeviceData['body']>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/ios-signing/devices/register`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
-export type HandleSyncPipelineIosSigningResponse = {
-    body: SyncPipelineIosSigningResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `POST /v1/pipelines/{pipeline_id}/ios-signing/sync` operation.
- */
-export function handleSyncPipelineIosSigning(response?: HandleSyncPipelineIosSigningResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, never>, options?: RequestHandlerOptions): HttpHandler {
-    return http.post<{
-        pipeline_id: string;
-    }, never>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/ios-signing/sync`, info => {
         if (typeof response === 'function') {
             return response(info);
         }
@@ -3647,113 +3430,20 @@ export function handleCreateLatestInstallLink(response?: HandleCreateLatestInsta
     }, options);
 }
 
-export type HandleGetPipelineAppStorePublishResponse = {
-    body: GetPipelineAppStorePublishResponses[200];
+export type HandlePlanPipelineRefResponse = {
+    body: PlanPipelineRefResponses[200];
     status?: 200;
 };
 
 /**
- * Handler for the `GET /v1/pipelines/{pipeline_id}/publish/app-store` operation.
+ * Handler for the `GET /v1/pipelines/{pipeline_id}/plan` operation.
  */
-export function handleGetPipelineAppStorePublish(response?: HandleGetPipelineAppStorePublishResponse | HttpResponseResolver<{
+export function handlePlanPipelineRef(response?: HandlePlanPipelineRefResponse | HttpResponseResolver<{
     pipeline_id: string;
 }, never>, options?: RequestHandlerOptions): HttpHandler {
     return http.get<{
         pipeline_id: string;
-    }, never>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/publish/app-store`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
-export type HandleUpdatePipelineAppStorePublishResponse = {
-    body: UpdatePipelineAppStorePublishResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `PUT /v1/pipelines/{pipeline_id}/publish/app-store` operation.
- */
-export function handleUpdatePipelineAppStorePublish(response?: HandleUpdatePipelineAppStorePublishResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, UpdatePipelineAppStorePublishData['body']>, options?: RequestHandlerOptions): HttpHandler {
-    return http.put<{
-        pipeline_id: string;
-    }, UpdatePipelineAppStorePublishData['body']>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/publish/app-store`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
-export type HandleGetPipelineGooglePlayPublishResponse = {
-    body: GetPipelineGooglePlayPublishResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `GET /v1/pipelines/{pipeline_id}/publish/google-play` operation.
- */
-export function handleGetPipelineGooglePlayPublish(response?: HandleGetPipelineGooglePlayPublishResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, never>, options?: RequestHandlerOptions): HttpHandler {
-    return http.get<{
-        pipeline_id: string;
-    }, never>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/publish/google-play`, info => {
-        if (typeof response === 'function') {
-            return response(info);
-        }
-        const body = response?.body;
-        if (body !== undefined) {
-            return HttpResponse.json(body, { status: response?.status ?? 200 });
-        }
-        if (options?.responseFallback === 'passthrough') {
-            return;
-        }
-        return new Response('Not Implemented', {
-            status: 501,
-            statusText: 'Not Implemented'
-        });
-    }, options);
-}
-
-export type HandleUpdatePipelineGooglePlayPublishResponse = {
-    body: UpdatePipelineGooglePlayPublishResponses[200];
-    status?: 200;
-};
-
-/**
- * Handler for the `PUT /v1/pipelines/{pipeline_id}/publish/google-play` operation.
- */
-export function handleUpdatePipelineGooglePlayPublish(response?: HandleUpdatePipelineGooglePlayPublishResponse | HttpResponseResolver<{
-    pipeline_id: string;
-}, UpdatePipelineGooglePlayPublishData['body']>, options?: RequestHandlerOptions): HttpHandler {
-    return http.put<{
-        pipeline_id: string;
-    }, UpdatePipelineGooglePlayPublishData['body']>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/publish/google-play`, info => {
+    }, never>(`${options?.baseUrl ?? '*'}/v1/pipelines/:pipeline_id/plan`, info => {
         if (typeof response === 'function') {
             return response(info);
         }
@@ -5893,6 +5583,33 @@ export function handleGetSetupStatus(response?: HandleGetSetupStatusResponse | H
     }, options);
 }
 
+export type HandleGetReleaseCalendarResponse = {
+    body: GetReleaseCalendarResponses[200];
+    status?: 200;
+};
+
+/**
+ * Handler for the `GET /v1/release-calendar` operation.
+ */
+export function handleGetReleaseCalendar(response?: HandleGetReleaseCalendarResponse | HttpResponseResolver<never, never>, options?: RequestHandlerOptions): HttpHandler {
+    return http.get<never, never>(`${options?.baseUrl ?? '*'}/v1/release-calendar`, info => {
+        if (typeof response === 'function') {
+            return response(info);
+        }
+        const body = response?.body;
+        if (body !== undefined) {
+            return HttpResponse.json(body, { status: response?.status ?? 200 });
+        }
+        if (options?.responseFallback === 'passthrough') {
+            return;
+        }
+        return new Response('Not Implemented', {
+            status: 501,
+            statusText: 'Not Implemented'
+        });
+    }, options);
+}
+
 export type HandleListReleaseEventsResponse = {
     body: ListReleaseEventsResponses[200];
     status?: 200;
@@ -6534,6 +6251,68 @@ export function handleRetryRelease(response?: HandleRetryReleaseResponse | HttpR
     return http.post<{
         release_id: string;
     }, RetryReleaseData['body']>(`${options?.baseUrl ?? '*'}/v1/releases/:release_id/retry`, info => {
+        if (typeof response === 'function') {
+            return response(info);
+        }
+        const body = response?.body;
+        if (body !== undefined) {
+            return HttpResponse.json(body, { status: response?.status ?? 200 });
+        }
+        if (options?.responseFallback === 'passthrough') {
+            return;
+        }
+        return new Response('Not Implemented', {
+            status: 501,
+            statusText: 'Not Implemented'
+        });
+    }, options);
+}
+
+export type HandleCancelSubmissionResponse = {
+    body: CancelSubmissionResponses[200];
+    status?: 200;
+};
+
+/**
+ * Handler for the `DELETE /v1/releases/{release_id}/submission-schedule` operation.
+ */
+export function handleCancelSubmission(response?: HandleCancelSubmissionResponse | HttpResponseResolver<{
+    release_id: string;
+}, never>, options?: RequestHandlerOptions): HttpHandler {
+    return http.delete<{
+        release_id: string;
+    }, never>(`${options?.baseUrl ?? '*'}/v1/releases/:release_id/submission-schedule`, info => {
+        if (typeof response === 'function') {
+            return response(info);
+        }
+        const body = response?.body;
+        if (body !== undefined) {
+            return HttpResponse.json(body, { status: response?.status ?? 200 });
+        }
+        if (options?.responseFallback === 'passthrough') {
+            return;
+        }
+        return new Response('Not Implemented', {
+            status: 501,
+            statusText: 'Not Implemented'
+        });
+    }, options);
+}
+
+export type HandleScheduleSubmissionResponse = {
+    body: ScheduleSubmissionResponses[200];
+    status?: 200;
+};
+
+/**
+ * Handler for the `PUT /v1/releases/{release_id}/submission-schedule` operation.
+ */
+export function handleScheduleSubmission(response?: HandleScheduleSubmissionResponse | HttpResponseResolver<{
+    release_id: string;
+}, ScheduleSubmissionData['body']>, options?: RequestHandlerOptions): HttpHandler {
+    return http.put<{
+        release_id: string;
+    }, ScheduleSubmissionData['body']>(`${options?.baseUrl ?? '*'}/v1/releases/:release_id/submission-schedule`, info => {
         if (typeof response === 'function') {
             return response(info);
         }
@@ -9768,37 +9547,9 @@ export type MswHandlerFactories = {
      */
     updatePipeline: typeof handleUpdatePipeline;
     /**
-     * Handler for the `GET /v1/pipelines/{pipeline_id}/android-signing` operation.
-     */
-    getPipelineAndroidSigning: typeof handleGetPipelineAndroidSigning;
-    /**
-     * Handler for the `PUT /v1/pipelines/{pipeline_id}/android-signing` operation.
-     */
-    updatePipelineAndroidSigning: typeof handleUpdatePipelineAndroidSigning;
-    /**
      * Handler for the `POST /v1/pipelines/{pipeline_id}/device-registrations` operation.
      */
     createDeviceRegistration: typeof handleCreateDeviceRegistration;
-    /**
-     * Handler for the `GET /v1/pipelines/{pipeline_id}/ios-signing` operation.
-     */
-    getPipelineIosSigning: typeof handleGetPipelineIosSigning;
-    /**
-     * Handler for the `PUT /v1/pipelines/{pipeline_id}/ios-signing` operation.
-     */
-    updatePipelineIosSigning: typeof handleUpdatePipelineIosSigning;
-    /**
-     * Handler for the `GET /v1/pipelines/{pipeline_id}/ios-signing/devices` operation.
-     */
-    listPipelineIosDevices: typeof handleListPipelineIosDevices;
-    /**
-     * Handler for the `POST /v1/pipelines/{pipeline_id}/ios-signing/devices/register` operation.
-     */
-    registerPipelineIosDevice: typeof handleRegisterPipelineIosDevice;
-    /**
-     * Handler for the `POST /v1/pipelines/{pipeline_id}/ios-signing/sync` operation.
-     */
-    syncPipelineIosSigning: typeof handleSyncPipelineIosSigning;
     /**
      * Handler for the `GET /v1/pipelines/{pipeline_id}/latest-links` operation.
      */
@@ -9808,21 +9559,9 @@ export type MswHandlerFactories = {
      */
     createLatestInstallLink: typeof handleCreateLatestInstallLink;
     /**
-     * Handler for the `GET /v1/pipelines/{pipeline_id}/publish/app-store` operation.
+     * Handler for the `GET /v1/pipelines/{pipeline_id}/plan` operation.
      */
-    getPipelineAppStorePublish: typeof handleGetPipelineAppStorePublish;
-    /**
-     * Handler for the `PUT /v1/pipelines/{pipeline_id}/publish/app-store` operation.
-     */
-    updatePipelineAppStorePublish: typeof handleUpdatePipelineAppStorePublish;
-    /**
-     * Handler for the `GET /v1/pipelines/{pipeline_id}/publish/google-play` operation.
-     */
-    getPipelineGooglePlayPublish: typeof handleGetPipelineGooglePlayPublish;
-    /**
-     * Handler for the `PUT /v1/pipelines/{pipeline_id}/publish/google-play` operation.
-     */
-    updatePipelineGooglePlayPublish: typeof handleUpdatePipelineGooglePlayPublish;
+    planPipelineRef: typeof handlePlanPipelineRef;
     /**
      * Handler for the `GET /v1/pipelines/{pipeline_id}/publish/readiness` operation.
      */
@@ -10096,6 +9835,10 @@ export type MswHandlerFactories = {
      */
     getSetupStatus: typeof handleGetSetupStatus;
     /**
+     * Handler for the `GET /v1/release-calendar` operation.
+     */
+    getReleaseCalendar: typeof handleGetReleaseCalendar;
+    /**
      * Handler for the `GET /v1/release-events` operation.
      */
     listReleaseEvents: typeof handleListReleaseEvents;
@@ -10183,6 +9926,14 @@ export type MswHandlerFactories = {
      * Handler for the `POST /v1/releases/{release_id}/retry` operation.
      */
     retryRelease: typeof handleRetryRelease;
+    /**
+     * Handler for the `DELETE /v1/releases/{release_id}/submission-schedule` operation.
+     */
+    cancelSubmission: typeof handleCancelSubmission;
+    /**
+     * Handler for the `PUT /v1/releases/{release_id}/submission-schedule` operation.
+     */
+    scheduleSubmission: typeof handleScheduleSubmission;
     /**
      * Handler for the `GET /v1/runners` operation.
      */
@@ -10693,20 +10444,10 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
         deletePipeline: wrap(handleDeletePipeline),
         getPipeline: wrap(handleGetPipeline),
         updatePipeline: wrap(handleUpdatePipeline),
-        getPipelineAndroidSigning: wrap(handleGetPipelineAndroidSigning),
-        updatePipelineAndroidSigning: wrap(handleUpdatePipelineAndroidSigning),
         createDeviceRegistration: wrap(handleCreateDeviceRegistration),
-        getPipelineIosSigning: wrap(handleGetPipelineIosSigning),
-        updatePipelineIosSigning: wrap(handleUpdatePipelineIosSigning),
-        listPipelineIosDevices: wrap(handleListPipelineIosDevices),
-        registerPipelineIosDevice: wrap(handleRegisterPipelineIosDevice),
-        syncPipelineIosSigning: wrap(handleSyncPipelineIosSigning),
         listLatestInstallLinks: wrap(handleListLatestInstallLinks),
         createLatestInstallLink: wrap(handleCreateLatestInstallLink),
-        getPipelineAppStorePublish: wrap(handleGetPipelineAppStorePublish),
-        updatePipelineAppStorePublish: wrap(handleUpdatePipelineAppStorePublish),
-        getPipelineGooglePlayPublish: wrap(handleGetPipelineGooglePlayPublish),
-        updatePipelineGooglePlayPublish: wrap(handleUpdatePipelineGooglePlayPublish),
+        planPipelineRef: wrap(handlePlanPipelineRef),
         getPipelinePublishReadiness: wrap(handleGetPipelinePublishReadiness),
         listPipelineSecrets: wrap(handleListPipelineSecrets),
         createPipelineSecret: wrap(handleCreatePipelineSecret),
@@ -10775,6 +10516,7 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
         getProjectVersionUse: wrap(handleGetProjectVersionUse),
         getProjectLogoImage: wrap(handleGetProjectLogoImage),
         getSetupStatus: wrap(handleGetSetupStatus),
+        getReleaseCalendar: wrap(handleGetReleaseCalendar),
         listReleaseEvents: wrap(handleListReleaseEvents),
         listReleaseFreezes: wrap(handleListReleaseFreezes),
         setReleaseFreeze: wrap(handleSetReleaseFreeze),
@@ -10797,6 +10539,8 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
         resubmitRelease: wrap(handleResubmitRelease),
         resumeRelease: wrap(handleResumeRelease),
         retryRelease: wrap(handleRetryRelease),
+        cancelSubmission: wrap(handleCancelSubmission),
+        scheduleSubmission: wrap(handleScheduleSubmission),
         listRunners: wrap(handleListRunners),
         registerRunner: wrap(handleRegisterRunner),
         deleteRunner: wrap(handleDeleteRunner),
@@ -10912,7 +10656,6 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
             invoke(pick.denyDeviceLogin, overrides.denyDeviceLogin),
             invoke(pick.approveMcpOauthRequest, overrides.approveMcpOauthRequest),
             invoke(pick.denyMcpOauthRequest, overrides.denyMcpOauthRequest),
-            invoke(pick.registerPipelineIosDevice, overrides.registerPipelineIosDevice),
             invoke(pick.testProjectAppStoreConnection, overrides.testProjectAppStoreConnection),
             invoke(pick.testProjectGooglePlayConnection, overrides.testProjectGooglePlayConnection),
             invoke(pick.getBuildFeedbackScreenshot, overrides.getBuildFeedbackScreenshot),
@@ -10942,12 +10685,6 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
             invoke(pick.testNotificationChannel, overrides.testNotificationChannel),
             invoke(pick.streamBuildLogs, overrides.streamBuildLogs),
             invoke(pick.checkGitlabPersonalToken, overrides.checkGitlabPersonalToken),
-            invoke(pick.listPipelineIosDevices, overrides.listPipelineIosDevices),
-            invoke(pick.syncPipelineIosSigning, overrides.syncPipelineIosSigning),
-            invoke(pick.getPipelineAppStorePublish, overrides.getPipelineAppStorePublish),
-            invoke(pick.updatePipelineAppStorePublish, overrides.updatePipelineAppStorePublish),
-            invoke(pick.getPipelineGooglePlayPublish, overrides.getPipelineGooglePlayPublish),
-            invoke(pick.updatePipelineGooglePlayPublish, overrides.updatePipelineGooglePlayPublish),
             invoke(pick.getPipelinePublishReadiness, overrides.getPipelinePublishReadiness),
             invoke(pick.previewBuildChangelog, overrides.previewBuildChangelog),
             invoke(pick.listProjectMemberCandidates, overrides.listProjectMemberCandidates),
@@ -11053,13 +10790,10 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
             invoke(pick.syncInstallations, overrides.syncInstallations),
             invoke(pick.listRepositories, overrides.listRepositories),
             invoke(pick.markOperatorIncidentRead, overrides.markOperatorIncidentRead),
-            invoke(pick.getPipelineAndroidSigning, overrides.getPipelineAndroidSigning),
-            invoke(pick.updatePipelineAndroidSigning, overrides.updatePipelineAndroidSigning),
             invoke(pick.createDeviceRegistration, overrides.createDeviceRegistration),
-            invoke(pick.getPipelineIosSigning, overrides.getPipelineIosSigning),
-            invoke(pick.updatePipelineIosSigning, overrides.updatePipelineIosSigning),
             invoke(pick.listLatestInstallLinks, overrides.listLatestInstallLinks),
             invoke(pick.createLatestInstallLink, overrides.createLatestInstallLink),
+            invoke(pick.planPipelineRef, overrides.planPipelineRef),
             invoke(pick.listPipelineSecrets, overrides.listPipelineSecrets),
             invoke(pick.createPipelineSecret, overrides.createPipelineSecret),
             invoke(pick.listPipelineWorkflowSettings, overrides.listPipelineWorkflowSettings),
@@ -11106,6 +10840,8 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
             invoke(pick.resubmitRelease, overrides.resubmitRelease),
             invoke(pick.resumeRelease, overrides.resumeRelease),
             invoke(pick.retryRelease, overrides.retryRelease),
+            invoke(pick.cancelSubmission, overrides.cancelSubmission),
+            invoke(pick.scheduleSubmission, overrides.scheduleSubmission),
             invoke(pick.claimJob, overrides.claimJob),
             invoke(pick.runnerHeartbeat, overrides.runnerHeartbeat),
             invoke(pick.reEnableUser, overrides.reEnableUser),
@@ -11199,6 +10935,7 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
             invoke(pick.listProjectLogos, overrides.listProjectLogos),
             invoke(pick.listProjects, overrides.listProjects),
             invoke(pick.createProject, overrides.createProject),
+            invoke(pick.getReleaseCalendar, overrides.getReleaseCalendar),
             invoke(pick.listReleaseEvents, overrides.listReleaseEvents),
             invoke(pick.listReleaseFreezes, overrides.listReleaseFreezes),
             invoke(pick.setReleaseFreeze, overrides.setReleaseFreeze),

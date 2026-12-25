@@ -2,6 +2,6 @@
 
 import * as v from 'valibot'
 
-export const vUpdatePipelineGooglePlayPublishPath = v.object({
-    pipeline_id: v.string()
+export const vScheduleSubmissionPath = v.object({
+    release_id: v.string()
 });

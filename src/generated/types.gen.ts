@@ -124,38 +124,6 @@ export type AndroidKeystoreInput = {
 
 export type AndroidSigningBuildType = 'debug' | 'release';
 
-export type AndroidSigningProfile = {
-    build_type: AndroidSigningBuildType;
-    enabled: boolean;
-    has_key_password: boolean;
-    has_keystore: boolean;
-    has_store_password: boolean;
-    /**
-     * The signing library identity this build type signs with.
-     */
-    identity_id?: string | null;
-    identity_name?: string | null;
-    key_alias?: string | null;
-    keystore_checksum?: string | null;
-    keystore_filename?: string | null;
-    updated_at?: number | null;
-};
-
-export type AndroidSigningProfileInput = {
-    enabled?: boolean;
-    /**
-     * Sign with this identity from the app's signing library. Omit to keep
-     * the current choice; an empty string clears it. A keystore upload
-     * replaces the choice and is added to the library.
-     */
-    identity_id?: string | null;
-    key_alias?: string | null;
-    key_password?: string | null;
-    keystore_base64?: string | null;
-    keystore_filename?: string | null;
-    store_password?: string | null;
-};
-
 export type ApiError = {
     code: string;
     details?: string | null;
@@ -316,6 +284,7 @@ export type AppStorePublishConfig = {
      * Release the approved version with Apple's seven-day phased release.
      */
     phased_release?: boolean;
+    phased_release_policy?: null | PhasedReleasePolicy;
     /**
      * Checks before the upload.
      */
@@ -1688,6 +1657,14 @@ export type CreateProjectEnvironmentRequest = {
     approvers?: null | EnvironmentApproversInput;
     key: string;
     name: string;
+    /**
+     * Send this environment's release and promotion events to this channel
+     * instead of every matching one. It must be for every app or for this
+     * one, and its event filter still applies: events it leaves out go to
+     * the other matching channels. Choosing one takes the right to change
+     * notification channels.
+     */
+    notification_channel_id?: string | null;
     rollout_policy?: null | ReleasePolicy;
     store: ReleaseStore;
     /**
@@ -1949,6 +1926,19 @@ export type EnvironmentApproversInput = {
      * most 20.
      */
     user_ids?: Array<string>;
+};
+
+/**
+ * The notification channel an environment names.
+ */
+export type EnvironmentNotificationChannel = {
+    /**
+     * While a channel is off, the environment's events go to the other
+     * matching channels.
+     */
+    enabled: boolean;
+    id: string;
+    name: string;
 };
 
 /**
@@ -2557,18 +2547,6 @@ export type InviteUserResponse = {
     user: User;
 };
 
-export type IosApiCredentialInput = {
-    issuer_id?: string | null;
-    key_id?: string | null;
-    private_key_base64?: string | null;
-};
-
-export type IosCertificateInput = {
-    p12_base64?: string | null;
-    p12_filename?: string | null;
-    p12_password?: string | null;
-};
-
 export type IosDistributionInput = {
     p12_base64: string;
     p12_filename: string;
@@ -2591,23 +2569,6 @@ export type IosExportMethod = 'ad_hoc' | 'app_store';
 export type IosProfileInput = {
     profile_base64: string;
     profile_filename: string;
-};
-
-export type IosProvisioningProfileInput = {
-    bundle_id: string;
-    profile_base64?: string | null;
-    profile_filename?: string | null;
-};
-
-export type IosProvisioningProfileSummary = {
-    bundle_id: string;
-    checksum?: string | null;
-    expires_at?: number | null;
-    has_profile: boolean;
-    profile_filename?: string | null;
-    profile_name?: string | null;
-    profile_uuid?: string | null;
-    team_id?: string | null;
 };
 
 export type IosSigningMode = 'manual' | 'api' | 'hybrid';
@@ -2737,11 +2698,6 @@ export type ListNotificationDeliveriesResponse = {
 
 export type ListOperatorIncidentsResponse = {
     incidents: Array<OperatorIncident>;
-};
-
-export type ListPipelineIosDevicesResponse = {
-    devices: Array<RegisteredIosDevice>;
-    pipeline_id: string;
 };
 
 export type ListPipelineWorkflowSettingsResponse = {
@@ -3133,6 +3089,56 @@ export type OperatorIncidentStatus = 'open' | 'resolved';
  */
 export type PersonalBuildEvents = 'off' | 'failed' | 'all';
 
+/**
+ * When Oore completes an App Store phased release early: from `min_day` on,
+ * once Apple's figures for the version being rolled out are within both
+ * limits. Missing figures, or figures of another version, never count as
+ * healthy. Apple reports no crash rate, so none is checked.
+ */
+export type PhasedReleasePolicy = {
+    /**
+     * Highest healthy hang rate, in seconds of hang per hour of use, for the
+     * typical iPhone user.
+     */
+    max_hang_rate: number;
+    /**
+     * Highest healthy time to first frame at launch, in milliseconds, for
+     * the typical iPhone user.
+     */
+    max_launch_time_ms: number;
+    /**
+     * First day of Apple's phased release, 2 to 6, on which Oore may complete it.
+     */
+    min_day?: number;
+};
+
+export type PhasedReleaseState = 'waiting' | 'active' | 'paused';
+
+/**
+ * Apple's phased release of one App Store version, as Oore last read it.
+ */
+export type PhasedReleaseStatus = {
+    /**
+     * Day of the phased release, 1 to 7. Absent before it starts.
+     */
+    day?: number | null;
+    /**
+     * Share of users with automatic updates Apple offers the version to on
+     * that day: 1, 2, 5, 10, 20, 50 or 100.
+     */
+    percent?: number | null;
+    /**
+     * Why `policy.phased_release_policy` has not completed it early. Absent
+     * without a policy.
+     */
+    policy_note?: string | null;
+    /**
+     * When Oore read it.
+     */
+    read_at: number;
+    state: PhasedReleaseState;
+};
+
 export type Pipeline = {
     approval: ApprovalPolicy;
     concurrency: ConcurrencyPolicy;
@@ -3171,29 +3177,6 @@ export type Pipeline = {
      * `trigger_config` for webhook events.
      */
     workflow?: string | null;
-};
-
-export type PipelineAndroidSigningResponse = {
-    debug: AndroidSigningProfile;
-    pipeline_id: string;
-    release: AndroidSigningProfile;
-};
-
-export type PipelineAppStorePublishResponse = {
-    /**
-     * Whether builds can export App Store IPAs: the pipeline's iOS signing
-     * does, or the app's signing library has an App Store distribution
-     * identity a workflow can use.
-     */
-    app_store_export: boolean;
-    config: AppStorePublishConfig;
-    /**
-     * Whether the pipeline's iOS signing has an App Store Connect API key,
-     * its own or a shared one.
-     */
-    has_api_key: boolean;
-    pipeline_id: string;
-    updated_at?: number | null;
 };
 
 export type PipelineCommandStages = {
@@ -3237,17 +3220,6 @@ export type PipelineExecutionConfig = {
  */
 export type PipelineFileState = 'missing' | 'invalid' | 'valid' | 'unavailable';
 
-export type PipelineGooglePlayPublishResponse = {
-    config?: null | GooglePlayPublishConfig;
-    last_credentials_check?: null | GooglePlayCredentialsTestResponse;
-    pipeline_id: string;
-    /**
-     * Whether the referenced service account secret exists in a visible scope.
-     */
-    service_account_secret_present: boolean;
-    updated_at?: number | null;
-};
-
 /**
  * A pipeline's health on the project's default branch. Read from the
  * repository files Oore last saw there, never from the provider while
@@ -3280,34 +3252,6 @@ export type PipelineHealth = {
  * branch, from the last time Oore read the repository.
  */
 export type PipelineHealthState = 'ok' | 'file_missing' | 'file_invalid' | 'workflow_missing';
-
-export type PipelineIosSigningResponse = {
-    api_issuer_id?: string | null;
-    api_key_id?: string | null;
-    bundle_ids: Array<string>;
-    enabled: boolean;
-    export_method: IosExportMethod;
-    /**
-     * Whether the pipeline stores its own App Store Connect API key.
-     */
-    has_api_key: boolean;
-    has_p12: boolean;
-    has_p12_password: boolean;
-    /**
-     * Manual mode: the signing library identity iOS builds sign with.
-     */
-    identity_id?: string | null;
-    identity_name?: string | null;
-    mode: IosSigningMode;
-    p12_expires_at?: number | null;
-    p12_filename?: string | null;
-    p12_fingerprint?: string | null;
-    pipeline_id: string;
-    provisioning_profiles: Array<IosProvisioningProfileSummary>;
-    shared_api_key?: null | AppStoreConnectKeySummary;
-    team_id?: string | null;
-    updated_at?: number | null;
-};
 
 /**
  * A pipeline with the app it belongs to, for lists across apps.
@@ -3348,6 +3292,24 @@ export type PipelinePlanStep = {
      * Test report the step writes, when it declares one.
      */
     test_report?: string | null;
+};
+
+/**
+ * `GET /v1/pipelines/{pipeline_id}/plan`: what a build would run at a ref.
+ */
+export type PipelineRefPlanResponse = {
+    /**
+     * The repository file that was planned. Left out when there is none, and
+     * the pipeline's own settings were planned instead.
+     */
+    path?: string | null;
+    pipeline_id: string;
+    /**
+     * The branch, tag or commit that was read. Left out when none was asked
+     * for and the app has no default branch.
+     */
+    ref?: string | null;
+    result: PlanPipelineResponse;
 };
 
 /**
@@ -3640,6 +3602,7 @@ export type ProjectEnvironment = {
     key: string;
     latest_release?: null | Release;
     name: string;
+    notification_channel?: null | EnvironmentNotificationChannel;
     /**
      * Order on the promotion path, lowest first.
      */
@@ -3899,18 +3862,6 @@ export type RefreshStoreVitalsRequest = {
     project_id?: string | null;
 };
 
-export type RegisterIosDeviceRequest = {
-    name: string;
-    platform?: string | null;
-    udid: string;
-};
-
-export type RegisterIosDeviceResponse = {
-    device: RegisteredIosDevice;
-    pipeline_id: string;
-    profile_sync_triggered: boolean;
-};
-
 export type RegisterRunnerRequest = {
     capabilities?: {
         [key: string]: unknown;
@@ -3925,17 +3876,6 @@ export type RegisterRunnerRequest = {
 export type RegisterRunnerResponse = {
     runner: Runner;
     token: string;
-};
-
-export type RegisteredIosDevice = {
-    added_at: number;
-    device_id?: string | null;
-    id: string;
-    last_synced_at?: number | null;
-    name: string;
-    platform: string;
-    status: string;
-    udid: string;
 };
 
 /**
@@ -3971,6 +3911,11 @@ export type Release = {
     build_id?: string | null;
     build_number?: number | null;
     /**
+     * Whether the caller may schedule this version's submission for review
+     * now, or move the time it has.
+     */
+    can_schedule_submission?: boolean;
+    /**
      * The store console page for the release: the App Store Connect
      * version, or the app's Play Console publishing overview.
      */
@@ -3993,6 +3938,7 @@ export type Release = {
      */
     origin?: ReleaseOrigin;
     package_name?: string | null;
+    phased_release?: null | PhasedReleaseStatus;
     /**
      * `android` or `ios`, derived from the store.
      */
@@ -4031,6 +3977,7 @@ export type Release = {
      * together. App Store releases only.
      */
     store_status?: string | null;
+    submission_schedule?: null | SubmissionSchedule;
     testflight_usage?: null | TestflightUsage;
     /**
      * Play track, or TestFlight group / `app_store`.
@@ -4079,6 +4026,37 @@ export type ReleaseActivityEvent = ReleaseHistoryEntry & {
  * Where a maintainer approval is required, if anywhere.
  */
 export type ReleaseApprovalGate = 'none' | 'before_upload' | 'before_production';
+
+/**
+ * One dated thing on the release calendar.
+ */
+export type ReleaseCalendarEntry = {
+    /**
+     * Unix seconds (UTC).
+     */
+    at: number;
+    kind: ReleaseCalendarKind;
+    project_id: string;
+    project_name: string;
+    release_id: string;
+    release_state: ReleaseState;
+    store: ReleaseStore;
+    submission_status?: null | SubmissionScheduleStatus;
+    track: string;
+    version_name?: string | null;
+};
+
+/**
+ * What a release calendar entry marks.
+ */
+export type ReleaseCalendarKind = 'submission' | 'store_release' | 'rollout_step' | 'live';
+
+export type ReleaseCalendarResponse = {
+    /**
+     * Oldest first.
+     */
+    entries: Array<ReleaseCalendarEntry>;
+};
 
 /**
  * `release` event on `GET /v1/events`: a release was created or its state
@@ -4180,6 +4158,7 @@ export type ReleasePolicy = {
      * Hours between automatic steps.
      */
     interval_hours?: number;
+    phased_release_policy?: null | PhasedReleasePolicy;
     /**
      * Ascending rollout fractions in (0, 1]; the last step must be 1.
      */
@@ -4835,6 +4814,14 @@ export type RuntimeUpdateStatus = {
     error?: string | null;
     managed_service: boolean;
     phase: RuntimeUpdatePhase;
+};
+
+export type ScheduleSubmissionRequest = {
+    /**
+     * When to submit, in unix seconds (UTC). In the future, at most a year
+     * ahead.
+     */
+    submit_at: number;
 };
 
 /**
@@ -5505,20 +5492,37 @@ export type StreamTokenResponse = {
     token: string;
 };
 
+/**
+ * An App Store version's submission for review at a set time.
+ */
+export type SubmissionSchedule = {
+    /**
+     * Who chose the time. The submission needs their permission when it runs.
+     */
+    created_by_email?: string | null;
+    /**
+     * Why the submission failed.
+     */
+    error?: string | null;
+    id: string;
+    status: SubmissionScheduleStatus;
+    /**
+     * When Oore submits the version, in unix seconds (UTC).
+     */
+    submit_at: number;
+};
+
+/**
+ * Where a scheduled submission for App Review stands.
+ */
+export type SubmissionScheduleStatus = 'scheduled' | 'submitting' | 'submitted' | 'failed' | 'canceled';
+
 export type SyncInstallationsRequest = {
     installation_id?: string | null;
 };
 
 export type SyncInstallationsResponse = {
     installations: Array<IntegrationInstallation>;
-};
-
-export type SyncPipelineIosSigningResponse = {
-    ok: boolean;
-    pipeline_id: string;
-    synced_bundle_ids: Array<string>;
-    updated_profiles: number;
-    warnings: Array<string>;
 };
 
 /**
@@ -5752,35 +5756,6 @@ export type UpdateNotificationChannelRequest = {
     url?: string | null;
 };
 
-export type UpdatePipelineAndroidSigningRequest = {
-    debug?: null | AndroidSigningProfileInput;
-    release?: null | AndroidSigningProfileInput;
-};
-
-export type UpdatePipelineIosSigningRequest = {
-    api_credentials?: null | IosApiCredentialInput;
-    bundle_ids?: Array<string>;
-    certificate?: null | IosCertificateInput;
-    enabled?: boolean;
-    export_method?: null | IosExportMethod;
-    /**
-     * Manual mode: sign with this identity from the app's signing library,
-     * which then sets the team, export method and bundle IDs. Omit to keep
-     * the current choice; an empty string clears it. A certificate upload
-     * replaces the choice and is added to the library.
-     */
-    identity_id?: string | null;
-    mode: IosSigningMode;
-    provisioning_profiles?: Array<IosProvisioningProfileInput>;
-    /**
-     * Use a shared App Store Connect key instead of the pipeline's own.
-     * Omit to keep the current choice; an empty string switches back to the
-     * pipeline's own key.
-     */
-    shared_api_key_id?: string | null;
-    team_id?: string | null;
-};
-
 export type UpdatePipelineRequest = {
     approval?: null | ApprovalPolicy;
     concurrency?: null | ConcurrencyPolicy;
@@ -5833,6 +5808,12 @@ export type UpdateProjectEnvironmentRequest = {
     approval_required?: boolean | null;
     approvers?: null | EnvironmentApproversInput;
     name?: string | null;
+    /**
+     * Replaces the notification channel; an empty string removes it. Leave
+     * out (or send null) to keep it. Changing it takes the right to change
+     * notification channels.
+     */
+    notification_channel_id?: string | null;
     position?: number | null;
     rollout_policy?: null | ReleasePolicy;
     submit_for_review?: boolean | null;
@@ -10080,48 +10061,6 @@ export type UpdatePipelineResponses = {
 
 export type UpdatePipelineResponse = UpdatePipelineResponses[keyof UpdatePipelineResponses];
 
-export type GetPipelineAndroidSigningData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/android-signing';
-};
-
-export type GetPipelineAndroidSigningResponses = {
-    /**
-     * Android signing profiles
-     */
-    200: PipelineAndroidSigningResponse;
-};
-
-export type GetPipelineAndroidSigningResponse = GetPipelineAndroidSigningResponses[keyof GetPipelineAndroidSigningResponses];
-
-export type UpdatePipelineAndroidSigningData = {
-    body: UpdatePipelineAndroidSigningRequest;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/android-signing';
-};
-
-export type UpdatePipelineAndroidSigningResponses = {
-    /**
-     * Signing config updated
-     */
-    200: PipelineAndroidSigningResponse;
-};
-
-export type UpdatePipelineAndroidSigningResponse = UpdatePipelineAndroidSigningResponses[keyof UpdatePipelineAndroidSigningResponses];
-
 export type CreateDeviceRegistrationData = {
     body: CreateDeviceRegistrationRequest;
     path: {
@@ -10159,111 +10098,6 @@ export type CreateDeviceRegistrationResponses = {
 };
 
 export type CreateDeviceRegistrationResponse = CreateDeviceRegistrationResponses[keyof CreateDeviceRegistrationResponses];
-
-export type GetPipelineIosSigningData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing';
-};
-
-export type GetPipelineIosSigningResponses = {
-    /**
-     * iOS signing configuration
-     */
-    200: PipelineIosSigningResponse;
-};
-
-export type GetPipelineIosSigningResponse = GetPipelineIosSigningResponses[keyof GetPipelineIosSigningResponses];
-
-export type UpdatePipelineIosSigningData = {
-    body: UpdatePipelineIosSigningRequest;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing';
-};
-
-export type UpdatePipelineIosSigningResponses = {
-    /**
-     * Signing config updated
-     */
-    200: PipelineIosSigningResponse;
-};
-
-export type UpdatePipelineIosSigningResponse = UpdatePipelineIosSigningResponses[keyof UpdatePipelineIosSigningResponses];
-
-export type ListPipelineIosDevicesData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing/devices';
-};
-
-export type ListPipelineIosDevicesResponses = {
-    /**
-     * Device list
-     */
-    200: ListPipelineIosDevicesResponse;
-};
-
-export type ListPipelineIosDevicesResponse2 = ListPipelineIosDevicesResponses[keyof ListPipelineIosDevicesResponses];
-
-export type RegisterPipelineIosDeviceData = {
-    body: RegisterIosDeviceRequest;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing/devices/register';
-};
-
-export type RegisterPipelineIosDeviceResponses = {
-    /**
-     * Device registered
-     */
-    200: RegisterIosDeviceResponse;
-};
-
-export type RegisterPipelineIosDeviceResponse = RegisterPipelineIosDeviceResponses[keyof RegisterPipelineIosDeviceResponses];
-
-export type SyncPipelineIosSigningData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing/sync';
-};
-
-export type SyncPipelineIosSigningResponses = {
-    /**
-     * Profiles synced
-     */
-    200: SyncPipelineIosSigningResponse;
-};
-
-export type SyncPipelineIosSigningResponse2 = SyncPipelineIosSigningResponses[keyof SyncPipelineIosSigningResponses];
 
 export type ListLatestInstallLinksData = {
     body?: never;
@@ -10329,7 +10163,7 @@ export type CreateLatestInstallLinkResponses = {
 
 export type CreateLatestInstallLinkResponse = CreateLatestInstallLinkResponses[keyof CreateLatestInstallLinkResponses];
 
-export type GetPipelineAppStorePublishData = {
+export type PlanPipelineRefData = {
     body?: never;
     path: {
         /**
@@ -10337,43 +10171,26 @@ export type GetPipelineAppStorePublishData = {
          */
         pipeline_id: string;
     };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/app-store';
-};
-
-export type GetPipelineAppStorePublishErrors = {
-    /**
-     * Pipeline not found
-     */
-    404: ApiError;
-};
-
-export type GetPipelineAppStorePublishError = GetPipelineAppStorePublishErrors[keyof GetPipelineAppStorePublishErrors];
-
-export type GetPipelineAppStorePublishResponses = {
-    /**
-     * App Store publish settings
-     */
-    200: PipelineAppStorePublishResponse;
-};
-
-export type GetPipelineAppStorePublishResponse = GetPipelineAppStorePublishResponses[keyof GetPipelineAppStorePublishResponses];
-
-export type UpdatePipelineAppStorePublishData = {
-    body: AppStorePublishConfig;
-    path: {
+    query?: {
         /**
-         * Pipeline ID
+         * Branch, tag, or commit; defaults to the project default branch
          */
-        pipeline_id: string;
+        ref?: string;
+        /**
+         * Version 2 workflow; defaults to the pipeline's default workflow, then the file's first
+         */
+        workflow?: string;
+        /**
+         * Plan only this platform
+         */
+        platform?: BuildPlatform;
     };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/app-store';
+    url: '/v1/pipelines/{pipeline_id}/plan';
 };
 
-export type UpdatePipelineAppStorePublishErrors = {
+export type PlanPipelineRefErrors = {
     /**
-     * Invalid settings
+     * Invalid ref
      */
     400: ApiError;
     /**
@@ -10382,84 +10199,16 @@ export type UpdatePipelineAppStorePublishErrors = {
     404: ApiError;
 };
 
-export type UpdatePipelineAppStorePublishError = UpdatePipelineAppStorePublishErrors[keyof UpdatePipelineAppStorePublishErrors];
+export type PlanPipelineRefError = PlanPipelineRefErrors[keyof PlanPipelineRefErrors];
 
-export type UpdatePipelineAppStorePublishResponses = {
+export type PlanPipelineRefResponses = {
     /**
-     * App Store publish settings updated
+     * Plan or validation errors
      */
-    200: PipelineAppStorePublishResponse;
+    200: PipelineRefPlanResponse;
 };
 
-export type UpdatePipelineAppStorePublishResponse = UpdatePipelineAppStorePublishResponses[keyof UpdatePipelineAppStorePublishResponses];
-
-export type GetPipelineGooglePlayPublishData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/google-play';
-};
-
-export type GetPipelineGooglePlayPublishErrors = {
-    /**
-     * Pipeline not found
-     */
-    404: ApiError;
-};
-
-export type GetPipelineGooglePlayPublishError = GetPipelineGooglePlayPublishErrors[keyof GetPipelineGooglePlayPublishErrors];
-
-export type GetPipelineGooglePlayPublishResponses = {
-    /**
-     * Google Play publish settings
-     */
-    200: PipelineGooglePlayPublishResponse;
-};
-
-export type GetPipelineGooglePlayPublishResponse = GetPipelineGooglePlayPublishResponses[keyof GetPipelineGooglePlayPublishResponses];
-
-export type UpdatePipelineGooglePlayPublishData = {
-    body: GooglePlayPublishConfig;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/google-play';
-};
-
-export type UpdatePipelineGooglePlayPublishErrors = {
-    /**
-     * Invalid settings
-     */
-    400: ApiError;
-    /**
-     * Permission denied
-     */
-    403: ApiError;
-    /**
-     * Pipeline not found
-     */
-    404: ApiError;
-};
-
-export type UpdatePipelineGooglePlayPublishError = UpdatePipelineGooglePlayPublishErrors[keyof UpdatePipelineGooglePlayPublishErrors];
-
-export type UpdatePipelineGooglePlayPublishResponses = {
-    /**
-     * Saved settings
-     */
-    200: PipelineGooglePlayPublishResponse;
-};
-
-export type UpdatePipelineGooglePlayPublishResponse = UpdatePipelineGooglePlayPublishResponses[keyof UpdatePipelineGooglePlayPublishResponses];
+export type PlanPipelineRefResponse = PlanPipelineRefResponses[keyof PlanPipelineRefResponses];
 
 export type GetPipelinePublishReadinessData = {
     body?: never;
@@ -12865,6 +12614,44 @@ export type GetSetupStatusResponses = {
 
 export type GetSetupStatusResponse = GetSetupStatusResponses[keyof GetSetupStatusResponses];
 
+export type GetReleaseCalendarData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Start, unix seconds, inclusive
+         */
+        from: number;
+        /**
+         * End, unix seconds, exclusive; at most 100 days after from
+         */
+        to: number;
+        /**
+         * One app only
+         */
+        project_id?: string;
+    };
+    url: '/v1/release-calendar';
+};
+
+export type GetReleaseCalendarErrors = {
+    /**
+     * Invalid input
+     */
+    400: ApiError;
+};
+
+export type GetReleaseCalendarError = GetReleaseCalendarErrors[keyof GetReleaseCalendarErrors];
+
+export type GetReleaseCalendarResponses = {
+    /**
+     * Calendar entries
+     */
+    200: ReleaseCalendarResponse;
+};
+
+export type GetReleaseCalendarResponse = GetReleaseCalendarResponses[keyof GetReleaseCalendarResponses];
+
 export type ListReleaseEventsData = {
     body?: never;
     path?: never;
@@ -13898,6 +13685,86 @@ export type RetryReleaseResponses = {
 };
 
 export type RetryReleaseResponse = RetryReleaseResponses[keyof RetryReleaseResponses];
+
+export type CancelSubmissionData = {
+    body?: never;
+    path: {
+        /**
+         * Release ID
+         */
+        release_id: string;
+    };
+    query?: never;
+    url: '/v1/releases/{release_id}/submission-schedule';
+};
+
+export type CancelSubmissionErrors = {
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Not found
+     */
+    404: ApiError;
+    /**
+     * Nothing is scheduled, or the submission is running
+     */
+    409: ApiError;
+};
+
+export type CancelSubmissionError = CancelSubmissionErrors[keyof CancelSubmissionErrors];
+
+export type CancelSubmissionResponses = {
+    /**
+     * The release without its schedule
+     */
+    200: Release;
+};
+
+export type CancelSubmissionResponse = CancelSubmissionResponses[keyof CancelSubmissionResponses];
+
+export type ScheduleSubmissionData = {
+    body: ScheduleSubmissionRequest;
+    path: {
+        /**
+         * Release ID
+         */
+        release_id: string;
+    };
+    query?: never;
+    url: '/v1/releases/{release_id}/submission-schedule';
+};
+
+export type ScheduleSubmissionErrors = {
+    /**
+     * The time is in the past or over a year ahead
+     */
+    400: ApiError;
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Not found
+     */
+    404: ApiError;
+    /**
+     * The version cannot be submitted, or its submission is running
+     */
+    409: ApiError;
+};
+
+export type ScheduleSubmissionError = ScheduleSubmissionErrors[keyof ScheduleSubmissionErrors];
+
+export type ScheduleSubmissionResponses = {
+    /**
+     * The release with its schedule
+     */
+    200: Release;
+};
+
+export type ScheduleSubmissionResponse = ScheduleSubmissionResponses[keyof ScheduleSubmissionResponses];
 
 export type ListRunnersData = {
     body?: never;
