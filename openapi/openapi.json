@@ -10802,7 +10802,7 @@
           "Projects"
         ],
         "summary": "List a project's signing identities",
-        "description": "The project credential library. Key material is never returned.",
+        "description": "The app's Android keystores, and its iOS certificates with their\nprofiles. Key material is never returned.",
         "operationId": "list_signing_identities",
         "parameters": [
           {
@@ -11151,7 +11151,7 @@
           "App Stores"
         ],
         "summary": "Disconnect App Store Connect",
-        "description": "Pipelines fall back to the key in their iOS signing settings. Requires the manage pipelines project permission.",
+        "description": "Pipelines that saved an App Store Connect key fall back to it. Requires the manage pipelines project permission.",
         "operationId": "delete_project_app_store_connection",
         "parameters": [
           {

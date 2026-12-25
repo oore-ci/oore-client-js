@@ -59,7 +59,7 @@ export const getProjectStores = <ThrowOnError extends boolean = true>(options: O
 /**
  * Disconnect App Store Connect
  *
- * Pipelines fall back to the key in their iOS signing settings. Requires the manage pipelines project permission.
+ * Pipelines that saved an App Store Connect key fall back to it. Requires the manage pipelines project permission.
  */
 export const deleteProjectAppStoreConnection = <ThrowOnError extends boolean = true>(options: Options<DeleteProjectAppStoreConnectionData, ThrowOnError>): RequestResult<DeleteProjectAppStoreConnectionResponses, DeleteProjectAppStoreConnectionErrors, ThrowOnError, 'data'> => options.client.delete<DeleteProjectAppStoreConnectionResponses, DeleteProjectAppStoreConnectionErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',

@@ -338,7 +338,8 @@ export const listSigningIdentitiesQueryKey = (options: Options<ListSigningIdenti
 /**
  * List a project's signing identities
  *
- * The project credential library. Key material is never returned.
+ * The app's Android keystores, and its iOS certificates with their
+ * profiles. Key material is never returned.
  */
 export const listSigningIdentitiesOptions = (options: Options<ListSigningIdentitiesData>) => queryOptions<ListSigningIdentitiesResponse2, DefaultError, ListSigningIdentitiesResponse2, ReturnType<typeof listSigningIdentitiesQueryKey>>({
     queryFn: async ({ queryKey, signal }) => await listSigningIdentities({
@@ -353,7 +354,8 @@ export const listSigningIdentitiesOptions = (options: Options<ListSigningIdentit
 /**
  * List a project's signing identities
  *
- * The project credential library. Key material is never returned.
+ * The app's Android keystores, and its iOS certificates with their
+ * profiles. Key material is never returned.
  */
 export const useListSigningIdentitiesQuery = (options: Options<ListSigningIdentitiesData>) => useQuery(listSigningIdentitiesOptions(options));
 

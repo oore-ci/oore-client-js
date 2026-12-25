@@ -83,7 +83,7 @@ export const deleteProjectAppStoreConnectionMutationKey = (options?: Partial<Opt
 /**
  * Disconnect App Store Connect
  *
- * Pipelines fall back to the key in their iOS signing settings. Requires the manage pipelines project permission.
+ * Pipelines that saved an App Store Connect key fall back to it. Requires the manage pipelines project permission.
  */
 export const deleteProjectAppStoreConnectionMutation = (options?: Partial<Options<DeleteProjectAppStoreConnectionData>>): MutationOptions<DeleteProjectAppStoreConnectionResponse, DeleteProjectAppStoreConnectionError, Options<DeleteProjectAppStoreConnectionData>> => {
     const mutationOptions: MutationOptions<DeleteProjectAppStoreConnectionResponse, DeleteProjectAppStoreConnectionError, Options<DeleteProjectAppStoreConnectionData>> = {

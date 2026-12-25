@@ -160,7 +160,8 @@ export const setProjectLogo = <ThrowOnError extends boolean = true>(options: Opt
 /**
  * List a project's signing identities
  *
- * The project credential library. Key material is never returned.
+ * The app's Android keystores, and its iOS certificates with their
+ * profiles. Key material is never returned.
  */
 export const listSigningIdentities = <ThrowOnError extends boolean = true>(options: Options<ListSigningIdentitiesData, ThrowOnError>): RequestResult<ListSigningIdentitiesResponses, unknown, ThrowOnError, 'data'> => options.client.get<ListSigningIdentitiesResponses, unknown, ThrowOnError, 'data'>({
     responseStyle: 'data',
