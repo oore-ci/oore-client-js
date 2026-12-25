@@ -66,7 +66,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh pr view automation/openapi-sync --json url --jq .url; then
+          # `gh pr view` also finds closed and merged pull requests.
+          open="$(gh pr list --head automation/openapi-sync --state open --json url --jq '.[].url')"
+          if [ -z "$open" ]; then
             gh pr create \
               --base main \
               --head automation/openapi-sync \
