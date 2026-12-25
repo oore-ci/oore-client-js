@@ -316,6 +316,7 @@ export type AppStorePublishConfig = {
      * Release the approved version with Apple's seven-day phased release.
      */
     phased_release?: boolean;
+    phased_release_policy?: null | PhasedReleasePolicy;
     /**
      * Checks before the upload.
      */
@@ -3170,6 +3171,56 @@ export type OperatorIncidentStatus = 'open' | 'resolved';
  */
 export type PersonalBuildEvents = 'off' | 'failed' | 'all';
 
+/**
+ * When Oore completes an App Store phased release early: from `min_day` on,
+ * once Apple's figures for the version being rolled out are within both
+ * limits. Missing figures, or figures of another version, never count as
+ * healthy. Apple reports no crash rate, so none is checked.
+ */
+export type PhasedReleasePolicy = {
+    /**
+     * Highest healthy hang rate, in seconds of hang per hour of use, for the
+     * typical iPhone user.
+     */
+    max_hang_rate: number;
+    /**
+     * Highest healthy time to first frame at launch, in milliseconds, for
+     * the typical iPhone user.
+     */
+    max_launch_time_ms: number;
+    /**
+     * First day of Apple's phased release, 2 to 6, on which Oore may complete it.
+     */
+    min_day?: number;
+};
+
+export type PhasedReleaseState = 'waiting' | 'active' | 'paused';
+
+/**
+ * Apple's phased release of one App Store version, as Oore last read it.
+ */
+export type PhasedReleaseStatus = {
+    /**
+     * Day of the phased release, 1 to 7. Absent before it starts.
+     */
+    day?: number | null;
+    /**
+     * Share of users with automatic updates Apple offers the version to on
+     * that day: 1, 2, 5, 10, 20, 50 or 100.
+     */
+    percent?: number | null;
+    /**
+     * Why `policy.phased_release_policy` has not completed it early. Absent
+     * without a policy.
+     */
+    policy_note?: string | null;
+    /**
+     * When Oore read it.
+     */
+    read_at: number;
+    state: PhasedReleaseState;
+};
+
 export type Pipeline = {
     approval: ApprovalPolicy;
     concurrency: ConcurrencyPolicy;
@@ -4036,6 +4087,7 @@ export type Release = {
      */
     origin?: ReleaseOrigin;
     package_name?: string | null;
+    phased_release?: null | PhasedReleaseStatus;
     /**
      * `android` or `ios`, derived from the store.
      */
@@ -4255,6 +4307,7 @@ export type ReleasePolicy = {
      * Hours between automatic steps.
      */
     interval_hours?: number;
+    phased_release_policy?: null | PhasedReleasePolicy;
     /**
      * Ascending rollout fractions in (0, 1]; the last step must be 1.
      */
