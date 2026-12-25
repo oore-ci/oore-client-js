@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.62.0](https://github.com/oore-ci/oore-client-js/compare/v0.61.0...v0.62.0) (2026-12-25)
+
+
+### Features
+
+* **schema:** phased release status and policy ([#154](https://github.com/oore-ci/oore-client-js/issues/154)) ([785eeaf](https://github.com/oore-ci/oore-client-js/commit/785eeaf74f5fafa7e51f9f82008c7503a554e3bb))
+
 ## [0.61.0](https://github.com/oore-ci/oore-client-js/compare/v0.60.0...v0.61.0) (2026-12-25)
 
 
