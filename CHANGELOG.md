@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.64.0](https://github.com/oore-ci/oore-client-js/compare/v0.63.0...v0.64.0) (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* **schema:** testPipelineGooglePlayCredentials is gone. Use testProjectGooglePlayConnection.
+
+### Features
+
+* **schema:** remove the pipeline signing and publishing settings operations ([#155](https://github.com/oore-ci/oore-client-js/issues/155)) ([9a11d34](https://github.com/oore-ci/oore-client-js/commit/9a11d343b7da74efb551001a54af4ec14b4f9071))
+
 ## [0.63.0](https://github.com/oore-ci/oore-client-js/compare/v0.62.0...v0.63.0) (2026-12-25)
 
 
