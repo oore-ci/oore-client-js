@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.63.0](https://github.com/oore-ci/oore-client-js/compare/v0.62.0...v0.63.0) (2026-12-25)
+
+
+### Features
+
+* **schema:** add the plan of a pipeline at a ref ([#156](https://github.com/oore-ci/oore-client-js/issues/156)) ([5ed3054](https://github.com/oore-ci/oore-client-js/commit/5ed3054404a309de4c5601d460d01fe145458fb4))
+
 ## [0.62.0](https://github.com/oore-ci/oore-client-js/compare/v0.61.0...v0.62.0) (2026-12-25)
 
 
