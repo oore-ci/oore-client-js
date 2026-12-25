@@ -185,10 +185,8 @@ export const createOoreClient = (options: OoreClientOptions): OoreClient => {
 
   const client = createClient({
     ...config,
-    auth:
-      typeof token === 'function'
-        ? async () => (await token()) ?? undefined
-        : token,
+    // Called without the scheme it would be given, which callers do not expect.
+    auth: typeof token === 'function' ? () => token() : token,
     baseUrl: normalizeBaseUrl(baseUrl),
     credentials,
     parseAs: 'auto',
@@ -201,8 +199,7 @@ export const createOoreClient = (options: OoreClientOptions): OoreClient => {
   )
 
   client.interceptors.error.use((error, response, request) => {
-    if (!response || error instanceof OoreApiError) return error
-    return toOoreApiError(error, response, request)
+    return response ? toOoreApiError(error, response, request) : error
   })
 
   return client
