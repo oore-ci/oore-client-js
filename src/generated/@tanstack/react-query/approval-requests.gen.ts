@@ -25,7 +25,7 @@ export const listApprovalRequestsOptions = (options: Options<ListApprovalRequest
     queryKey: listApprovalRequestsQueryKey(options)
 });
 
-export const listApprovalRequestsInfiniteQueryKey = (options?: Options<ListApprovalRequestsData>): QueryKey<Options<ListApprovalRequestsData>> => createQueryKey('listApprovalRequests', options, true);
+export const listApprovalRequestsInfiniteQueryKey = (options?: Options<ListApprovalRequestsData>): QueryKey<Options<ListApprovalRequestsData>> => createQueryKey('listApprovalRequests', options, true, ['Approval Requests']);
 
 /**
  * List approval requests

@@ -57,7 +57,7 @@ export const listUsersOptions = (options: Options<ListUsersData>) => queryOption
     queryKey: listUsersQueryKey(options)
 });
 
-export const listUsersInfiniteQueryKey = (options?: Options<ListUsersData>): QueryKey<Options<ListUsersData>> => createQueryKey('listUsers', options, true);
+export const listUsersInfiniteQueryKey = (options?: Options<ListUsersData>): QueryKey<Options<ListUsersData>> => createQueryKey('listUsers', options, true, ['Users']);
 
 /**
  * List users

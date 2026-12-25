@@ -83,6 +83,7 @@ export async function waitForBuild(
   } = options
   const deadline = timeoutMs === undefined ? undefined : Date.now() + timeoutMs
   let since: number | undefined
+  let status: string | undefined
   for (;;) {
     signal?.throwIfAborted()
     const remaining =
@@ -99,8 +100,11 @@ export async function waitForBuild(
         since === undefined ? { wait } : { since_updated_at: since, wait },
       signal,
     })
-    const changed = detail.build.updated_at !== since
+    // `updated_at` counts whole seconds, so two changes can share one.
+    const changed =
+      detail.build.updated_at !== since || detail.build.status !== status
     since = detail.build.updated_at
+    status = detail.build.status
     if (changed) onChange?.(detail)
     if (isBuildFinished(detail.build.status)) return detail
     // An older daemon ignores `wait` and answers at once.

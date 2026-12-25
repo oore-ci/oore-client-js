@@ -49,6 +49,23 @@ test('waitForBuild holds on the daemon until the build finishes', async () => {
   expect(queries[1]).toBe('?since_updated_at=1&wait=50')
 })
 
+test('waitForBuild reports two changes within one second', async () => {
+  const states: Array<BuildStatus> = ['queued', 'running', 'succeeded']
+  server.use(
+    getBuildMock(() =>
+      HttpResponse.json({ build: build(states.shift()!, 5), events: [], retryable_steps: [] } as never),
+    ),
+  )
+  const seen: Array<string> = []
+  await waitForBuild({
+    buildId: 'b1',
+    client,
+    onChange: (d) => seen.push(d.build.status),
+    sleep: async () => {},
+  })
+  expect(seen).toEqual(['queued', 'running', 'succeeded'])
+})
+
 test('runBuildAndWait queues with an Idempotency-Key and explains a failure', async () => {
   let key: string | null = null
   server.use(

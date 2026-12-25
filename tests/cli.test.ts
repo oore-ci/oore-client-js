@@ -474,3 +474,27 @@ test('run sends an Idempotency-Key', async () => {
   expect(JSON.parse(result.stdout).id).toBe('build-42')
   expect(key).toMatch(/^[0-9a-f-]{36}$/)
 })
+
+test('names past the first page are found, and an unknown name exits 5', async () => {
+  const pipelines = Array.from({ length: 201 }, (_, i) => pipeline(`pipe-${i}`, `Flow ${i}`, 'proj-1'))
+  const queued: Array<string> = []
+  server.use(
+    listProjectsMock({ body: { projects: [project('proj-1', 'Shop')], total: 1 } }),
+    listPipelinesMock(({ request }) => {
+      const query = new URL(request.url).searchParams
+      const from = Number(query.get('offset') ?? 0)
+      return HttpResponse.json({
+        pipelines: pipelines.slice(from, from + Number(query.get('limit'))),
+        total: pipelines.length,
+      })
+    }),
+    createBuildMock(async ({ request }) => {
+      queued.push(((await request.json()) as { pipeline_id: string }).pipeline_id)
+      return HttpResponse.json({ build: build('queued') }, { status: 201 })
+    }),
+  )
+  expect((await cli(['run', 'Flow 200', '--project', 'Shop'])).code).toBe(0)
+  expect(queued).toEqual(['pipe-200'])
+  expect((await cli(['run', 'Nothing', '--project', 'Shop'])).code).toBe(5)
+  expect((await cli(['run', 'Flow 1', '--project', 'Nowhere'])).code).toBe(5)
+})

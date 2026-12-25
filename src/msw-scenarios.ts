@@ -270,6 +270,34 @@ const maintainerActions = (release: Release): Array<ReleaseAction> => {
   if (!appStore && !playDraft && moving) actions.push('halt')
   if (moving && !awaiting) actions.push('complete')
   if (awaiting) actions.push('approve')
+  const { store_status: status } = release
+  if (appStore) {
+    if (
+      release.store_error != null ||
+      ['blocked', 'processing', 'in_review', 'approved'].includes(state)
+    )
+      actions.push('retry')
+    if (state === 'approved') actions.push('release_now')
+    if (state === 'rejected') actions.push('resubmit')
+    if (
+      state === 'approved' ||
+      (state === 'in_review' &&
+        release.track === 'app_store' &&
+        (status === 'WAITING_FOR_REVIEW' || status === 'IN_REVIEW'))
+    )
+      actions.push('pull_from_review')
+    return actions
+  }
+  if (state === 'blocked') {
+    actions.push('mark_sent_for_review')
+    if (release.track === 'production') actions.push('mark_rejected')
+  }
+  if (state === 'rolling' && !awaiting)
+    actions.push(
+      release.auto_rollout && release.next_fraction != null
+        ? 'detach_schedule'
+        : 'attach_schedule',
+    )
   return actions
 }
 

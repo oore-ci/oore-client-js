@@ -374,13 +374,33 @@ async function login(
 
 const notFound = (error: unknown) => isOoreApiError(error) && (error.status === 404 || error.status === 400)
 
+/** The most the daemon gives at once. */
+const PAGE_SIZE = 200
+
+async function everyPage<Item>(
+  read: (offset: number) => Promise<{ items: Array<Item>; total: number }>,
+): Promise<Array<Item>> {
+  const all: Array<Item> = []
+  for (;;) {
+    const { items, total } = await read(all.length)
+    all.push(...items)
+    if (items.length === 0 || all.length >= total) return all
+  }
+}
+
+const allProjects = (ctx: Context) =>
+  everyPage(async (offset) => {
+    const page = await listProjects({ client: ctx.client, query: { limit: PAGE_SIZE, offset } })
+    return { items: page.projects, total: page.total }
+  })
+
 async function resolveProject(ctx: Context, value: string): Promise<Project> {
-  const { projects } = await listProjects({ client: ctx.client, query: { limit: 200 } })
+  const projects = await allProjects(ctx)
   const lower = value.toLowerCase()
   const match =
     projects.find((project) => project.id === value) ??
     projects.find((project) => project.name.toLowerCase() === lower)
-  if (!match) throw new CliError(`No project "${value}" is visible to this token`)
+  if (!match) throw new CliError(`No project "${value}" is visible to this token`, EXIT.notFound)
   return match
 }
 
@@ -393,13 +413,16 @@ async function resolvePipeline(ctx: Context, value: string): Promise<Pipeline> {
 
   if (ctx.project) {
     const project = await resolveProject(ctx, ctx.project)
-    const { pipelines } = await listPipelines({
-      client: ctx.client,
-      path: { project_id: project.id },
-      query: { limit: 200 },
+    const pipelines = await everyPage(async (offset) => {
+      const page = await listPipelines({
+        client: ctx.client,
+        path: { project_id: project.id },
+        query: { limit: PAGE_SIZE, offset },
+      })
+      return { items: page.pipelines, total: page.total }
     })
     const [match] = exact(pipelines)
-    if (!match) throw new CliError(`No pipeline "${value}" in project ${project.name}`)
+    if (!match) throw new CliError(`No pipeline "${value}" in project ${project.name}`, EXIT.notFound)
     return match
   }
 
@@ -409,7 +432,7 @@ async function resolvePipeline(ctx: Context, value: string): Promise<Pipeline> {
     if (!notFound(error)) throw error
   }
 
-  const { projects } = await listProjects({ client: ctx.client, query: { limit: 200 } })
+  const projects = await allProjects(ctx)
   const matches: Array<{ pipeline: Pipeline; project: Project }> = []
   for (const project of projects) {
     const { pipelines } = await listPipelines({
@@ -419,7 +442,7 @@ async function resolvePipeline(ctx: Context, value: string): Promise<Pipeline> {
     })
     for (const pipeline of exact(pipelines)) matches.push({ pipeline, project })
   }
-  if (matches.length === 0) throw new CliError(`No pipeline "${value}" is visible to this token`)
+  if (matches.length === 0) throw new CliError(`No pipeline "${value}" is visible to this token`, EXIT.notFound)
   if (matches.length > 1) {
     const list = matches.map(({ pipeline, project }) => `  ${project.name}/${pipeline.name}  ${pipeline.id}`)
     throw new CliError(
@@ -583,6 +606,7 @@ async function install(
       options.artifact
         ? `Artifact ${options.artifact} is not an installable APK or IPA of build ${buildId}`
         : `Build ${buildId} has no installable APK or IPA${options.platform ? ` for ${options.platform}` : ''}`,
+      EXIT.notFound,
     )
   }
   if (installable.length > 1) {

@@ -25,7 +25,7 @@ export const listAllPipelinesOptions = (options: Options<ListAllPipelinesData>) 
     queryKey: listAllPipelinesQueryKey(options)
 });
 
-export const listAllPipelinesInfiniteQueryKey = (options?: Options<ListAllPipelinesData>): QueryKey<Options<ListAllPipelinesData>> => createQueryKey('listAllPipelines', options, true);
+export const listAllPipelinesInfiniteQueryKey = (options?: Options<ListAllPipelinesData>): QueryKey<Options<ListAllPipelinesData>> => createQueryKey('listAllPipelines', options, true, ['Pipelines']);
 
 /**
  * List pipelines across apps
@@ -410,7 +410,7 @@ export const listPipelinesOptions = (options: Options<ListPipelinesData>) => que
     queryKey: listPipelinesQueryKey(options)
 });
 
-export const listPipelinesInfiniteQueryKey = (options: Options<ListPipelinesData>): QueryKey<Options<ListPipelinesData>> => createQueryKey('listPipelines', options, true);
+export const listPipelinesInfiniteQueryKey = (options: Options<ListPipelinesData>): QueryKey<Options<ListPipelinesData>> => createQueryKey('listPipelines', options, true, ['Pipelines']);
 
 /**
  * List pipelines

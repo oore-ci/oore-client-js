@@ -151,7 +151,7 @@ const plist = await getIosInstallManifestText({
 })
 ```
 
-`streamLiveEvents` opens one `GET /v1/events` connection and yields typed `build`, `release` and `runner` changes. It returns when the server closes the stream and does not reconnect, so reconnect with your own backoff. Events are not replayed, so refetch on every `ready` after the first and on `resync`:
+`streamLiveEvents` opens one `GET /v1/events` connection and yields typed `build`, `release` and `runner` changes. It returns when the server closes the stream and does not reconnect, so reconnect with your own backoff. Pass the last event's id as `query: { since: id }` to get what you missed (daemon 0.1.54 or later); refetch on `resync`, and on every `ready` after the first if you reconnect without it:
 
 ```ts
 import { isOoreApiError } from '@oore/client'
