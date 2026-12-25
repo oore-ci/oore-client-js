@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.66.0](https://github.com/oore-ci/oore-client-js/compare/v0.65.0...v0.66.0) (2026-12-25)
+
+
+### Features
+
+* **schema:** change, share, remove and delete any stored credential ([#166](https://github.com/oore-ci/oore-client-js/issues/166)) ([f786a74](https://github.com/oore-ci/oore-client-js/commit/f786a7421b8f9652ea86216bb9a23d0c820d248f))
+
 ## [0.65.0](https://github.com/oore-ci/oore-client-js/compare/v0.64.0...v0.65.0) (2026-12-25)
 
 
