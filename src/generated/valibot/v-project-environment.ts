@@ -2,6 +2,7 @@
 
 import * as v from 'valibot'
 import { vEnvironmentApprovers } from './v-environment-approvers.js'
+import { vEnvironmentNotificationChannel } from './v-environment-notification-channel.js'
 import { vRelease } from './v-release.js'
 import { vReleasePolicy } from './v-release-policy.js'
 import { vReleaseStore } from './v-release-store.js'
@@ -18,6 +19,7 @@ export const vProjectEnvironment = v.object({
     key: v.string(),
     latest_release: v.nullish(vRelease),
     name: v.string(),
+    notification_channel: v.nullish(vEnvironmentNotificationChannel),
     position: v.pipe(v.union([
         v.number(),
         v.string(),

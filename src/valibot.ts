@@ -113,6 +113,7 @@ export { vDurationPercentiles } from './generated/valibot/v-duration-percentiles
 export { vEnvironmentApprover } from './generated/valibot/v-environment-approver.js'
 export { vEnvironmentApprovers } from './generated/valibot/v-environment-approvers.js'
 export { vEnvironmentApproversInput } from './generated/valibot/v-environment-approvers-input.js'
+export { vEnvironmentNotificationChannel } from './generated/valibot/v-environment-notification-channel.js'
 export { vEventStreamReady } from './generated/valibot/v-event-stream-ready.js'
 export { vEventStreamResync } from './generated/valibot/v-event-stream-resync.js'
 export { vExpiringSigningKind } from './generated/valibot/v-expiring-signing-kind.js'

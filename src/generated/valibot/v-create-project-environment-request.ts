@@ -10,6 +10,7 @@ export const vCreateProjectEnvironmentRequest = v.object({
     approvers: v.nullish(vEnvironmentApproversInput),
     key: v.string(),
     name: v.string(),
+    notification_channel_id: v.nullish(v.string()),
     rollout_policy: v.nullish(vReleasePolicy),
     store: vReleaseStore,
     submit_for_review: v.optional(v.boolean()),

@@ -1688,6 +1688,14 @@ export type CreateProjectEnvironmentRequest = {
     approvers?: null | EnvironmentApproversInput;
     key: string;
     name: string;
+    /**
+     * Send this environment's release and promotion events to this channel
+     * instead of every matching one. It must be for every app or for this
+     * one, and its event filter still applies: events it leaves out go to
+     * the other matching channels. Choosing one takes the right to change
+     * notification channels.
+     */
+    notification_channel_id?: string | null;
     rollout_policy?: null | ReleasePolicy;
     store: ReleaseStore;
     /**
@@ -1949,6 +1957,19 @@ export type EnvironmentApproversInput = {
      * most 20.
      */
     user_ids?: Array<string>;
+};
+
+/**
+ * The notification channel an environment names.
+ */
+export type EnvironmentNotificationChannel = {
+    /**
+     * While a channel is off, the environment's events go to the other
+     * matching channels.
+     */
+    enabled: boolean;
+    id: string;
+    name: string;
 };
 
 /**
@@ -3656,6 +3677,7 @@ export type ProjectEnvironment = {
     key: string;
     latest_release?: null | Release;
     name: string;
+    notification_channel?: null | EnvironmentNotificationChannel;
     /**
      * Order on the promotion path, lowest first.
      */
@@ -5919,6 +5941,12 @@ export type UpdateProjectEnvironmentRequest = {
     approval_required?: boolean | null;
     approvers?: null | EnvironmentApproversInput;
     name?: string | null;
+    /**
+     * Replaces the notification channel; an empty string removes it. Leave
+     * out (or send null) to keep it. Changing it takes the right to change
+     * notification channels.
+     */
+    notification_channel_id?: string | null;
     position?: number | null;
     rollout_policy?: null | ReleasePolicy;
     submit_for_review?: boolean | null;
