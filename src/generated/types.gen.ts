@@ -1689,6 +1689,14 @@ export type CreateProjectEnvironmentRequest = {
     approvers?: null | EnvironmentApproversInput;
     key: string;
     name: string;
+    /**
+     * Send this environment's release and promotion events to this channel
+     * instead of every matching one. It must be for every app or for this
+     * one, and its event filter still applies: events it leaves out go to
+     * the other matching channels. Choosing one takes the right to change
+     * notification channels.
+     */
+    notification_channel_id?: string | null;
     rollout_policy?: null | ReleasePolicy;
     store: ReleaseStore;
     /**
@@ -1950,6 +1958,19 @@ export type EnvironmentApproversInput = {
      * most 20.
      */
     user_ids?: Array<string>;
+};
+
+/**
+ * The notification channel an environment names.
+ */
+export type EnvironmentNotificationChannel = {
+    /**
+     * While a channel is off, the environment's events go to the other
+     * matching channels.
+     */
+    enabled: boolean;
+    id: string;
+    name: string;
 };
 
 /**
@@ -3707,6 +3728,7 @@ export type ProjectEnvironment = {
     key: string;
     latest_release?: null | Release;
     name: string;
+    notification_channel?: null | EnvironmentNotificationChannel;
     /**
      * Order on the promotion path, lowest first.
      */
@@ -4038,6 +4060,11 @@ export type Release = {
     build_id?: string | null;
     build_number?: number | null;
     /**
+     * Whether the caller may schedule this version's submission for review
+     * now, or move the time it has.
+     */
+    can_schedule_submission?: boolean;
+    /**
      * The store console page for the release: the App Store Connect
      * version, or the app's Play Console publishing overview.
      */
@@ -4099,6 +4126,7 @@ export type Release = {
      * together. App Store releases only.
      */
     store_status?: string | null;
+    submission_schedule?: null | SubmissionSchedule;
     testflight_usage?: null | TestflightUsage;
     /**
      * Play track, or TestFlight group / `app_store`.
@@ -4147,6 +4175,37 @@ export type ReleaseActivityEvent = ReleaseHistoryEntry & {
  * Where a maintainer approval is required, if anywhere.
  */
 export type ReleaseApprovalGate = 'none' | 'before_upload' | 'before_production';
+
+/**
+ * One dated thing on the release calendar.
+ */
+export type ReleaseCalendarEntry = {
+    /**
+     * Unix seconds (UTC).
+     */
+    at: number;
+    kind: ReleaseCalendarKind;
+    project_id: string;
+    project_name: string;
+    release_id: string;
+    release_state: ReleaseState;
+    store: ReleaseStore;
+    submission_status?: null | SubmissionScheduleStatus;
+    track: string;
+    version_name?: string | null;
+};
+
+/**
+ * What a release calendar entry marks.
+ */
+export type ReleaseCalendarKind = 'submission' | 'store_release' | 'rollout_step' | 'live';
+
+export type ReleaseCalendarResponse = {
+    /**
+     * Oldest first.
+     */
+    entries: Array<ReleaseCalendarEntry>;
+};
 
 /**
  * `release` event on `GET /v1/events`: a release was created or its state
@@ -4906,6 +4965,14 @@ export type RuntimeUpdateStatus = {
     phase: RuntimeUpdatePhase;
 };
 
+export type ScheduleSubmissionRequest = {
+    /**
+     * When to submit, in unix seconds (UTC). In the future, at most a year
+     * ahead.
+     */
+    submit_at: number;
+};
+
 /**
  * A cron schedule that starts a build on a branch.
  */
@@ -5574,6 +5641,31 @@ export type StreamTokenResponse = {
     token: string;
 };
 
+/**
+ * An App Store version's submission for review at a set time.
+ */
+export type SubmissionSchedule = {
+    /**
+     * Who chose the time. The submission needs their permission when it runs.
+     */
+    created_by_email?: string | null;
+    /**
+     * Why the submission failed.
+     */
+    error?: string | null;
+    id: string;
+    status: SubmissionScheduleStatus;
+    /**
+     * When Oore submits the version, in unix seconds (UTC).
+     */
+    submit_at: number;
+};
+
+/**
+ * Where a scheduled submission for App Review stands.
+ */
+export type SubmissionScheduleStatus = 'scheduled' | 'submitting' | 'submitted' | 'failed' | 'canceled';
+
 export type SyncInstallationsRequest = {
     installation_id?: string | null;
 };
@@ -5902,6 +5994,12 @@ export type UpdateProjectEnvironmentRequest = {
     approval_required?: boolean | null;
     approvers?: null | EnvironmentApproversInput;
     name?: string | null;
+    /**
+     * Replaces the notification channel; an empty string removes it. Leave
+     * out (or send null) to keep it. Changing it takes the right to change
+     * notification channels.
+     */
+    notification_channel_id?: string | null;
     position?: number | null;
     rollout_policy?: null | ReleasePolicy;
     submit_for_review?: boolean | null;
@@ -12972,6 +13070,44 @@ export type GetSetupStatusResponses = {
 
 export type GetSetupStatusResponse = GetSetupStatusResponses[keyof GetSetupStatusResponses];
 
+export type GetReleaseCalendarData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Start, unix seconds, inclusive
+         */
+        from: number;
+        /**
+         * End, unix seconds, exclusive; at most 100 days after from
+         */
+        to: number;
+        /**
+         * One app only
+         */
+        project_id?: string;
+    };
+    url: '/v1/release-calendar';
+};
+
+export type GetReleaseCalendarErrors = {
+    /**
+     * Invalid input
+     */
+    400: ApiError;
+};
+
+export type GetReleaseCalendarError = GetReleaseCalendarErrors[keyof GetReleaseCalendarErrors];
+
+export type GetReleaseCalendarResponses = {
+    /**
+     * Calendar entries
+     */
+    200: ReleaseCalendarResponse;
+};
+
+export type GetReleaseCalendarResponse = GetReleaseCalendarResponses[keyof GetReleaseCalendarResponses];
+
 export type ListReleaseEventsData = {
     body?: never;
     path?: never;
@@ -14005,6 +14141,86 @@ export type RetryReleaseResponses = {
 };
 
 export type RetryReleaseResponse = RetryReleaseResponses[keyof RetryReleaseResponses];
+
+export type CancelSubmissionData = {
+    body?: never;
+    path: {
+        /**
+         * Release ID
+         */
+        release_id: string;
+    };
+    query?: never;
+    url: '/v1/releases/{release_id}/submission-schedule';
+};
+
+export type CancelSubmissionErrors = {
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Not found
+     */
+    404: ApiError;
+    /**
+     * Nothing is scheduled, or the submission is running
+     */
+    409: ApiError;
+};
+
+export type CancelSubmissionError = CancelSubmissionErrors[keyof CancelSubmissionErrors];
+
+export type CancelSubmissionResponses = {
+    /**
+     * The release without its schedule
+     */
+    200: Release;
+};
+
+export type CancelSubmissionResponse = CancelSubmissionResponses[keyof CancelSubmissionResponses];
+
+export type ScheduleSubmissionData = {
+    body: ScheduleSubmissionRequest;
+    path: {
+        /**
+         * Release ID
+         */
+        release_id: string;
+    };
+    query?: never;
+    url: '/v1/releases/{release_id}/submission-schedule';
+};
+
+export type ScheduleSubmissionErrors = {
+    /**
+     * The time is in the past or over a year ahead
+     */
+    400: ApiError;
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Not found
+     */
+    404: ApiError;
+    /**
+     * The version cannot be submitted, or its submission is running
+     */
+    409: ApiError;
+};
+
+export type ScheduleSubmissionError = ScheduleSubmissionErrors[keyof ScheduleSubmissionErrors];
+
+export type ScheduleSubmissionResponses = {
+    /**
+     * The release with its schedule
+     */
+    200: Release;
+};
+
+export type ScheduleSubmissionResponse = ScheduleSubmissionResponses[keyof ScheduleSubmissionResponses];
 
 export type ListRunnersData = {
     body?: never;

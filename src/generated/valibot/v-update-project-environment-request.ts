@@ -8,6 +8,7 @@ export const vUpdateProjectEnvironmentRequest = v.object({
     approval_required: v.nullish(v.boolean()),
     approvers: v.nullish(vEnvironmentApproversInput),
     name: v.nullish(v.string()),
+    notification_channel_id: v.nullish(v.string()),
     position: v.nullish(v.pipe(v.union([
         v.number(),
         v.string(),
