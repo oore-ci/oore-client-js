@@ -3367,6 +3367,24 @@ export type PipelinePlanStep = {
 };
 
 /**
+ * `GET /v1/pipelines/{pipeline_id}/plan`: what a build would run at a ref.
+ */
+export type PipelineRefPlanResponse = {
+    /**
+     * The repository file that was planned. Left out when there is none, and
+     * the pipeline's own settings were planned instead.
+     */
+    path?: string | null;
+    pipeline_id: string;
+    /**
+     * The branch, tag or commit that was read. Left out when none was asked
+     * for and the app has no default branch.
+     */
+    ref?: string | null;
+    result: PlanPipelineResponse;
+};
+
+/**
  * Settings a pipeline keeps for one workflow of its file. Unset fields
  * follow the file, then the pipeline.
  */
@@ -10344,6 +10362,53 @@ export type CreateLatestInstallLinkResponses = {
 };
 
 export type CreateLatestInstallLinkResponse = CreateLatestInstallLinkResponses[keyof CreateLatestInstallLinkResponses];
+
+export type PlanPipelineRefData = {
+    body?: never;
+    path: {
+        /**
+         * Pipeline ID
+         */
+        pipeline_id: string;
+    };
+    query?: {
+        /**
+         * Branch, tag, or commit; defaults to the project default branch
+         */
+        ref?: string;
+        /**
+         * Version 2 workflow; defaults to the pipeline's default workflow, then the file's first
+         */
+        workflow?: string;
+        /**
+         * Plan only this platform
+         */
+        platform?: BuildPlatform;
+    };
+    url: '/v1/pipelines/{pipeline_id}/plan';
+};
+
+export type PlanPipelineRefErrors = {
+    /**
+     * Invalid ref
+     */
+    400: ApiError;
+    /**
+     * Pipeline not found
+     */
+    404: ApiError;
+};
+
+export type PlanPipelineRefError = PlanPipelineRefErrors[keyof PlanPipelineRefErrors];
+
+export type PlanPipelineRefResponses = {
+    /**
+     * Plan or validation errors
+     */
+    200: PipelineRefPlanResponse;
+};
+
+export type PlanPipelineRefResponse = PlanPipelineRefResponses[keyof PlanPipelineRefResponses];
 
 export type GetPipelineAppStorePublishData = {
     body?: never;
