@@ -124,38 +124,6 @@ export type AndroidKeystoreInput = {
 
 export type AndroidSigningBuildType = 'debug' | 'release';
 
-export type AndroidSigningProfile = {
-    build_type: AndroidSigningBuildType;
-    enabled: boolean;
-    has_key_password: boolean;
-    has_keystore: boolean;
-    has_store_password: boolean;
-    /**
-     * The signing library identity this build type signs with.
-     */
-    identity_id?: string | null;
-    identity_name?: string | null;
-    key_alias?: string | null;
-    keystore_checksum?: string | null;
-    keystore_filename?: string | null;
-    updated_at?: number | null;
-};
-
-export type AndroidSigningProfileInput = {
-    enabled?: boolean;
-    /**
-     * Sign with this identity from the app's signing library. Omit to keep
-     * the current choice; an empty string clears it. A keystore upload
-     * replaces the choice and is added to the library.
-     */
-    identity_id?: string | null;
-    key_alias?: string | null;
-    key_password?: string | null;
-    keystore_base64?: string | null;
-    keystore_filename?: string | null;
-    store_password?: string | null;
-};
-
 export type ApiError = {
     code: string;
     details?: string | null;
@@ -2291,22 +2259,6 @@ export type GitLabStartRequest = {
 };
 
 /**
- * Which service account key to check against Google Play. The values come
- * from the form, so a key can be checked before the settings are saved.
- */
-export type GooglePlayCredentialsTestRequest = {
-    /**
-     * The app to open. When omitted, the saved expected package is used,
-     * then the package of the pipeline's latest Google Play release.
-     */
-    package_name?: string | null;
-    /**
-     * Name of the secret holding the service account JSON key.
-     */
-    service_account_secret: string;
-};
-
-/**
  * Outcome of a Google Play credentials check. A failed check is a normal
  * answer, with Google's reason in `message`, not an HTTP error.
  */
@@ -2595,18 +2547,6 @@ export type InviteUserResponse = {
     user: User;
 };
 
-export type IosApiCredentialInput = {
-    issuer_id?: string | null;
-    key_id?: string | null;
-    private_key_base64?: string | null;
-};
-
-export type IosCertificateInput = {
-    p12_base64?: string | null;
-    p12_filename?: string | null;
-    p12_password?: string | null;
-};
-
 export type IosDistributionInput = {
     p12_base64: string;
     p12_filename: string;
@@ -2629,23 +2569,6 @@ export type IosExportMethod = 'ad_hoc' | 'app_store';
 export type IosProfileInput = {
     profile_base64: string;
     profile_filename: string;
-};
-
-export type IosProvisioningProfileInput = {
-    bundle_id: string;
-    profile_base64?: string | null;
-    profile_filename?: string | null;
-};
-
-export type IosProvisioningProfileSummary = {
-    bundle_id: string;
-    checksum?: string | null;
-    expires_at?: number | null;
-    has_profile: boolean;
-    profile_filename?: string | null;
-    profile_name?: string | null;
-    profile_uuid?: string | null;
-    team_id?: string | null;
 };
 
 export type IosSigningMode = 'manual' | 'api' | 'hybrid';
@@ -2775,11 +2698,6 @@ export type ListNotificationDeliveriesResponse = {
 
 export type ListOperatorIncidentsResponse = {
     incidents: Array<OperatorIncident>;
-};
-
-export type ListPipelineIosDevicesResponse = {
-    devices: Array<RegisteredIosDevice>;
-    pipeline_id: string;
 };
 
 export type ListPipelineWorkflowSettingsResponse = {
@@ -3261,29 +3179,6 @@ export type Pipeline = {
     workflow?: string | null;
 };
 
-export type PipelineAndroidSigningResponse = {
-    debug: AndroidSigningProfile;
-    pipeline_id: string;
-    release: AndroidSigningProfile;
-};
-
-export type PipelineAppStorePublishResponse = {
-    /**
-     * Whether builds can export App Store IPAs: the pipeline's iOS signing
-     * does, or the app's signing library has an App Store distribution
-     * identity a workflow can use.
-     */
-    app_store_export: boolean;
-    config: AppStorePublishConfig;
-    /**
-     * Whether the pipeline's iOS signing has an App Store Connect API key,
-     * its own or a shared one.
-     */
-    has_api_key: boolean;
-    pipeline_id: string;
-    updated_at?: number | null;
-};
-
 export type PipelineCommandStages = {
     build: Array<string>;
     post_build: Array<string>;
@@ -3325,17 +3220,6 @@ export type PipelineExecutionConfig = {
  */
 export type PipelineFileState = 'missing' | 'invalid' | 'valid' | 'unavailable';
 
-export type PipelineGooglePlayPublishResponse = {
-    config?: null | GooglePlayPublishConfig;
-    last_credentials_check?: null | GooglePlayCredentialsTestResponse;
-    pipeline_id: string;
-    /**
-     * Whether the referenced service account secret exists in a visible scope.
-     */
-    service_account_secret_present: boolean;
-    updated_at?: number | null;
-};
-
 /**
  * A pipeline's health on the project's default branch. Read from the
  * repository files Oore last saw there, never from the provider while
@@ -3368,34 +3252,6 @@ export type PipelineHealth = {
  * branch, from the last time Oore read the repository.
  */
 export type PipelineHealthState = 'ok' | 'file_missing' | 'file_invalid' | 'workflow_missing';
-
-export type PipelineIosSigningResponse = {
-    api_issuer_id?: string | null;
-    api_key_id?: string | null;
-    bundle_ids: Array<string>;
-    enabled: boolean;
-    export_method: IosExportMethod;
-    /**
-     * Whether the pipeline stores its own App Store Connect API key.
-     */
-    has_api_key: boolean;
-    has_p12: boolean;
-    has_p12_password: boolean;
-    /**
-     * Manual mode: the signing library identity iOS builds sign with.
-     */
-    identity_id?: string | null;
-    identity_name?: string | null;
-    mode: IosSigningMode;
-    p12_expires_at?: number | null;
-    p12_filename?: string | null;
-    p12_fingerprint?: string | null;
-    pipeline_id: string;
-    provisioning_profiles: Array<IosProvisioningProfileSummary>;
-    shared_api_key?: null | AppStoreConnectKeySummary;
-    team_id?: string | null;
-    updated_at?: number | null;
-};
 
 /**
  * A pipeline with the app it belongs to, for lists across apps.
@@ -4006,18 +3862,6 @@ export type RefreshStoreVitalsRequest = {
     project_id?: string | null;
 };
 
-export type RegisterIosDeviceRequest = {
-    name: string;
-    platform?: string | null;
-    udid: string;
-};
-
-export type RegisterIosDeviceResponse = {
-    device: RegisteredIosDevice;
-    pipeline_id: string;
-    profile_sync_triggered: boolean;
-};
-
 export type RegisterRunnerRequest = {
     capabilities?: {
         [key: string]: unknown;
@@ -4032,17 +3876,6 @@ export type RegisterRunnerRequest = {
 export type RegisterRunnerResponse = {
     runner: Runner;
     token: string;
-};
-
-export type RegisteredIosDevice = {
-    added_at: number;
-    device_id?: string | null;
-    id: string;
-    last_synced_at?: number | null;
-    name: string;
-    platform: string;
-    status: string;
-    udid: string;
 };
 
 /**
@@ -5692,14 +5525,6 @@ export type SyncInstallationsResponse = {
     installations: Array<IntegrationInstallation>;
 };
 
-export type SyncPipelineIosSigningResponse = {
-    ok: boolean;
-    pipeline_id: string;
-    synced_bundle_ids: Array<string>;
-    updated_profiles: number;
-    warnings: Array<string>;
-};
-
 /**
  * A size budget a repository's `.oore.yaml` version 2 file sets on one
  * target, after workflow overrides. That platform's commit check enforces it
@@ -5929,35 +5754,6 @@ export type UpdateNotificationChannelRequest = {
      * New URL. Omit to keep existing.
      */
     url?: string | null;
-};
-
-export type UpdatePipelineAndroidSigningRequest = {
-    debug?: null | AndroidSigningProfileInput;
-    release?: null | AndroidSigningProfileInput;
-};
-
-export type UpdatePipelineIosSigningRequest = {
-    api_credentials?: null | IosApiCredentialInput;
-    bundle_ids?: Array<string>;
-    certificate?: null | IosCertificateInput;
-    enabled?: boolean;
-    export_method?: null | IosExportMethod;
-    /**
-     * Manual mode: sign with this identity from the app's signing library,
-     * which then sets the team, export method and bundle IDs. Omit to keep
-     * the current choice; an empty string clears it. A certificate upload
-     * replaces the choice and is added to the library.
-     */
-    identity_id?: string | null;
-    mode: IosSigningMode;
-    provisioning_profiles?: Array<IosProvisioningProfileInput>;
-    /**
-     * Use a shared App Store Connect key instead of the pipeline's own.
-     * Omit to keep the current choice; an empty string switches back to the
-     * pipeline's own key.
-     */
-    shared_api_key_id?: string | null;
-    team_id?: string | null;
 };
 
 export type UpdatePipelineRequest = {
@@ -10265,48 +10061,6 @@ export type UpdatePipelineResponses = {
 
 export type UpdatePipelineResponse = UpdatePipelineResponses[keyof UpdatePipelineResponses];
 
-export type GetPipelineAndroidSigningData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/android-signing';
-};
-
-export type GetPipelineAndroidSigningResponses = {
-    /**
-     * Android signing profiles
-     */
-    200: PipelineAndroidSigningResponse;
-};
-
-export type GetPipelineAndroidSigningResponse = GetPipelineAndroidSigningResponses[keyof GetPipelineAndroidSigningResponses];
-
-export type UpdatePipelineAndroidSigningData = {
-    body: UpdatePipelineAndroidSigningRequest;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/android-signing';
-};
-
-export type UpdatePipelineAndroidSigningResponses = {
-    /**
-     * Signing config updated
-     */
-    200: PipelineAndroidSigningResponse;
-};
-
-export type UpdatePipelineAndroidSigningResponse = UpdatePipelineAndroidSigningResponses[keyof UpdatePipelineAndroidSigningResponses];
-
 export type CreateDeviceRegistrationData = {
     body: CreateDeviceRegistrationRequest;
     path: {
@@ -10344,111 +10098,6 @@ export type CreateDeviceRegistrationResponses = {
 };
 
 export type CreateDeviceRegistrationResponse = CreateDeviceRegistrationResponses[keyof CreateDeviceRegistrationResponses];
-
-export type GetPipelineIosSigningData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing';
-};
-
-export type GetPipelineIosSigningResponses = {
-    /**
-     * iOS signing configuration
-     */
-    200: PipelineIosSigningResponse;
-};
-
-export type GetPipelineIosSigningResponse = GetPipelineIosSigningResponses[keyof GetPipelineIosSigningResponses];
-
-export type UpdatePipelineIosSigningData = {
-    body: UpdatePipelineIosSigningRequest;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing';
-};
-
-export type UpdatePipelineIosSigningResponses = {
-    /**
-     * Signing config updated
-     */
-    200: PipelineIosSigningResponse;
-};
-
-export type UpdatePipelineIosSigningResponse = UpdatePipelineIosSigningResponses[keyof UpdatePipelineIosSigningResponses];
-
-export type ListPipelineIosDevicesData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing/devices';
-};
-
-export type ListPipelineIosDevicesResponses = {
-    /**
-     * Device list
-     */
-    200: ListPipelineIosDevicesResponse;
-};
-
-export type ListPipelineIosDevicesResponse2 = ListPipelineIosDevicesResponses[keyof ListPipelineIosDevicesResponses];
-
-export type RegisterPipelineIosDeviceData = {
-    body: RegisterIosDeviceRequest;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing/devices/register';
-};
-
-export type RegisterPipelineIosDeviceResponses = {
-    /**
-     * Device registered
-     */
-    200: RegisterIosDeviceResponse;
-};
-
-export type RegisterPipelineIosDeviceResponse = RegisterPipelineIosDeviceResponses[keyof RegisterPipelineIosDeviceResponses];
-
-export type SyncPipelineIosSigningData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/ios-signing/sync';
-};
-
-export type SyncPipelineIosSigningResponses = {
-    /**
-     * Profiles synced
-     */
-    200: SyncPipelineIosSigningResponse;
-};
-
-export type SyncPipelineIosSigningResponse2 = SyncPipelineIosSigningResponses[keyof SyncPipelineIosSigningResponses];
 
 export type ListLatestInstallLinksData = {
     body?: never;
@@ -10560,176 +10209,6 @@ export type PlanPipelineRefResponses = {
 };
 
 export type PlanPipelineRefResponse = PlanPipelineRefResponses[keyof PlanPipelineRefResponses];
-
-export type GetPipelineAppStorePublishData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/app-store';
-};
-
-export type GetPipelineAppStorePublishErrors = {
-    /**
-     * Pipeline not found
-     */
-    404: ApiError;
-};
-
-export type GetPipelineAppStorePublishError = GetPipelineAppStorePublishErrors[keyof GetPipelineAppStorePublishErrors];
-
-export type GetPipelineAppStorePublishResponses = {
-    /**
-     * App Store publish settings
-     */
-    200: PipelineAppStorePublishResponse;
-};
-
-export type GetPipelineAppStorePublishResponse = GetPipelineAppStorePublishResponses[keyof GetPipelineAppStorePublishResponses];
-
-export type UpdatePipelineAppStorePublishData = {
-    body: AppStorePublishConfig;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/app-store';
-};
-
-export type UpdatePipelineAppStorePublishErrors = {
-    /**
-     * Invalid settings
-     */
-    400: ApiError;
-    /**
-     * Pipeline not found
-     */
-    404: ApiError;
-};
-
-export type UpdatePipelineAppStorePublishError = UpdatePipelineAppStorePublishErrors[keyof UpdatePipelineAppStorePublishErrors];
-
-export type UpdatePipelineAppStorePublishResponses = {
-    /**
-     * App Store publish settings updated
-     */
-    200: PipelineAppStorePublishResponse;
-};
-
-export type UpdatePipelineAppStorePublishResponse = UpdatePipelineAppStorePublishResponses[keyof UpdatePipelineAppStorePublishResponses];
-
-export type GetPipelineGooglePlayPublishData = {
-    body?: never;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/google-play';
-};
-
-export type GetPipelineGooglePlayPublishErrors = {
-    /**
-     * Pipeline not found
-     */
-    404: ApiError;
-};
-
-export type GetPipelineGooglePlayPublishError = GetPipelineGooglePlayPublishErrors[keyof GetPipelineGooglePlayPublishErrors];
-
-export type GetPipelineGooglePlayPublishResponses = {
-    /**
-     * Google Play publish settings
-     */
-    200: PipelineGooglePlayPublishResponse;
-};
-
-export type GetPipelineGooglePlayPublishResponse = GetPipelineGooglePlayPublishResponses[keyof GetPipelineGooglePlayPublishResponses];
-
-export type UpdatePipelineGooglePlayPublishData = {
-    body: GooglePlayPublishConfig;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/google-play';
-};
-
-export type UpdatePipelineGooglePlayPublishErrors = {
-    /**
-     * Invalid settings
-     */
-    400: ApiError;
-    /**
-     * Permission denied
-     */
-    403: ApiError;
-    /**
-     * Pipeline not found
-     */
-    404: ApiError;
-};
-
-export type UpdatePipelineGooglePlayPublishError = UpdatePipelineGooglePlayPublishErrors[keyof UpdatePipelineGooglePlayPublishErrors];
-
-export type UpdatePipelineGooglePlayPublishResponses = {
-    /**
-     * Saved settings
-     */
-    200: PipelineGooglePlayPublishResponse;
-};
-
-export type UpdatePipelineGooglePlayPublishResponse = UpdatePipelineGooglePlayPublishResponses[keyof UpdatePipelineGooglePlayPublishResponses];
-
-export type TestPipelineGooglePlayCredentialsData = {
-    body: GooglePlayCredentialsTestRequest;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/google-play/test-credentials';
-};
-
-export type TestPipelineGooglePlayCredentialsErrors = {
-    /**
-     * Invalid request
-     */
-    400: ApiError;
-    /**
-     * Permission denied
-     */
-    403: ApiError;
-    /**
-     * Pipeline not found
-     */
-    404: ApiError;
-};
-
-export type TestPipelineGooglePlayCredentialsError = TestPipelineGooglePlayCredentialsErrors[keyof TestPipelineGooglePlayCredentialsErrors];
-
-export type TestPipelineGooglePlayCredentialsResponses = {
-    /**
-     * Check result
-     */
-    200: GooglePlayCredentialsTestResponse;
-};
-
-export type TestPipelineGooglePlayCredentialsResponse = TestPipelineGooglePlayCredentialsResponses[keyof TestPipelineGooglePlayCredentialsResponses];
 
 export type GetPipelinePublishReadinessData = {
     body?: never;

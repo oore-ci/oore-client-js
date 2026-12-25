@@ -83,7 +83,7 @@ export const deleteProjectAppStoreConnectionMutationKey = (options?: Partial<Opt
 /**
  * Disconnect App Store Connect
  *
- * Pipelines fall back to the key in their iOS signing settings. Requires the manage pipelines project permission.
+ * Pipelines that saved an App Store Connect key fall back to it. Requires the manage pipelines project permission.
  */
 export const deleteProjectAppStoreConnectionMutation = (options?: Partial<Options<DeleteProjectAppStoreConnectionData>>): MutationOptions<DeleteProjectAppStoreConnectionResponse, DeleteProjectAppStoreConnectionError, Options<DeleteProjectAppStoreConnectionData>> => {
     const mutationOptions: MutationOptions<DeleteProjectAppStoreConnectionResponse, DeleteProjectAppStoreConnectionError, Options<DeleteProjectAppStoreConnectionData>> = {
@@ -178,7 +178,7 @@ export const testProjectGooglePlayConnectionMutationKey = (options?: Partial<Opt
 /**
  * Test a Google Play connection
  *
- * Checks the named service account key against Google Play, as the pipeline check does, without saving the settings. Requires the manage pipelines project permission.
+ * Checks the named service account key against Google Play without saving the settings. Requires the manage pipelines project permission.
  */
 export const testProjectGooglePlayConnectionMutation = (options?: Partial<Options<TestProjectGooglePlayConnectionData>>): MutationOptions<TestProjectGooglePlayConnectionResponse, TestProjectGooglePlayConnectionError, Options<TestProjectGooglePlayConnectionData>> => {
     const mutationOptions: MutationOptions<TestProjectGooglePlayConnectionResponse, TestProjectGooglePlayConnectionError, Options<TestProjectGooglePlayConnectionData>> = {
