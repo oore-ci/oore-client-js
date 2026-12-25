@@ -57,10 +57,16 @@ export interface ResolvedInstance extends InstanceConfig {
   name: string
 }
 
+const sameUrl = (a: string, b: string): boolean =>
+  URL.canParse(a) && URL.canParse(b)
+    ? new URL(a).href.replace(/\/+$/, '') === new URL(b).href.replace(/\/+$/, '')
+    : a === b
+
 /**
  * Picks the instance: `OORE_URL`/`OORE_TOKEN` (or `--url`/`--token`) override
  * the file, `--instance` picks a named entry, else the default entry, else
- * the only entry.
+ * the only entry. A saved token and project belong to the saved URL, so they
+ * are left out when another URL is given.
  */
 export function resolveInstance(
   config: CliConfig,
@@ -81,8 +87,15 @@ export function resolveInstance(
   }
   // OORE_DAEMON_URL and OORE_SESSION_TOKEN are the `oore` CLI's older names.
   const url = options.url ?? env.OORE_URL ?? env.OORE_DAEMON_URL ?? saved?.url
+  const matching = saved && url && sameUrl(url, saved.url) ? saved : undefined
   const token =
-    options.token ?? env.OORE_TOKEN ?? env.OORE_SESSION_TOKEN ?? saved?.token
+    options.token ?? env.OORE_TOKEN ?? env.OORE_SESSION_TOKEN ?? matching?.token
+  if (url && !token && saved?.token && !matching) {
+    throw new Error(
+      `The saved token is for ${saved.url}, not ${url}. ` +
+        'Pass --token or set OORE_TOKEN for this URL.',
+    )
+  }
   if (!url || !token) {
     throw new Error(
       'No Oore instance configured. Run `oore-dev login --url <daemon url>` ' +
@@ -91,7 +104,7 @@ export function resolveInstance(
   }
   return {
     name: name ?? 'env',
-    project: env.OORE_PROJECT ?? saved?.project,
+    project: env.OORE_PROJECT ?? matching?.project,
     token,
     url,
   }

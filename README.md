@@ -209,7 +209,7 @@ oore-dev status
 
 `run` takes a pipeline ID or name; when a name exists in more than one project, add `--project`. `run -f` and `logs -f` print the stored logs, stream new lines until the build finishes, and exit with status 1 unless it succeeded. They switch to polling if the live stream drops.
 
-`login` checks the token with `GET /v1/users/me` and saves it to `$XDG_CONFIG_HOME/oore-dev/config.json` (default `~/.config/oore-dev/config.json`, or `$OORE_DEV_CONFIG`), readable only by you. Save more than one daemon with `--name` and choose one with `--instance`; `OORE_URL` and `OORE_TOKEN` override the file, for example in CI. A session token works too, but API tokens don't expire when you sign out of the web app.
+`login` checks the token with `GET /v1/users/me` and saves it to `$XDG_CONFIG_HOME/oore-dev/config.json` (default `~/.config/oore-dev/config.json`, or `$OORE_DEV_CONFIG`), readable only by you. Save more than one daemon with `--name` and choose one with `--instance`; `OORE_URL` and `OORE_TOKEN` override the file, for example in CI. A saved token is only sent to the URL it was saved with. A session token works too, but API tokens don't expire when you sign out of the web app.
 
 The command is named `oore-dev` so it doesn't clash with `oore`, the operator CLI that installs and runs the Oore daemon.
 

@@ -339,6 +339,26 @@ test('environment variables override the config file', async () => {
   expect(result.stderr).toContain('Invalid token [HTTP 401] (Is the token valid?')
 })
 
+test('a saved token is only used for the URL it was saved with', async () => {
+  let auth = null as string | null
+  server.use(
+    getMeMock(({ request }) => {
+      auth = request.headers.get('authorization')
+      return HttpResponse.json({ code: 'invalid_session', error: 'Invalid token' }, { status: 401 })
+    }),
+  )
+
+  const other = await cli(['status'], {
+    env: { OORE_DEV_CONFIG: configFile, OORE_URL: 'https://other.test' },
+  })
+  expect(other.code).not.toBe(0)
+  expect(other.stderr).toContain('not https://other.test')
+  expect(auth).toBeNull()
+
+  await cli(['status'], { env: { OORE_DEV_CONFIG: configFile, OORE_URL: `${BASE}/` } })
+  expect(auth).toStartWith('Bearer ')
+})
+
 test('usage errors exit with code 64, as in the oore CLI', async () => {
   expect((await cli([])).code).toBe(64)
   expect((await cli(['--help'])).code).toBe(0)
