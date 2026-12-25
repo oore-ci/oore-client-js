@@ -1452,7 +1452,12 @@ export type CreateApiTokenRequest = {
      * Apps the token may reach. Leave out or empty for every app you reach.
      */
     project_ids?: Array<string> | null;
-    role: string;
+    /**
+     * The most the token may do. Leave out for your own role, or for the
+     * service account's when that is lower. An owner's or admin's token
+     * with a lower role opens only the apps they were added to.
+     */
+    role?: string | null;
     /**
      * Make the token for this service account instead of yourself. The
      * token acts as the service account. Owners and admins only.
@@ -8710,6 +8715,12 @@ export type RerunBuildResponse2 = RerunBuildResponses[keyof RerunBuildResponses]
 
 export type RetryBuildStepData = {
     body: RetryBuildStepRequest;
+    headers?: {
+        /**
+         * Send the same key when you retry: a request with a key already used in the last 24 hours, with the same body, answers with the first response and the header `Idempotent-Replayed: true` instead of acting again. The same key with another body answers 409 `idempotency_key_reused`.
+         */
+        'Idempotency-Key'?: string | null;
+    };
     path: {
         /**
          * Build whose step to retry
