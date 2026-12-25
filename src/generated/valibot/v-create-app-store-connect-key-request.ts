@@ -6,5 +6,6 @@ export const vCreateAppStoreConnectKeyRequest = v.strictObject({
     issuer_id: v.string(),
     key_id: v.string(),
     name: v.string(),
-    private_key_base64: v.string()
+    private_key_base64: v.string(),
+    project_id: v.nullish(v.string())
 });

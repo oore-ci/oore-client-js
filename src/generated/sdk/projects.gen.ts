@@ -190,7 +190,7 @@ export const createSigningIdentity = <ThrowOnError extends boolean = true>(optio
 /**
  * Delete a signing identity
  *
- * Refused while a pipeline's workflow settings pick it.
+ * Refused while a pipeline or its workflow settings pick it, unless `force` is set. Then signing is turned off in those pipelines.
  */
 export const deleteSigningIdentity = <ThrowOnError extends boolean = true>(options: Options<DeleteSigningIdentityData, ThrowOnError>): RequestResult<DeleteSigningIdentityResponses, DeleteSigningIdentityErrors, ThrowOnError, 'data'> => options.client.delete<DeleteSigningIdentityResponses, DeleteSigningIdentityErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',

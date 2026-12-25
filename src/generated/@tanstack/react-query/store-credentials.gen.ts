@@ -11,7 +11,7 @@ export const listAppStoreConnectKeysQueryKey = (options?: Options<ListAppStoreCo
 /**
  * List shared App Store Connect keys
  *
- * Returns key names, IDs and how many pipelines use each. Private keys are never returned. Requires pipeline read access.
+ * Returns names and IDs of the keys every app can use, and how many pipelines use each. Keys that belong to one app are in the app's credentials. Private keys are never returned. Requires pipeline read access.
  */
 export const listAppStoreConnectKeysOptions = (options: Options<ListAppStoreConnectKeysData>) => queryOptions<ListAppStoreConnectKeysResponse2, ListAppStoreConnectKeysError, ListAppStoreConnectKeysResponse2, ReturnType<typeof listAppStoreConnectKeysQueryKey>>({
     queryFn: async ({ queryKey, signal }) => await listAppStoreConnectKeys({
@@ -26,16 +26,16 @@ export const listAppStoreConnectKeysOptions = (options: Options<ListAppStoreConn
 /**
  * List shared App Store Connect keys
  *
- * Returns key names, IDs and how many pipelines use each. Private keys are never returned. Requires pipeline read access.
+ * Returns names and IDs of the keys every app can use, and how many pipelines use each. Keys that belong to one app are in the app's credentials. Private keys are never returned. Requires pipeline read access.
  */
 export const useListAppStoreConnectKeysQuery = (options: Options<ListAppStoreConnectKeysData>) => useQuery(listAppStoreConnectKeysOptions(options));
 
 export const createAppStoreConnectKeyMutationKey = (options?: Partial<Options<CreateAppStoreConnectKeyData>>) => createMutationKey('createAppStoreConnectKey', options, ['Store Credentials']);
 
 /**
- * Create shared App Store Connect key
+ * Create App Store Connect key
  *
- * Stores the `.p8` private key encrypted. Requires instance settings write access.
+ * Stores the `.p8` private key encrypted. With `project_id` the key belongs to that app and requires the manage pipelines project permission. Without it every app can use the key, which requires instance settings write access.
  */
 export const createAppStoreConnectKeyMutation = (options?: Partial<Options<CreateAppStoreConnectKeyData>>): UseMutationOptions<CreateAppStoreConnectKeyResponse, CreateAppStoreConnectKeyError, Options<CreateAppStoreConnectKeyData>> => {
     const mutationOptions: UseMutationOptions<CreateAppStoreConnectKeyResponse, CreateAppStoreConnectKeyError, Options<CreateAppStoreConnectKeyData>> = {
@@ -50,18 +50,18 @@ export const createAppStoreConnectKeyMutation = (options?: Partial<Options<Creat
 };
 
 /**
- * Create shared App Store Connect key
+ * Create App Store Connect key
  *
- * Stores the `.p8` private key encrypted. Requires instance settings write access.
+ * Stores the `.p8` private key encrypted. With `project_id` the key belongs to that app and requires the manage pipelines project permission. Without it every app can use the key, which requires instance settings write access.
  */
 export const useCreateAppStoreConnectKeyMutation = (mutationOptions?: Partial<Omit<UseMutationOptions<CreateAppStoreConnectKeyResponse, CreateAppStoreConnectKeyError, Options<CreateAppStoreConnectKeyData>>, 'mutationFn'>>) => useMutation({ ...createAppStoreConnectKeyMutation(), ...mutationOptions });
 
 export const deleteAppStoreConnectKeyMutationKey = (options?: Partial<Options<DeleteAppStoreConnectKeyData>>) => createMutationKey('deleteAppStoreConnectKey', options, ['Store Credentials']);
 
 /**
- * Delete shared App Store Connect key
+ * Delete App Store Connect key
  *
- * Refused while any pipeline uses the key. Requires instance settings write access.
+ * Refused while an app or a pipeline uses the key, unless `force` is set. Then those apps are disconnected from App Store Connect, and pipelines that sign with the key stop signing. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
  */
 export const deleteAppStoreConnectKeyMutation = (options?: Partial<Options<DeleteAppStoreConnectKeyData>>): UseMutationOptions<DeleteAppStoreConnectKeyResponse, DeleteAppStoreConnectKeyError, Options<DeleteAppStoreConnectKeyData>> => {
     const mutationOptions: UseMutationOptions<DeleteAppStoreConnectKeyResponse, DeleteAppStoreConnectKeyError, Options<DeleteAppStoreConnectKeyData>> = {
@@ -76,18 +76,18 @@ export const deleteAppStoreConnectKeyMutation = (options?: Partial<Options<Delet
 };
 
 /**
- * Delete shared App Store Connect key
+ * Delete App Store Connect key
  *
- * Refused while any pipeline uses the key. Requires instance settings write access.
+ * Refused while an app or a pipeline uses the key, unless `force` is set. Then those apps are disconnected from App Store Connect, and pipelines that sign with the key stop signing. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
  */
 export const useDeleteAppStoreConnectKeyMutation = (mutationOptions?: Partial<Omit<UseMutationOptions<DeleteAppStoreConnectKeyResponse, DeleteAppStoreConnectKeyError, Options<DeleteAppStoreConnectKeyData>>, 'mutationFn'>>) => useMutation({ ...deleteAppStoreConnectKeyMutation(), ...mutationOptions });
 
 export const updateAppStoreConnectKeyMutationKey = (options?: Partial<Options<UpdateAppStoreConnectKeyData>>) => createMutationKey('updateAppStoreConnectKey', options, ['Store Credentials']);
 
 /**
- * Update shared App Store Connect key
+ * Update App Store Connect key
  *
- * Renames or replaces the key. Pipelines using it pick up the change on their next build. Requires instance settings write access.
+ * Renames or replaces the key. Pipelines using it pick up the change on their next build. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
  */
 export const updateAppStoreConnectKeyMutation = (options?: Partial<Options<UpdateAppStoreConnectKeyData>>): UseMutationOptions<UpdateAppStoreConnectKeyResponse, UpdateAppStoreConnectKeyError, Options<UpdateAppStoreConnectKeyData>> => {
     const mutationOptions: UseMutationOptions<UpdateAppStoreConnectKeyResponse, UpdateAppStoreConnectKeyError, Options<UpdateAppStoreConnectKeyData>> = {
@@ -102,8 +102,8 @@ export const updateAppStoreConnectKeyMutation = (options?: Partial<Options<Updat
 };
 
 /**
- * Update shared App Store Connect key
+ * Update App Store Connect key
  *
- * Renames or replaces the key. Pipelines using it pick up the change on their next build. Requires instance settings write access.
+ * Renames or replaces the key. Pipelines using it pick up the change on their next build. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
  */
 export const useUpdateAppStoreConnectKeyMutation = (mutationOptions?: Partial<Omit<UseMutationOptions<UpdateAppStoreConnectKeyResponse, UpdateAppStoreConnectKeyError, Options<UpdateAppStoreConnectKeyData>>, 'mutationFn'>>) => useMutation({ ...updateAppStoreConnectKeyMutation(), ...mutationOptions });

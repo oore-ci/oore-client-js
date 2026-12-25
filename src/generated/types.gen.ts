@@ -214,6 +214,10 @@ export type AppStoreConnectKeySummary = {
      * Pipelines whose iOS signing uses this key.
      */
     pipeline_count: number;
+    /**
+     * The app the key belongs to. Absent for a key every app can use.
+     */
+    project_id?: string | null;
     updated_at: number;
 };
 
@@ -1489,6 +1493,10 @@ export type CreateAppStoreConnectKeyRequest = {
      * Base64 of the `.p8` file downloaded from App Store Connect.
      */
     private_key_base64: string;
+    /**
+     * The app that owns the key. Without it, every app can use the key.
+     */
+    project_id?: string | null;
 };
 
 export type CreateArtifactRequest = {
@@ -1766,6 +1774,73 @@ export type CreateSigningIdentityRequest = {
     ios?: null | IosDistributionInput;
     kind: SigningIdentityKind;
     name: string;
+};
+
+/**
+ * A stored credential. Its value is never returned.
+ */
+export type Credential = {
+    created_at: number;
+    /**
+     * What tells it apart: the service account's email, the App Store
+     * Connect key ID, the key alias or the Apple team.
+     */
+    detail?: string | null;
+    /**
+     * When the certificate or the first of its profiles expires.
+     */
+    expires_at?: number | null;
+    id: string;
+    /**
+     * The issuer ID of an App Store Connect key.
+     */
+    issuer_id?: string | null;
+    kind: CredentialKind;
+    /**
+     * Unique among the secrets, keys or signing identities of its scope.
+     */
+    name: string;
+    /**
+     * The app has a secret of the same name, which wins over this one.
+     */
+    overridden?: boolean;
+    pipeline_id?: string | null;
+    pipeline_name?: string | null;
+    project_id?: string | null;
+    /**
+     * `instance` belongs to the organization and every app can use it.
+     */
+    scope: SecretScope;
+    updated_at: number;
+    /**
+     * Connections and pipeline settings that use it. Pipeline files and
+     * commands that name it are not listed.
+     */
+    used_by?: Array<CredentialUse>;
+};
+
+/**
+ * What a stored credential is.
+ */
+export type CredentialKind = 'secret' | 'google_service_account' | 'app_store_connect_key' | 'android_keystore' | 'ios_distribution';
+
+/**
+ * What a stored credential is used for.
+ */
+export type CredentialPurpose = 'google_play' | 'firebase' | 'app_store' | 'signing';
+
+/**
+ * One use of a stored credential: an app's connection, or a pipeline.
+ */
+export type CredentialUse = {
+    /**
+     * The pipeline, when its own settings pick the credential.
+     */
+    pipeline_id?: string | null;
+    pipeline_name?: string | null;
+    project_id: string;
+    project_name: string;
+    purpose: CredentialPurpose;
 };
 
 export type DeleteNotificationChannelResponse = {
@@ -2663,6 +2738,10 @@ export type ListBuildSharesResponse = {
 export type ListBuildsResponse = {
     builds: Array<Build>;
     total: number;
+};
+
+export type ListCredentialsResponse = {
+    credentials: Array<Credential>;
 };
 
 export type ListExpiringSigningResponse = {
@@ -6537,11 +6616,16 @@ export type DeleteAppStoreConnectKeyData = {
     body?: never;
     path: {
         /**
-         * Shared key ID
+         * Key ID
          */
         id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Delete it even when apps or pipelines use it
+         */
+        force?: boolean;
+    };
     url: '/v1/app-store-connect-keys/{id}';
 };
 
@@ -6555,7 +6639,7 @@ export type DeleteAppStoreConnectKeyErrors = {
      */
     404: ApiError;
     /**
-     * Pipelines still use this key
+     * Apps or pipelines still use this key
      */
     409: ApiError;
 };
@@ -6575,7 +6659,7 @@ export type UpdateAppStoreConnectKeyData = {
     body: UpdateAppStoreConnectKeyRequest;
     path: {
         /**
-         * Shared key ID
+         * Key ID
          */
         id: string;
     };
@@ -8723,6 +8807,31 @@ export type GetBuildTestResultsResponses = {
 
 export type GetBuildTestResultsResponse = GetBuildTestResultsResponses[keyof GetBuildTestResultsResponses];
 
+export type ListInstanceCredentialsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/credentials';
+};
+
+export type ListInstanceCredentialsErrors = {
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+};
+
+export type ListInstanceCredentialsError = ListInstanceCredentialsErrors[keyof ListInstanceCredentialsErrors];
+
+export type ListInstanceCredentialsResponses = {
+    /**
+     * Credentials
+     */
+    200: ListCredentialsResponse;
+};
+
+export type ListInstanceCredentialsResponse = ListInstanceCredentialsResponses[keyof ListInstanceCredentialsResponses];
+
 export type GetDeviceRegistrationData = {
     body?: never;
     path: {
@@ -10322,7 +10431,7 @@ export type DeletePipelineSecretData = {
     };
     query?: {
         /**
-         * Delete even when Google Play publishing uses the secret
+         * Delete even when Google Play or Firebase uses the secret
          */
         force?: boolean;
     };
@@ -10339,7 +10448,7 @@ export type DeletePipelineSecretErrors = {
      */
     404: ApiError;
     /**
-     * A pipeline uses the secret as its Google Play service account
+     * Google Play or Firebase uses the secret as its service account
      */
     409: ApiError;
 };
@@ -10877,6 +10986,40 @@ export type PreviewBuildChangelogResponses = {
 };
 
 export type PreviewBuildChangelogResponse = PreviewBuildChangelogResponses[keyof PreviewBuildChangelogResponses];
+
+export type ListProjectCredentialsData = {
+    body?: never;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/v1/projects/{project_id}/credentials';
+};
+
+export type ListProjectCredentialsErrors = {
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * App not found
+     */
+    404: ApiError;
+};
+
+export type ListProjectCredentialsError = ListProjectCredentialsErrors[keyof ListProjectCredentialsErrors];
+
+export type ListProjectCredentialsResponses = {
+    /**
+     * Credentials
+     */
+    200: ListCredentialsResponse;
+};
+
+export type ListProjectCredentialsResponse = ListProjectCredentialsResponses[keyof ListProjectCredentialsResponses];
 
 export type ListProjectEnvironmentsData = {
     body?: never;
@@ -12081,7 +12224,7 @@ export type DeleteProjectSecretData = {
     };
     query?: {
         /**
-         * Delete even when Google Play publishing uses the secret
+         * Delete even when Google Play or Firebase uses the secret
          */
         force?: boolean;
     };
@@ -12098,7 +12241,7 @@ export type DeleteProjectSecretErrors = {
      */
     404: ApiError;
     /**
-     * A pipeline uses the secret as its Google Play service account
+     * Google Play or Firebase uses the secret as its service account
      */
     409: ApiError;
 };
@@ -12219,7 +12362,12 @@ export type DeleteSigningIdentityData = {
          */
         identity_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Delete it even when pipelines sign with it
+         */
+        force?: boolean;
+    };
     url: '/v1/projects/{project_id}/signing-identities/{identity_id}';
 };
 
@@ -14805,7 +14953,7 @@ export type DeleteInstanceSecretData = {
     };
     query?: {
         /**
-         * Delete even when Google Play publishing uses the secret
+         * Delete even when Google Play or Firebase uses the secret
          */
         force?: boolean;
     };
@@ -14822,7 +14970,7 @@ export type DeleteInstanceSecretErrors = {
      */
     404: ApiError;
     /**
-     * A pipeline uses the secret as its Google Play service account
+     * Google Play or Firebase uses the secret as its service account
      */
     409: ApiError;
 };
