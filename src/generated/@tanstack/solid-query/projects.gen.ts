@@ -40,7 +40,7 @@ export const listProjectsOptions = (options: Options<ListProjectsData>) => query
     queryKey: listProjectsQueryKey(options)
 });
 
-export const listProjectsInfiniteQueryKey = (options?: Options<ListProjectsData>): QueryKey<Options<ListProjectsData>> => createQueryKey('listProjects', options, true);
+export const listProjectsInfiniteQueryKey = (options?: Options<ListProjectsData>): QueryKey<Options<ListProjectsData>> => createQueryKey('listProjects', options, true, ['Projects']);
 
 /**
  * List projects

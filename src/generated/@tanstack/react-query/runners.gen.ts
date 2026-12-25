@@ -21,7 +21,7 @@ export const listRunnersOptions = (options: Options<ListRunnersData>) => queryOp
     queryKey: listRunnersQueryKey(options)
 });
 
-export const listRunnersInfiniteQueryKey = (options?: Options<ListRunnersData>): QueryKey<Options<ListRunnersData>> => createQueryKey('listRunners', options, true);
+export const listRunnersInfiniteQueryKey = (options?: Options<ListRunnersData>): QueryKey<Options<ListRunnersData>> => createQueryKey('listRunners', options, true, ['Runners']);
 
 /**
  * List runners

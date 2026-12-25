@@ -23,7 +23,7 @@ export const listBuildsOptions = (options: Options<ListBuildsData>) => queryOpti
     queryKey: listBuildsQueryKey(options)
 });
 
-export const listBuildsInfiniteQueryKey = (options?: Options<ListBuildsData>): QueryKey<Options<ListBuildsData>> => createQueryKey('listBuilds', options, true);
+export const listBuildsInfiniteQueryKey = (options?: Options<ListBuildsData>): QueryKey<Options<ListBuildsData>> => createQueryKey('listBuilds', options, true, ['Builds']);
 
 /**
  * List builds

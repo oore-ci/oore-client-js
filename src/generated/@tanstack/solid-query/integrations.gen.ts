@@ -21,7 +21,7 @@ export const listSourceRepositoriesOptions = (options: Options<ListSourceReposit
     queryKey: listSourceRepositoriesQueryKey(options)
 });
 
-export const listSourceRepositoriesInfiniteQueryKey = (options?: Options<ListSourceRepositoriesData>): QueryKey<Options<ListSourceRepositoriesData>> => createQueryKey('listSourceRepositories', options, true);
+export const listSourceRepositoriesInfiniteQueryKey = (options?: Options<ListSourceRepositoriesData>): QueryKey<Options<ListSourceRepositoriesData>> => createQueryKey('listSourceRepositories', options, true, ['Integrations']);
 
 /**
  * Search repositories across integrations
@@ -99,7 +99,7 @@ export const listIntegrationsOptions = (options: Options<ListIntegrationsData>) 
     queryKey: listIntegrationsQueryKey(options)
 });
 
-export const listIntegrationsInfiniteQueryKey = (options?: Options<ListIntegrationsData>): QueryKey<Options<ListIntegrationsData>> => createQueryKey('listIntegrations', options, true);
+export const listIntegrationsInfiniteQueryKey = (options?: Options<ListIntegrationsData>): QueryKey<Options<ListIntegrationsData>> => createQueryKey('listIntegrations', options, true, ['Integrations']);
 
 /**
  * List integrations
@@ -456,7 +456,7 @@ export const listRepositoriesOptions = (options: Options<ListRepositoriesData>) 
     queryKey: listRepositoriesQueryKey(options)
 });
 
-export const listRepositoriesInfiniteQueryKey = (options: Options<ListRepositoriesData>): QueryKey<Options<ListRepositoriesData>> => createQueryKey('listRepositories', options, true);
+export const listRepositoriesInfiniteQueryKey = (options: Options<ListRepositoriesData>): QueryKey<Options<ListRepositoriesData>> => createQueryKey('listRepositories', options, true, ['Integrations']);
 
 /**
  * List integration repositories

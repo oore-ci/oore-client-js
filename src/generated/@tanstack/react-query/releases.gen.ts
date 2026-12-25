@@ -193,7 +193,7 @@ export const listReleasesOptions = (options: Options<ListReleasesData>) => query
     queryKey: listReleasesQueryKey(options)
 });
 
-export const listReleasesInfiniteQueryKey = (options?: Options<ListReleasesData>): QueryKey<Options<ListReleasesData>> => createQueryKey('listReleases', options, true);
+export const listReleasesInfiniteQueryKey = (options?: Options<ListReleasesData>): QueryKey<Options<ListReleasesData>> => createQueryKey('listReleases', options, true, ['Releases']);
 
 /**
  * List releases

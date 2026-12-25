@@ -24,7 +24,7 @@ export const listApiTokensOptions = (options: Options<ListApiTokensData>) => que
     queryKey: listApiTokensQueryKey(options)
 });
 
-export const listApiTokensInfiniteQueryKey = (options?: Options<ListApiTokensData>): QueryKey<Options<ListApiTokensData>> => createQueryKey('listApiTokens', options, true);
+export const listApiTokensInfiniteQueryKey = (options?: Options<ListApiTokensData>): QueryKey<Options<ListApiTokensData>> => createQueryKey('listApiTokens', options, true, ['API Tokens']);
 
 /**
  * List API tokens

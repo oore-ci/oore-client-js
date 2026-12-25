@@ -70,7 +70,7 @@ test('the default scenario has a rolling, a halted and a complete release', asyn
     [completeReleaseScenario.release.id, 'complete'],
   ])
   expect(all.releases.map((release) => release.allowed_actions)).toEqual([
-    ['raise', 'pause', 'halt', 'complete'],
+    ['raise', 'pause', 'halt', 'complete', 'attach_schedule'],
     ['resume'],
     [],
   ])

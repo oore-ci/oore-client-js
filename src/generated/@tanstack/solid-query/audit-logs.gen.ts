@@ -24,7 +24,7 @@ export const listAuditLogsOptions = (options: Options<ListAuditLogsData>) => que
     queryKey: listAuditLogsQueryKey(options)
 });
 
-export const listAuditLogsInfiniteQueryKey = (options?: Options<ListAuditLogsData>): QueryKey<Options<ListAuditLogsData>> => createQueryKey('listAuditLogs', options, true);
+export const listAuditLogsInfiniteQueryKey = (options?: Options<ListAuditLogsData>): QueryKey<Options<ListAuditLogsData>> => createQueryKey('listAuditLogs', options, true, ['Audit Logs']);
 
 /**
  * List audit log entries

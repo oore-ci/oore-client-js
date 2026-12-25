@@ -23,7 +23,7 @@ export const listNotificationChannelsOptions = (options: Options<ListNotificatio
     queryKey: listNotificationChannelsQueryKey(options)
 });
 
-export const listNotificationChannelsInfiniteQueryKey = (options?: Options<ListNotificationChannelsData>): QueryKey<Options<ListNotificationChannelsData>> => createQueryKey('listNotificationChannels', options, true);
+export const listNotificationChannelsInfiniteQueryKey = (options?: Options<ListNotificationChannelsData>): QueryKey<Options<ListNotificationChannelsData>> => createQueryKey('listNotificationChannels', options, true, ['Notification Channels']);
 
 /**
  * List notification channels
