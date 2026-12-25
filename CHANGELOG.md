@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.65.0](https://github.com/oore-ci/oore-client-js/compare/v0.64.0...v0.65.0) (2026-12-25)
+
+
+### Features
+
+* **schema:** list stored credentials and let an app own App Store Connect keys ([#163](https://github.com/oore-ci/oore-client-js/issues/163)) ([5394102](https://github.com/oore-ci/oore-client-js/commit/53941022bd92e1cd7354a4f67d4c9c20f6c4be9a))
+
 ## [0.64.0](https://github.com/oore-ci/oore-client-js/compare/v0.63.0...v0.64.0) (2026-12-25)
 
 
