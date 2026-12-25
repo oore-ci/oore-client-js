@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.61.0](https://github.com/oore-ci/oore-client-js/compare/v0.60.0...v0.61.0) (2026-12-25)
+
+
+### Features
+
+* **schema:** notification channel on environments ([#153](https://github.com/oore-ci/oore-client-js/issues/153)) ([830ae99](https://github.com/oore-ci/oore-client-js/commit/830ae990de8866ee4029b36f88e55ca803971f0f))
+
 ## [0.60.0](https://github.com/oore-ci/oore-client-js/compare/v0.59.0...v0.60.0) (2026-12-25)
 
 
