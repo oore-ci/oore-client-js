@@ -131,7 +131,7 @@ export const updateProjectGooglePlayConnection = <ThrowOnError extends boolean =
 /**
  * Test a Google Play connection
  *
- * Checks the named service account key against Google Play, as the pipeline check does, without saving the settings. Requires the manage pipelines project permission.
+ * Checks the named service account key against Google Play without saving the settings. Requires the manage pipelines project permission.
  */
 export const testProjectGooglePlayConnection = <ThrowOnError extends boolean = true>(options: Options<TestProjectGooglePlayConnectionData, ThrowOnError>): RequestResult<TestProjectGooglePlayConnectionResponses, TestProjectGooglePlayConnectionErrors, ThrowOnError, 'data'> => options.client.post<TestProjectGooglePlayConnectionResponses, TestProjectGooglePlayConnectionErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',

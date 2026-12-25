@@ -241,7 +241,7 @@ export const testProjectGooglePlayConnectionMutationKey = (options?: Partial<Opt
 /**
  * Test a Google Play connection
  *
- * Checks the named service account key against Google Play, as the pipeline check does, without saving the settings. Requires the manage pipelines project permission.
+ * Checks the named service account key against Google Play without saving the settings. Requires the manage pipelines project permission.
  */
 export const testProjectGooglePlayConnectionMutation = (options?: Partial<Options<TestProjectGooglePlayConnectionData>>): UseMutationOptions<TestProjectGooglePlayConnectionResponse, TestProjectGooglePlayConnectionError, Options<TestProjectGooglePlayConnectionData>> => {
     const mutationOptions: UseMutationOptions<TestProjectGooglePlayConnectionResponse, TestProjectGooglePlayConnectionError, Options<TestProjectGooglePlayConnectionData>> = {
@@ -258,7 +258,7 @@ export const testProjectGooglePlayConnectionMutation = (options?: Partial<Option
 /**
  * Test a Google Play connection
  *
- * Checks the named service account key against Google Play, as the pipeline check does, without saving the settings. Requires the manage pipelines project permission.
+ * Checks the named service account key against Google Play without saving the settings. Requires the manage pipelines project permission.
  */
 export const useTestProjectGooglePlayConnectionMutation = (mutationOptions?: Partial<Omit<UseMutationOptions<TestProjectGooglePlayConnectionResponse, TestProjectGooglePlayConnectionError, Options<TestProjectGooglePlayConnectionData>>, 'mutationFn'>>) => useMutation({ ...testProjectGooglePlayConnectionMutation(), ...mutationOptions });
 

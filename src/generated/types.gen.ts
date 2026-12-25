@@ -2269,22 +2269,6 @@ export type GitLabStartRequest = {
 };
 
 /**
- * Which service account key to check against Google Play. The values come
- * from the form, so a key can be checked before the settings are saved.
- */
-export type GooglePlayCredentialsTestRequest = {
-    /**
-     * The app to open. When omitted, the saved expected package is used,
-     * then the package of the pipeline's latest Google Play release.
-     */
-    package_name?: string | null;
-    /**
-     * Name of the secret holding the service account JSON key.
-     */
-    service_account_secret: string;
-};
-
-/**
  * Outcome of a Google Play credentials check. A failed check is a normal
  * answer, with Google's reason in `message`, not an HTTP error.
  */
@@ -10476,44 +10460,6 @@ export type UpdatePipelineGooglePlayPublishResponses = {
 };
 
 export type UpdatePipelineGooglePlayPublishResponse = UpdatePipelineGooglePlayPublishResponses[keyof UpdatePipelineGooglePlayPublishResponses];
-
-export type TestPipelineGooglePlayCredentialsData = {
-    body: GooglePlayCredentialsTestRequest;
-    path: {
-        /**
-         * Pipeline ID
-         */
-        pipeline_id: string;
-    };
-    query?: never;
-    url: '/v1/pipelines/{pipeline_id}/publish/google-play/test-credentials';
-};
-
-export type TestPipelineGooglePlayCredentialsErrors = {
-    /**
-     * Invalid request
-     */
-    400: ApiError;
-    /**
-     * Permission denied
-     */
-    403: ApiError;
-    /**
-     * Pipeline not found
-     */
-    404: ApiError;
-};
-
-export type TestPipelineGooglePlayCredentialsError = TestPipelineGooglePlayCredentialsErrors[keyof TestPipelineGooglePlayCredentialsErrors];
-
-export type TestPipelineGooglePlayCredentialsResponses = {
-    /**
-     * Check result
-     */
-    200: GooglePlayCredentialsTestResponse;
-};
-
-export type TestPipelineGooglePlayCredentialsResponse = TestPipelineGooglePlayCredentialsResponses[keyof TestPipelineGooglePlayCredentialsResponses];
 
 export type GetPipelinePublishReadinessData = {
     body?: never;
