@@ -34,10 +34,5 @@ export async function fetchSchema(
   if (!latest) throw new Error(`${SOURCE_REPOSITORY} has no published release`)
   const base = `https://raw.githubusercontent.com/${SOURCE_REPOSITORY}/${latest.tag_name}`
   const schemaUrl = `${base}/contracts/openapi.json`
-  const spec = await request(schemaUrl)
-  // Only pre-extraction releases need the legacy path. Keep the same tag
-  // and surface permission errors, throttling and invalid schemas directly.
-  if (spec.status !== 404) return { schemaUrl, response: spec }
-  const legacy = `${base}/apps/docs/public/openapi.json`
-  return { schemaUrl: legacy, response: await request(legacy) }
+  return { schemaUrl, response: await request(schemaUrl) }
 }

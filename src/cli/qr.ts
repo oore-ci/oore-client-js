@@ -332,9 +332,9 @@ function penalty(modules: ReadonlyArray<ReadonlyArray<boolean>>): number {
  */
 export function renderQr(
   matrix: QrMatrix,
-  options: { color?: boolean; margin?: number } = {},
+  options: { color?: boolean } = {},
 ): string {
-  const margin = options.margin ?? 4
+  const margin = 4
   const size = matrix.length
   const dark = (x: number, y: number) =>
     x >= 0 && y >= 0 && x < size && y < size && matrix[y]![x]!

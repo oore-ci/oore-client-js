@@ -1,18 +1,16 @@
 import { expect, test } from 'bun:test'
 import { QueryClient } from '@tanstack/react-query'
 
-import { createOoreClient } from '../src/client.js'
 import { listProjectsOptions } from '../src/react-query.js'
+import { clientWith } from './client-with.js'
 
 test('a generated query factory drives cache identity and fetching', async () => {
-  const client = createOoreClient({
-    baseUrl: 'https://oore.test',
-    fetch: (async () =>
-      Response.json({
-        projects: [],
-        total: 0,
-      })) as unknown as typeof globalThis.fetch,
-  })
+  const client = clientWith(() =>
+    Response.json({
+      projects: [],
+      total: 0,
+    }),
+  )
   const queryClient = new QueryClient()
   const options = listProjectsOptions({
     client,

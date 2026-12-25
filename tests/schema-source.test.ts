@@ -3,7 +3,6 @@ import { fetchSchema } from '../scripts/schema-source'
 
 const base = 'https://raw.githubusercontent.com/oore-ci/oore/v1'
 const current = `${base}/contracts/openapi.json`
-const legacy = `${base}/apps/docs/public/openapi.json`
 
 async function resolve(status: number, override?: string) {
   const paths: string[] = []
@@ -18,7 +17,7 @@ async function resolve(status: number, override?: string) {
       ])
     }
     paths.push(url)
-    return new Response(null, { status: url === legacy ? 200 : status })
+    return new Response(null, { status })
   })
   return { paths, url: result.schemaUrl, status: result.response.status }
 }
@@ -31,12 +30,7 @@ test('prefers the published core contract', async () => {
   })
 })
 
-test('only a missing contract falls back on the same release', async () => {
-  expect(await resolve(404)).toEqual({
-    paths: [current, legacy],
-    url: legacy,
-    status: 200,
-  })
+test('reports a failed contract request as it is', async () => {
   expect(await resolve(503)).toEqual({
     paths: [current],
     url: current,

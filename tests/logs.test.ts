@@ -1,14 +1,11 @@
 import { expect, test } from 'bun:test'
 
-import {
-  createOoreClient,
-  streamBuildLogEvents,
-} from '../src/index.js'
+import { streamBuildLogEvents } from '../src/index.js'
+import { clientWith } from './client-with.js'
 
 test('build log streaming preserves Oore event names and payloads', async () => {
-  const client = createOoreClient({
-    baseUrl: 'https://oore.test',
-    fetch: (async () =>
+  const client = clientWith(
+    () =>
       new Response(
         [
           'event: log',
@@ -20,8 +17,8 @@ test('build log streaming preserves Oore event names and payloads', async () => 
           '',
         ].join('\n'),
         { headers: { 'content-type': 'text/event-stream' } },
-      )) as unknown as typeof globalThis.fetch,
-  })
+      ),
+  )
   const events = []
 
   for await (const event of streamBuildLogEvents({

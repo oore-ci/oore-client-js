@@ -82,13 +82,13 @@
   ],
   "scripts": {
     "build": "bun run clean && bun run generate && bun run typecheck && bunx tsc -p tsconfig.build.json && bunx tsc -p tsconfig.cli.json",
-    "check": "bun run generate && bun run typecheck && bun run check:coverage && bun test && bun run build && bun run check:exports && bun run check:tree-shaking",
+    "check": "bun run build && bun run check:coverage && bun test && bun run check:exports && bun run check:tree-shaking",
     "check:coverage": "bun run scripts/check-coverage.ts",
     "check:exports": "bun run scripts/check-exports.ts",
     "check:tree-shaking": "bun run scripts/check-tree-shaking.ts",
     "clean": "rm -rf dist .tmp",
     "fetch-schema": "bun run scripts/fetch-schema.ts",
-    "generate": "bunx openapi-ts -f openapi-ts.config.ts && bun run scripts/generate-valibot-modules.ts && bun run scripts/generate-msw-entry.ts && bun run scripts/generate-adapter-entries.ts && bun run scripts/generate-operation-modules.ts",
+    "generate": "bunx openapi-ts -f openapi-ts.config.ts && bun run scripts/generate-valibot-modules.ts && bun run scripts/generate-msw-entry.ts && bun run scripts/generate-operation-modules.ts",
     "test": "bun test",
     "typecheck": "bunx tsc -p tsconfig.json"
   },

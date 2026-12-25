@@ -6,21 +6,11 @@ import {
   streamBuildLogEvents,
   streamLiveEvents,
 } from '../src/index.js'
+import { clientWith } from './client-with.js'
 
 const sse = (...lines: Array<string>) =>
   new Response([...lines, '', ''].join('\n'), {
     headers: { 'content-type': 'text/event-stream' },
-  })
-
-const clientWith = (
-  respond: (request: Request) => Response | Promise<Response>,
-  token: string | (() => string) = 'secret-token',
-) =>
-  createOoreClient({
-    baseUrl: 'https://oore.test',
-    fetch: (async (request: Request) =>
-      respond(request)) as unknown as typeof globalThis.fetch,
-    token,
   })
 
 const drain = async <T>(stream: AsyncIterable<T>) => {
