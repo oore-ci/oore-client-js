@@ -7,6 +7,7 @@ import { vReleaseOrigin } from './v-release-origin.js'
 import { vReleasePolicy } from './v-release-policy.js'
 import { vReleaseState } from './v-release-state.js'
 import { vReleaseStore } from './v-release-store.js'
+import { vSubmissionSchedule } from './v-submission-schedule.js'
 import { vTestflightUsage } from './v-testflight-usage.js'
 
 export const vRelease = v.object({
@@ -26,6 +27,7 @@ export const vRelease = v.object({
         v.string(),
         v.bigint()
     ]), v.transform(x => BigInt(x)), v.minValue(BigInt('-9223372036854775808'), 'Invalid value: Expected int64 to be >= -9223372036854775808'), v.maxValue(BigInt('9223372036854775807'), 'Invalid value: Expected int64 to be <= 9223372036854775807'))),
+    can_schedule_submission: v.optional(v.boolean()),
     console_url: v.nullish(v.string()),
     crash_rate: v.nullish(v.number()),
     crash_rate_threshold: v.nullish(v.number()),
@@ -62,6 +64,7 @@ export const vRelease = v.object({
         v.bigint()
     ]), v.transform(x => BigInt(x)), v.minValue(BigInt('-9223372036854775808'), 'Invalid value: Expected int64 to be >= -9223372036854775808'), v.maxValue(BigInt('9223372036854775807'), 'Invalid value: Expected int64 to be <= 9223372036854775807'))),
     store_status: v.nullish(v.string()),
+    submission_schedule: v.nullish(vSubmissionSchedule),
     testflight_usage: v.nullish(vTestflightUsage),
     track: v.string(),
     typical_review_seconds: v.nullish(v.pipe(v.union([
