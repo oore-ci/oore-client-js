@@ -3,6 +3,7 @@ import { HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 
 import { createOoreClient, OoreApiError } from '../src/client.js'
+import { getMe } from '../src/generated/sdk.gen.js'
 import type { Build, BuildStatus } from '../src/generated/types.gen.js'
 import { runBuildAndWait, waitForBuild } from '../src/loop.js'
 import {
@@ -115,9 +116,7 @@ test('OoreApiError carries the hint, retryable and rejected fields', async () =>
       ),
     ),
   )
-  const error = await import('../src/generated/sdk.gen.js')
-    .then(({ getMe }) => getMe({ client }))
-    .catch((e: unknown) => e)
+  const error = await getMe({ client }).catch((e: unknown) => e)
   expect(error).toBeInstanceOf(OoreApiError)
   const apiError = error as OoreApiError
   expect(apiError.hint).toBe('See fields.')
@@ -125,9 +124,7 @@ test('OoreApiError carries the hint, retryable and rejected fields', async () =>
   expect(apiError.fields).toEqual([{ message: 'missing field `name`', path: 'name' }])
 
   server.use(getMeMock(() => HttpResponse.json({ code: 'store_error', error: 'x' }, { status: 503 })))
-  const old = (await import('../src/generated/sdk.gen.js')
-    .then(({ getMe }) => getMe({ client }))
-    .catch((e: unknown) => e)) as OoreApiError
+  const old = (await getMe({ client }).catch((e: unknown) => e)) as OoreApiError
   expect(old.hint).toBeUndefined()
   expect(old.retryable).toBe(true)
   expect(old.fields).toEqual([])

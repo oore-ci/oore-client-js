@@ -3,10 +3,8 @@ import { parseArgs } from 'node:util'
 import { createOoreClient, isOoreApiError, type OoreClient } from '../client.js'
 import {
   createArtifactInstallLink,
-  createBuild,
   createStreamToken,
   getBuild,
-  getBuildDiagnosis,
   getBuildLogs,
   getMe,
   getPipeline,
@@ -20,12 +18,11 @@ import type {
   Build,
   BuildLogChunk,
   BuildPlatform,
-  BuildStatus,
   Pipeline,
   Project,
 } from '../generated/types.gen.js'
 import { streamBuildLogEvents } from '../logs.js'
-import { newIdempotencyKey } from '../loop.js'
+import { diagnoseBuild, isBuildFinished, startBuild } from '../loop.js'
 import {
   configPath,
   parseHeaders,
@@ -46,7 +43,6 @@ export interface CliIo {
   fetch?: typeof globalThis.fetch
   /** Reads piped stdin, for `oore-dev login` without `--token`. */
   readStdin?: () => Promise<string>
-  signal?: AbortSignal
   sleep?: (ms: number) => Promise<void>
   /** Polling interval while following logs without a live stream. */
   pollIntervalMs?: number
@@ -127,14 +123,6 @@ const apiExitCode = (status: number): number =>
       ? EXIT.notFound
       : EXIT.failed
 
-const TERMINAL_STATUSES: ReadonlyArray<BuildStatus> = [
-  'succeeded',
-  'failed',
-  'canceled',
-  'timed_out',
-  'expired',
-]
-const isFinished = (status: BuildStatus) => TERMINAL_STATUSES.includes(status)
 const PLATFORMS: ReadonlyArray<BuildPlatform> = ['android', 'ios', 'macos']
 
 interface Context {
@@ -271,7 +259,7 @@ async function dispatch(argv: ReadonlyArray<string>, io: CliIo): Promise<number>
     case 'logs':
       return logs(ctx, requireTarget(target, 'logs <build>'), values.follow ?? false)
     case 'why':
-      return why(ctx, requireTarget(target, 'why <build>'), parseTail(values.tail))
+      return why(ctx, requireTarget(target, 'why <build>'), parseCount('--tail', values.tail))
     case 'install':
       return install(ctx, requireTarget(target, 'install <build>'), {
         artifact: values.artifact,
@@ -279,7 +267,7 @@ async function dispatch(argv: ReadonlyArray<string>, io: CliIo): Promise<number>
         qr: !values['no-qr'],
       })
     case 'status':
-      return status(ctx, parseLimit(values.limit))
+      return status(ctx, parseCount('--limit', values.limit) ?? 10)
     default:
       throw usageError(`Unknown command "${command}". See \`${CLI_NAME} --help\`.`)
   }
@@ -303,25 +291,14 @@ const parsePlatforms = (
   return [...new Set(platforms)] as Array<BuildPlatform>
 }
 
-const parseLimit = (value: string | undefined): number => {
-  if (value === undefined) return 10
-  const limit = Number(value)
-  if (!Number.isInteger(limit) || limit < 1 || limit > 200) {
-    throw usageError('--limit must be a whole number from 1 to 200')
-  }
-  return limit
-}
-
-const parseTail = (value: string | undefined): number | undefined => {
+const parseCount = (flag: string, value: string | undefined): number | undefined => {
   if (value === undefined) return undefined
-  const tail = Number(value)
-  if (!Number.isInteger(tail) || tail < 1 || tail > 200) {
-    throw usageError('--tail must be a whole number from 1 to 200')
+  const count = Number(value)
+  if (!Number.isInteger(count) || count < 1 || count > 200) {
+    throw usageError(`${flag} must be a whole number from 1 to 200`)
   }
-  return tail
+  return count
 }
-
-// ── login ───────────────────────────────────────────────────────
 
 async function login(
   io: CliIo,
@@ -452,24 +429,18 @@ async function resolvePipeline(ctx: Context, value: string): Promise<Pipeline> {
   return matches[0]!.pipeline
 }
 
-// ── run ─────────────────────────────────────────────────────────
-
 async function run(
   ctx: Context,
   pipelineRef: string,
   options: { branch: string | undefined; follow: boolean; platforms: Array<BuildPlatform> | undefined },
 ): Promise<number> {
   const pipeline = await resolvePipeline(ctx, pipelineRef)
-  const { build } = await createBuild({
-    body: {
-      branch: options.branch ?? null,
-      pipeline_id: pipeline.id,
-      platforms: options.platforms ?? null,
-    },
+  const build = await startBuild({
+    branch: options.branch ?? null,
     client: ctx.client,
-    // Sent so a retry by an HTTP layer never queues a second build.
-    headers: { 'Idempotency-Key': newIdempotencyKey() },
-    path: { project_id: pipeline.project_id },
+    pipeline_id: pipeline.id,
+    platforms: options.platforms ?? null,
+    projectId: pipeline.project_id,
   })
   if (ctx.json && !options.follow) {
     printJson(ctx.io, build)
@@ -486,20 +457,15 @@ async function run(
   return follow(ctx, build.id)
 }
 
-// ── logs ────────────────────────────────────────────────────────
-
 async function logs(ctx: Context, buildId: string, followLogs: boolean): Promise<number> {
-  jsonLogs = ctx.json
   if (followLogs) return follow(ctx, buildId)
   await printPendingLogs(ctx, buildId, -1)
   return 0
 }
 
 /** With `--json`, one JSON object per log line on stdout. */
-let jsonLogs = false
-
-const writeChunk = (io: CliIo, chunk: BuildLogChunk) => {
-  if (jsonLogs) {
+const writeChunk = ({ io, json }: Context, chunk: BuildLogChunk) => {
+  if (json) {
     printJson(io, chunk)
     return
   }
@@ -520,7 +486,7 @@ async function printPendingLogs(ctx: Context, buildId: string, after: number): P
     })
     for (const chunk of logs) {
       if (chunk.sequence > after) {
-        writeChunk(ctx.io, chunk)
+        writeChunk(ctx, chunk)
         after = chunk.sequence
       }
     }
@@ -537,22 +503,20 @@ const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(r
  */
 async function follow(ctx: Context, buildId: string): Promise<number> {
   const { client, io } = ctx
-  jsonLogs = ctx.json
   let after = await printPendingLogs(ctx, buildId, -1)
   let build = (await getBuild({ client, path: { build_id: buildId } })).build
 
-  if (!isFinished(build.status)) {
+  if (!isBuildFinished(build.status)) {
     try {
       const { token } = await createStreamToken({ client, path: { build_id: buildId } })
       for await (const event of streamBuildLogEvents({
         client,
         path: { build_id: buildId },
         query: { token },
-        signal: io.signal,
         sseMaxRetryAttempts: 1,
       })) {
         if (event.type === 'log' && event.chunk.sequence > after) {
-          writeChunk(io, event.chunk)
+          writeChunk(ctx, event.chunk)
           after = event.chunk.sequence
         } else if (event.type === 'done') {
           break
@@ -564,10 +528,9 @@ async function follow(ctx: Context, buildId: string): Promise<number> {
 
     const sleep = io.sleep ?? defaultSleep
     for (;;) {
-      if (io.signal?.aborted) return 130
       after = await printPendingLogs(ctx, buildId, after)
       build = (await getBuild({ client, path: { build_id: buildId } })).build
-      if (isFinished(build.status)) break
+      if (isBuildFinished(build.status)) break
       await sleep(io.pollIntervalMs ?? 2_000)
     }
     after = await printPendingLogs(ctx, buildId, after)
@@ -577,8 +540,6 @@ async function follow(ctx: Context, buildId: string): Promise<number> {
   else io.stderr(`Build #${build.build_number} ${build.status.replace('_', ' ')}\n`)
   return build.status === 'succeeded' ? EXIT.ok : EXIT.failed
 }
-
-// ── install ─────────────────────────────────────────────────────
 
 const INSTALLABLE: Record<string, 'android' | 'ios'> = { apk: 'android', ipa: 'ios' }
 
@@ -637,8 +598,6 @@ async function install(
   return 0
 }
 
-// ── status ──────────────────────────────────────────────────────
-
 const age = (seconds: number, now: number): string => {
   const delta = Math.max(0, now - seconds)
   if (delta < 60) return `${delta}s ago`
@@ -687,14 +646,8 @@ async function status(ctx: Context, limit: number): Promise<number> {
   return 0
 }
 
-// ── why ─────────────────────────────────────────────────────────
-
 async function why(ctx: Context, buildId: string, tail: number | undefined): Promise<number> {
-  const diagnosis = await getBuildDiagnosis({
-    client: ctx.client,
-    path: { build_id: buildId },
-    query: tail === undefined ? undefined : { tail },
-  })
+  const diagnosis = await diagnoseBuild({ buildId, client: ctx.client, tail })
   if (ctx.json) {
     printJson(ctx.io, diagnosis)
     return 0

@@ -1,42 +1,6 @@
-interface OpenApiOperation {
-  operationId?: string
-  responses?: Record<
-    string,
-    { content?: Record<string, unknown> } | undefined
-  >
-}
+import { camelCase, operationsOf, pascalCase, readSchema } from './openapi'
 
-interface OpenApiDocument {
-  components?: { schemas?: Record<string, unknown> }
-  paths?: Record<string, Record<string, OpenApiOperation>>
-}
-
-const HTTP_METHODS = new Set([
-  'delete',
-  'get',
-  'head',
-  'options',
-  'patch',
-  'post',
-  'put',
-  'trace',
-])
-
-const camelCase = (value: string): string =>
-  value
-    .replace(/[-_]+([a-zA-Z0-9])/g, (_, character: string) =>
-      character.toUpperCase(),
-    )
-    .replace(/^[A-Z]/, (character) => character.toLowerCase())
-
-const pascalCase = (value: string): string => {
-  const camel = camelCase(value)
-  return camel.length ? `${camel[0]?.toUpperCase()}${camel.slice(1)}` : camel
-}
-
-const schema = (await Bun.file(
-  new URL('../openapi/openapi.json', import.meta.url),
-).json()) as OpenApiDocument
+const schema = await readSchema()
 // The operations are split into one module per API area.
 const readAll = async (directory: string): Promise<string> => {
   const paths = Array.from(
@@ -59,18 +23,14 @@ const valibot = await Bun.file(
   new URL('../src/valibot.ts', import.meta.url),
 ).text()
 
-const operations = Object.values(schema.paths ?? {}).flatMap((path) =>
-  Object.entries(path)
-    .filter(([method]) => HTTP_METHODS.has(method))
-    .map(([method, operation]) => ({
-      method,
-      name: camelCase(operation.operationId ?? ''),
-      operationId: operation.operationId,
-      streams: Object.values(operation.responses ?? {}).some((response) =>
-        Object.hasOwn(response?.content ?? {}, 'text/event-stream'),
-      ),
-    })),
-)
+const operations = operationsOf(schema).map(({ method, operation }) => ({
+  method,
+  name: camelCase(operation.operationId ?? ''),
+  operationId: operation.operationId,
+  streams: Object.values(operation.responses ?? {}).some((response) =>
+    Object.hasOwn(response?.content ?? {}, 'text/event-stream'),
+  ),
+}))
 
 const operationIds = operations.map(({ operationId }) => operationId)
 if (operationIds.some((operationId) => !operationId)) {

@@ -1,18 +1,16 @@
 import { expect, test } from 'bun:test'
 import { QueryClient } from '@tanstack/solid-query'
 
-import { createOoreClient } from '../src/client.js'
 import { listProjectsOptions } from '../src/solid-query.js'
+import { clientWith } from './client-with.js'
 
 test('a generated Solid query factory keeps the same tagged key and fetches', async () => {
-  const client = createOoreClient({
-    baseUrl: 'https://oore.test',
-    fetch: (async () =>
-      Response.json({
-        projects: [],
-        total: 0,
-      })) as unknown as typeof globalThis.fetch,
-  })
+  const client = clientWith(() =>
+    Response.json({
+      projects: [],
+      total: 0,
+    }),
+  )
   const queryClient = new QueryClient()
   const options = listProjectsOptions({
     client,

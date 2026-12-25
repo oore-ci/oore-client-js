@@ -1,46 +1,9 @@
-interface OpenApiOperation {
-  operationId?: string
-}
+import { camelCase, operationsOf, pascalCase, readSchema } from './openapi'
 
-interface OpenApiDocument {
-  paths?: Record<string, Record<string, OpenApiOperation>>
-}
-
-const HTTP_METHODS = new Set([
-  'delete',
-  'get',
-  'head',
-  'options',
-  'patch',
-  'post',
-  'put',
-  'trace',
-])
-
-const schema = (await Bun.file(
-  new URL('../openapi/openapi.json', import.meta.url),
-).json()) as OpenApiDocument
-
-const operationIds = Object.values(schema.paths ?? {})
-  .flatMap((path) =>
-    Object.entries(path)
-      .filter(([method]) => HTTP_METHODS.has(method))
-      .map(([, operation]) => operation.operationId),
-  )
+const operationIds = operationsOf(await readSchema())
+  .map(({ operation }) => operation.operationId)
   .filter((operationId): operationId is string => Boolean(operationId))
   .sort()
-
-const camelCase = (value: string): string =>
-  value
-    .replace(/[-_]+([a-zA-Z0-9])/g, (_, character: string) =>
-      character.toUpperCase(),
-    )
-    .replace(/^[A-Z]/, (character) => character.toLowerCase())
-
-const pascalCase = (value: string): string => {
-  const camel = camelCase(value)
-  return camel.length ? `${camel[0]?.toUpperCase()}${camel.slice(1)}` : camel
-}
 
 const valueExports = operationIds
   .map((operationId) => {

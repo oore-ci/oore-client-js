@@ -53,10 +53,6 @@ export async function writeConfig(path: string, config: CliConfig): Promise<void
   await chmod(path, 0o600)
 }
 
-export interface ResolvedInstance extends InstanceConfig {
-  name: string
-}
-
 const sameUrl = (a: string, b: string): boolean =>
   URL.canParse(a) && URL.canParse(b)
     ? new URL(a).href.replace(/\/+$/, '') === new URL(b).href.replace(/\/+$/, '')
@@ -72,7 +68,7 @@ export function resolveInstance(
   config: CliConfig,
   options: { instance?: string; token?: string; url?: string },
   env: Env,
-): ResolvedInstance {
+): InstanceConfig {
   const names = Object.keys(config.instances)
   const name =
     options.instance ??
@@ -103,7 +99,6 @@ export function resolveInstance(
     )
   }
   return {
-    name: name ?? 'env',
     project: env.OORE_PROJECT ?? matching?.project,
     token,
     url,
