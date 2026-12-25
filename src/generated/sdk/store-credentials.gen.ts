@@ -7,7 +7,7 @@ import type { RequestResult } from '../client/index.js'
 /**
  * List shared App Store Connect keys
  *
- * Returns key names, IDs and how many pipelines use each. Private keys are never returned. Requires pipeline read access.
+ * Returns names and IDs of the keys every app can use, and how many pipelines use each. Keys that belong to one app are in the app's credentials. Private keys are never returned. Requires pipeline read access.
  */
 export const listAppStoreConnectKeys = <ThrowOnError extends boolean = true>(options: Options<ListAppStoreConnectKeysData, ThrowOnError>): RequestResult<ListAppStoreConnectKeysResponses, ListAppStoreConnectKeysErrors, ThrowOnError, 'data'> => options.client.get<ListAppStoreConnectKeysResponses, ListAppStoreConnectKeysErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
@@ -17,9 +17,9 @@ export const listAppStoreConnectKeys = <ThrowOnError extends boolean = true>(opt
 });
 
 /**
- * Create shared App Store Connect key
+ * Create App Store Connect key
  *
- * Stores the `.p8` private key encrypted. Requires instance settings write access.
+ * Stores the `.p8` private key encrypted. With `project_id` the key belongs to that app and requires the manage pipelines project permission. Without it every app can use the key, which requires instance settings write access.
  */
 export const createAppStoreConnectKey = <ThrowOnError extends boolean = true>(options: Options<CreateAppStoreConnectKeyData, ThrowOnError>): RequestResult<CreateAppStoreConnectKeyResponses, CreateAppStoreConnectKeyErrors, ThrowOnError, 'data'> => options.client.post<CreateAppStoreConnectKeyResponses, CreateAppStoreConnectKeyErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
@@ -33,9 +33,9 @@ export const createAppStoreConnectKey = <ThrowOnError extends boolean = true>(op
 });
 
 /**
- * Delete shared App Store Connect key
+ * Delete App Store Connect key
  *
- * Refused while any pipeline uses the key. Requires instance settings write access.
+ * Refused while an app or a pipeline uses the key, unless `force` is set. Then those apps are disconnected from App Store Connect, and pipelines that sign with the key stop signing. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
  */
 export const deleteAppStoreConnectKey = <ThrowOnError extends boolean = true>(options: Options<DeleteAppStoreConnectKeyData, ThrowOnError>): RequestResult<DeleteAppStoreConnectKeyResponses, DeleteAppStoreConnectKeyErrors, ThrowOnError, 'data'> => options.client.delete<DeleteAppStoreConnectKeyResponses, DeleteAppStoreConnectKeyErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
@@ -45,9 +45,9 @@ export const deleteAppStoreConnectKey = <ThrowOnError extends boolean = true>(op
 });
 
 /**
- * Update shared App Store Connect key
+ * Update App Store Connect key
  *
- * Renames or replaces the key. Pipelines using it pick up the change on their next build. Requires instance settings write access.
+ * Renames or replaces the key. Pipelines using it pick up the change on their next build. Requires instance settings write access, or for an app's own key the manage pipelines project permission.
  */
 export const updateAppStoreConnectKey = <ThrowOnError extends boolean = true>(options: Options<UpdateAppStoreConnectKeyData, ThrowOnError>): RequestResult<UpdateAppStoreConnectKeyResponses, UpdateAppStoreConnectKeyErrors, ThrowOnError, 'data'> => options.client.put<UpdateAppStoreConnectKeyResponses, UpdateAppStoreConnectKeyErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',

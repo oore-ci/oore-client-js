@@ -392,7 +392,7 @@ export const deleteSigningIdentityMutationKey = (options?: Partial<Options<Delet
 /**
  * Delete a signing identity
  *
- * Refused while a pipeline's workflow settings pick it.
+ * Refused while a pipeline or its workflow settings pick it, unless `force` is set. Then signing is turned off in those pipelines.
  */
 export const deleteSigningIdentityMutation = (options?: Partial<Options<DeleteSigningIdentityData>>): UseMutationOptions<DeleteSigningIdentityResponse, DeleteSigningIdentityError, Options<DeleteSigningIdentityData>> => {
     const mutationOptions: UseMutationOptions<DeleteSigningIdentityResponse, DeleteSigningIdentityError, Options<DeleteSigningIdentityData>> = {
@@ -409,7 +409,7 @@ export const deleteSigningIdentityMutation = (options?: Partial<Options<DeleteSi
 /**
  * Delete a signing identity
  *
- * Refused while a pipeline's workflow settings pick it.
+ * Refused while a pipeline or its workflow settings pick it, unless `force` is set. Then signing is turned off in those pipelines.
  */
 export const useDeleteSigningIdentityMutation = (mutationOptions?: Partial<Omit<UseMutationOptions<DeleteSigningIdentityResponse, DeleteSigningIdentityError, Options<DeleteSigningIdentityData>>, 'mutationFn'>>) => useMutation({ ...deleteSigningIdentityMutation(), ...mutationOptions });
 
