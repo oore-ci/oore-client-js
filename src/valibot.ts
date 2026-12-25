@@ -671,6 +671,7 @@ export { vRerunBuildHeaders } from './generated/valibot/v-rerun-build-headers.js
 export { vRerunBuildPath } from './generated/valibot/v-rerun-build-path.js'
 export { vRerunBuildResponse2 } from './generated/valibot/v-rerun-build-response2.js'
 export { vRetryBuildStepBody } from './generated/valibot/v-retry-build-step-body.js'
+export { vRetryBuildStepHeaders } from './generated/valibot/v-retry-build-step-headers.js'
 export { vRetryBuildStepPath } from './generated/valibot/v-retry-build-step-path.js'
 export { vRetryBuildStepResponse } from './generated/valibot/v-retry-build-step-response.js'
 export { vListBuildSharesPath } from './generated/valibot/v-list-build-shares-path.js'
