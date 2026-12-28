@@ -5,6 +5,7 @@ import type {
   EventStreamReady,
   ReleaseChangedEvent,
   RunnerChangedEvent,
+  StoreChangedEvent,
 } from './generated/types.gen.js'
 
 type GeneratedStreamOptions = NonNullable<Parameters<typeof streamEvents>[0]>
@@ -15,8 +16,8 @@ export type StreamLiveEventsOptions = Omit<
 >
 
 /**
- * An event from `GET /v1/events`. Build, release and runner events carry the
- * stream `id`: reconnect with `query: { since: id }` (or a `Last-Event-ID`
+ * An event from `GET /v1/events`. Build, release, runner and store events carry
+ * the stream `id`: reconnect with `query: { since: id }` (or a `Last-Event-ID`
  * header) and a daemon from 0.1.54 replays what you missed first. Refetch
  * whatever the UI shows on `resync`, and on `ready` after a reconnect to an
  * older daemon, which does not replay.
@@ -26,6 +27,7 @@ export type LiveEvent = (
   | { build: BuildChangedEvent; type: 'build' }
   | { release: ReleaseChangedEvent; type: 'release' }
   | { runner: RunnerChangedEvent; type: 'runner' }
+  | { store: StoreChangedEvent; type: 'store' }
   | { reason: string; type: 'resync' }
   | { reason: string; type: 'done' }
   | { data: unknown; event?: string; type: 'unknown' }
@@ -48,6 +50,9 @@ const toLiveEvent = (event: string | undefined, data: unknown): LiveEvent => {
     if (event === 'runner' && typeof data.runner_id === 'string') {
       return { runner: data as RunnerChangedEvent, type: 'runner' }
     }
+    if (event === 'store' && typeof data.reading === 'boolean') {
+      return { store: data as StoreChangedEvent, type: 'store' }
+    }
     if (event === 'resync') {
       return { reason: String(data.reason ?? ''), type: 'resync' }
     }
@@ -59,7 +64,7 @@ const toLiveEvent = (event: string | undefined, data: unknown): LiveEvent => {
 }
 
 /**
- * Streams typed build, release and runner changes from one connection.
+ * Streams typed build, release, runner and store changes from one connection.
  *
  * The generator returns when the server closes the stream or `signal` aborts,
  * and throws when the connection fails: an `OoreApiError` for an HTTP error

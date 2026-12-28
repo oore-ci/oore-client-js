@@ -410,6 +410,7 @@ export { vAppStoreConnectionTestResponse } from './generated/valibot/v-app-store
 export { vGooglePlayCredentialsTestResponse } from './generated/valibot/v-google-play-credentials-test-response.js'
 export { vListFirebaseAppsResponse } from './generated/valibot/v-list-firebase-apps-response.js'
 export { vStoreReadStatus } from './generated/valibot/v-store-read-status.js'
+export { vFirebaseAppRead } from './generated/valibot/v-firebase-app-read.js'
 export { vProjectAppStoreConnection } from './generated/valibot/v-project-app-store-connection.js'
 export { vProjectFirebaseApp } from './generated/valibot/v-project-firebase-app.js'
 export { vProjectFirebaseConnection } from './generated/valibot/v-project-firebase-connection.js'
