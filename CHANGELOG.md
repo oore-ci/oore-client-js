@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.71.0](https://github.com/oore-ci/oore-client-js/compare/v0.70.0...v0.71.0) (2026-12-28)
+
+
+### Features
+
+* ChatGPT plan as an AI provider ([#176](https://github.com/oore-ci/oore-client-js/issues/176)) ([d8de7d3](https://github.com/oore-ci/oore-client-js/commit/d8de7d340ba9e250635f53dc821d9bc45eb0c719))
+
 ## [0.70.0](https://github.com/oore-ci/oore-client-js/compare/v0.69.0...v0.70.0) (2026-12-28)
 
 
