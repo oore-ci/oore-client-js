@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.68.0](https://github.com/oore-ci/oore-client-js/compare/v0.67.0...v0.68.0) (2026-12-28)
+
+
+### Features
+
+* **schema:** exact store accounts, live store reads and a list of Firebase apps ([#170](https://github.com/oore-ci/oore-client-js/issues/170)) ([95dba00](https://github.com/oore-ci/oore-client-js/commit/95dba00444217abc0bb601175bbbfee5124039c1))
+
 ## [0.67.0](https://github.com/oore-ci/oore-client-js/compare/v0.66.0...v0.67.0) (2026-12-25)
 
 
