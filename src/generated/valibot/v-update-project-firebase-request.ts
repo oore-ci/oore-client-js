@@ -4,6 +4,7 @@ import * as v from 'valibot'
 
 export const vUpdateProjectFirebaseRequest = v.strictObject({
     android_app_id: v.nullish(v.string()),
+    credential_id: v.nullish(v.string()),
     ios_app_id: v.nullish(v.string()),
-    service_account_secret: v.string()
+    service_account_secret: v.nullish(v.string())
 });

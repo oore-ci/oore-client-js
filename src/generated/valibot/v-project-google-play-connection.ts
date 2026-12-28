@@ -2,12 +2,17 @@
 
 import * as v from 'valibot'
 import { vGooglePlayCredentialsTestResponse } from './v-google-play-credentials-test-response.js'
+import { vStoreReadStatus } from './v-store-read-status.js'
 
 export const vProjectGooglePlayConnection = v.object({
+    account: v.nullish(v.string()),
+    credential_id: v.nullish(v.string()),
     last_check: v.nullish(vGooglePlayCredentialsTestResponse),
     package_name: v.nullish(v.string()),
     service_account_secret: v.string(),
     service_account_secret_present: v.boolean(),
+    shared: v.boolean(),
+    status: vStoreReadStatus,
     updated_at: v.pipe(v.union([
         v.number(),
         v.string(),

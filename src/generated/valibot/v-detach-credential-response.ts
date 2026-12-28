@@ -4,5 +4,6 @@ import * as v from 'valibot'
 import { vCredentialUse } from './v-credential-use.js'
 
 export const vDetachCredentialResponse = v.object({
+    deleted: v.boolean(),
     removed: v.array(vCredentialUse)
 });

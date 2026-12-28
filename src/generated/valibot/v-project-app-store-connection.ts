@@ -3,11 +3,13 @@
 import * as v from 'valibot'
 import { vAppStoreConnectKeySummary } from './v-app-store-connect-key-summary.js'
 import { vAppStoreConnectionTestResponse } from './v-app-store-connection-test-response.js'
+import { vStoreReadStatus } from './v-store-read-status.js'
 
 export const vProjectAppStoreConnection = v.object({
     bundle_id: v.nullish(v.string()),
     key: vAppStoreConnectKeySummary,
     last_check: v.nullish(vAppStoreConnectionTestResponse),
+    status: vStoreReadStatus,
     updated_at: v.pipe(v.union([
         v.number(),
         v.string(),

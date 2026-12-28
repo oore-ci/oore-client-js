@@ -583,6 +583,9 @@ export const refreshStoreVitalsMutationKey = (options?: Partial<Options<RefreshS
  * seconds for the reads and returns what has been read by then. Apps read
  * in the last 30 seconds are not read again. One call reads up to 20 store
  * entries; `refresh` in the answer says how many were read and how many wait.
+ * With `wait: false` it answers at once and reads every app, its Firebase
+ * apps and its store releases in the background; the `store` event says
+ * when each is read.
  */
 export const refreshStoreVitalsMutation = (options?: Partial<Options<RefreshStoreVitalsData>>): MutationOptions<RefreshStoreVitalsResponse, RefreshStoreVitalsError, Options<RefreshStoreVitalsData>> => {
     const mutationOptions: MutationOptions<RefreshStoreVitalsResponse, RefreshStoreVitalsError, Options<RefreshStoreVitalsData>> = {

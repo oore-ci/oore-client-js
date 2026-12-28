@@ -3,5 +3,6 @@
 import * as v from 'valibot'
 
 export const vDetachCredentialRequest = v.strictObject({
+    delete_unused: v.nullish(v.boolean()),
     project_id: v.nullish(v.string())
 });
