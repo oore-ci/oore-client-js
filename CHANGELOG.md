@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.69.0](https://github.com/oore-ci/oore-client-js/compare/v0.68.0...v0.69.0) (2026-12-28)
+
+
+### Features
+
+* **schema:** store reads as live events, and Firebase reads next to the stores ([#172](https://github.com/oore-ci/oore-client-js/issues/172)) ([e61aedd](https://github.com/oore-ci/oore-client-js/commit/e61aedded729609e5ee44bc5b91eaf612fddb707))
+
 ## [0.68.0](https://github.com/oore-ci/oore-client-js/compare/v0.67.0...v0.68.0) (2026-12-28)
 
 
