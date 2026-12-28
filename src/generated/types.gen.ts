@@ -18,7 +18,7 @@ export type AddProjectMemberResponse = {
  * `openai_compatible` calls any `/chat/completions` endpoint, such as
  * OpenAI, OpenRouter or a local Ollama. New values may be added.
  */
-export type AiProvider = 'anthropic' | 'openai_compatible';
+export type AiProvider = 'anthropic' | 'openai_compatible' | 'chatgpt';
 
 /**
  * `GET /v1/settings/ai`: whether failed builds can be explained by a
@@ -68,7 +68,7 @@ export type AiSettings = {
 export type AiSettingsTestResponse = {
     /**
      * Why the call failed: `ai_auth_failed`, `ai_rate_limited`,
-     * `ai_timeout`, `ai_refused` or `ai_provider_error`.
+     * `ai_timeout`, `ai_refused`, `ai_codex_missing` or `ai_provider_error`.
      */
     code?: string | null;
     /**
