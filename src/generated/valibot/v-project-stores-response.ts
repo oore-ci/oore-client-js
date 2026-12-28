@@ -4,10 +4,12 @@ import * as v from 'valibot'
 import { vProjectAppStoreConnection } from './v-project-app-store-connection.js'
 import { vProjectGooglePlayConnection } from './v-project-google-play-connection.js'
 import { vProjectStoreOverride } from './v-project-store-override.js'
+import { vProjectStoreUpload } from './v-project-store-upload.js'
 
 export const vProjectStoresResponse = v.object({
     app_store: v.nullish(vProjectAppStoreConnection),
     google_play: v.nullish(vProjectGooglePlayConnection),
     overrides: v.array(vProjectStoreOverride),
-    project_id: v.string()
+    project_id: v.string(),
+    uploads: v.array(vProjectStoreUpload)
 });

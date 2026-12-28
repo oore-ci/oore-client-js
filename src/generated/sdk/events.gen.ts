@@ -7,14 +7,14 @@ import type { StreamEventsData, StreamEventsErrors, StreamEventsResponse, Stream
 /**
  * Stream live events (SSE)
  *
- * Server-sent event stream of build, runner and release changes, so
+ * Server-sent event stream of build, runner, release and store changes, so
  * clients can refresh without polling. Every connection starts with a
  * `ready` event (`EventStreamReady`). Then: `build` (`BuildChangedEvent`),
- * `release` (`ReleaseChangedEvent`), `runner` (`RunnerChangedEvent`, only
+ * `release` (`ReleaseChangedEvent`), `store` (`StoreChangedEvent`), `runner` (`RunnerChangedEvent`, only
  * for users who can read runners), `resync` (`EventStreamResync`, events
  * were dropped and clients should refetch) and `done` (the stream ends,
- * data is the reason). Build and release events are limited to projects
- * the caller can read. Build, release and runner events carry an
+ * data is the reason). Build, release and store events are limited to projects
+ * the caller can read. Build, release, store and runner events carry an
  * increasing SSE `id`. A client that reconnects with `Last-Event-ID` (or
  * `since`) gets the events it missed first; when they are no longer kept,
  * it gets a `resync` with reason `replay_unavailable` and should refetch.

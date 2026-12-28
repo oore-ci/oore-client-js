@@ -233,6 +233,7 @@ export type AppStoreConnectionTestResponse = {
      */
     message: string;
     ok: boolean;
+    problem?: null | StoreProblem;
 };
 
 /**
@@ -1880,12 +1881,21 @@ export type DeleteNotificationChannelResponse = {
  */
 export type DetachCredentialRequest = {
     /**
+     * Also delete an app's own secret or key once nothing uses it. Shared
+     * ones stay stored.
+     */
+    delete_unused?: boolean | null;
+    /**
      * The app to remove it from. Without it, every app.
      */
     project_id?: string | null;
 };
 
 export type DetachCredentialResponse = {
+    /**
+     * Whether it was deleted too.
+     */
+    deleted: boolean;
     /**
      * The uses it was removed from.
      */
@@ -2278,6 +2288,26 @@ export type FailingPipelineInsights = {
  */
 export type FailureCategory = 'code' | 'dependencies' | 'config' | 'signing' | 'infrastructure' | 'flaky' | 'unknown';
 
+export type FirebaseAppChoice = {
+    /**
+     * Such as `1:1234567890:android:321abc456def7890`.
+     */
+    app_id: string;
+    /**
+     * The Firebase project it is in.
+     */
+    firebase_project: string;
+    /**
+     * The package name or bundle ID.
+     */
+    identifier: string;
+    name?: string | null;
+    /**
+     * `android` or `ios`.
+     */
+    platform: string;
+};
+
 /**
  * A test that failed and then passed on the same commit, so the failure
  * was not the code's.
@@ -2393,6 +2423,7 @@ export type GooglePlayCredentialsTestResponse = {
      * The app the check opened, when one was known.
      */
     package_name?: string | null;
+    problem?: null | StoreProblem;
     /**
      * The key's `client_email`, when the secret is a service account key.
      */
@@ -2521,11 +2552,11 @@ export type ImportPipelineYamlResponse = {
  */
 export type ImportedPlayPublish = {
     /**
-     * Left out, the Publish settings decide.
+     * Left out, the saved upload settings decide.
      */
     draft?: boolean | null;
     /**
-     * The staged rollout as a percentage. Left out, the Publish settings
+     * The staged rollout as a percentage. Left out, the saved upload settings
      * decide.
      */
     rollout_percent?: number | null;
@@ -2794,6 +2825,15 @@ export type ListExpiringSigningResponse = {
      * Soonest first; what already expired comes before the rest.
      */
     signing: Array<ExpiringSigning>;
+};
+
+/**
+ * `GET /v1/projects/{project_id}/firebase/apps`: the Firebase apps a stored
+ * service account can see, to pick from.
+ */
+export type ListFirebaseAppsResponse = {
+    apps: Array<FirebaseAppChoice>;
+    problem?: null | StoreProblem;
 };
 
 export type ListInstallationsResponse = {
@@ -3468,7 +3508,7 @@ export type PipelineWorkflowSettings = {
     ios_identity_id?: string | null;
     /**
      * `false` stops every store upload for the workflow. Unset follows
-     * the file and the pipeline's Publish settings.
+     * the file and the pipeline's saved upload settings.
      */
     publish_enabled?: boolean | null;
     /**
@@ -3689,6 +3729,7 @@ export type ProjectAppStoreConnection = {
     bundle_id?: string | null;
     key: AppStoreConnectKeySummary;
     last_check?: null | AppStoreConnectionTestResponse;
+    status: StoreReadStatus;
     updated_at: number;
 };
 
@@ -3788,13 +3829,22 @@ export type ProjectFirebaseApp = {
      * When Oore last read Crashlytics for it.
      */
     read_at?: number | null;
+    status: StoreReadStatus;
 };
 
 /**
  * The Firebase project an app reports its crashes to.
  */
 export type ProjectFirebaseConnection = {
+    /**
+     * The service account's email.
+     */
+    account?: string | null;
     apps: Array<ProjectFirebaseApp>;
+    /**
+     * The exact stored secret, by its ID in `GET /v1/credentials`.
+     */
+    credential_id?: string | null;
     /**
      * The secret holding the service account JSON key.
      */
@@ -3803,6 +3853,10 @@ export type ProjectFirebaseConnection = {
      * Whether the app can read a secret with that name.
      */
     service_account_secret_present: boolean;
+    /**
+     * Whether the secret is stored for the whole organization.
+     */
+    shared: boolean;
     updated_at: number;
 };
 
@@ -3819,17 +3873,30 @@ export type ProjectFirebaseResponse = {
  * upload with, and the app's package.
  */
 export type ProjectGooglePlayConnection = {
+    /**
+     * The service account's email.
+     */
+    account?: string | null;
+    /**
+     * The exact stored secret, by its ID in `GET /v1/credentials`. Absent
+     * while nothing with that name is stored.
+     */
+    credential_id?: string | null;
     last_check?: null | GooglePlayCredentialsTestResponse;
     package_name?: string | null;
     /**
-     * Name of the secret holding the service account JSON key, resolved in
-     * the app's scope, then the instance's.
+     * Name of the secret holding the service account JSON key.
      */
     service_account_secret: string;
     /**
      * Whether that secret exists in the app or the instance.
      */
     service_account_secret_present: boolean;
+    /**
+     * Whether the secret is stored for the whole organization.
+     */
+    shared: boolean;
+    status: StoreReadStatus;
     updated_at: number;
 };
 
@@ -3918,6 +3985,20 @@ export type ProjectStoreOverride = {
 };
 
 /**
+ * A pipeline with saved settings that upload with the app's account.
+ */
+export type ProjectStoreUpload = {
+    /**
+     * Whether its builds upload while the app is connected. A workflow file
+     * that asks for an upload gets one either way.
+     */
+    enabled: boolean;
+    pipeline_id: string;
+    pipeline_name: string;
+    store: PublishStore;
+};
+
+/**
  * `GET /v1/projects/{project_id}/stores`
  */
 export type ProjectStoresResponse = {
@@ -3928,6 +4009,10 @@ export type ProjectStoresResponse = {
      */
     overrides: Array<ProjectStoreOverride>;
     project_id: string;
+    /**
+     * Pipelines whose saved settings use the app's Google Play account.
+     */
+    uploads: Array<ProjectStoreUpload>;
 };
 
 /**
@@ -3997,6 +4082,11 @@ export type RefreshStoreVitalsRequest = {
      * Only this project's apps. Omitted reads every app the caller can see.
      */
     project_id?: string | null;
+    /**
+     * `false` answers at once, while the stores are still read. Each app's
+     * `status`, and `store` events, tell when its read is over.
+     */
+    wait?: boolean | null;
 };
 
 export type RegisterRunnerRequest = {
@@ -5402,6 +5492,7 @@ export type StoreAppVitals = {
      * When Oore last read the store; absent until the first read finishes.
      */
     refreshed_at?: number | null;
+    status: StoreReadStatus;
     store: ReleaseStore;
     /**
      * Up to 20 app versions in use, newest version code first. Google Play
@@ -5409,6 +5500,18 @@ export type StoreAppVitals = {
      */
     versions?: Array<StoreVersionVitals> | null;
     vitals: Array<StoreVital>;
+};
+
+/**
+ * `store` event on `GET /v1/events`: Oore began or ended reading one of an
+ * app's stores, or its account changed.
+ */
+export type StoreChangedEvent = {
+    project_id: string;
+    /**
+     * Whether a read is under way.
+     */
+    reading: boolean;
 };
 
 /**
@@ -5430,6 +5533,50 @@ export type StoreErrorIssue = {
      */
     url?: string | null;
     users: number;
+};
+
+/**
+ * Why Oore could not read or use a store, in one line people can act on.
+ */
+export type StoreProblem = {
+    /**
+     * The account that was refused: a service account's email or an App
+     * Store Connect key ID.
+     */
+    account?: string | null;
+    code: StoreProblemCode;
+    /**
+     * The store's own full answer.
+     */
+    detail?: string | null;
+    /**
+     * Where at the store this is fixed.
+     */
+    fix_url?: string | null;
+    /**
+     * One short sentence.
+     */
+    message: string;
+};
+
+/**
+ * What kind of problem it is, and so who can fix it where.
+ */
+export type StoreProblemCode = 'not_connected' | 'app_unknown' | 'key_invalid' | 'no_access' | 'api_off' | 'app_not_found' | 'unavailable' | 'other';
+
+/**
+ * What Oore last heard from a store with an account.
+ */
+export type StoreReadStatus = {
+    /**
+     * When the store last answered or refused.
+     */
+    checked_at?: number | null;
+    problem?: null | StoreProblem;
+    /**
+     * Oore is reading the store now, or is about to.
+     */
+    reading: boolean;
 };
 
 /**
@@ -6010,19 +6157,41 @@ export type UpdateProjectEnvironmentRequest = {
 
 /**
  * `PUT /v1/projects/{project_id}/firebase`. At least one app ID is needed.
+ * An app that Google refuses is saved too, with the problem in its status.
  */
 export type UpdateProjectFirebaseRequest = {
     android_app_id?: string | null;
+    /**
+     * The exact stored secret, by its ID in `GET /v1/credentials`.
+     */
+    credential_id?: string | null;
     ios_app_id?: string | null;
-    service_account_secret: string;
+    /**
+     * Name of the secret with the service account key: the app's own before
+     * a shared one. Not needed with `credential_id`.
+     */
+    service_account_secret?: string | null;
 };
 
 /**
  * `PUT /v1/projects/{project_id}/stores/google-play`
  */
 export type UpdateProjectGooglePlayConnectionRequest = {
+    /**
+     * The exact stored secret, by its ID in `GET /v1/credentials`.
+     */
+    credential_id?: string | null;
     package_name?: string | null;
-    service_account_secret: string;
+    /**
+     * Name of the secret with the service account key: the app's own before
+     * a shared one. Not needed with `credential_id`.
+     */
+    service_account_secret?: string | null;
+    /**
+     * Also turn uploads on for the pipelines in `uploads` that have them
+     * off.
+     */
+    turn_on_uploads?: boolean | null;
 };
 
 export type UpdateProjectLogoRequest = {
@@ -11576,7 +11745,7 @@ export type UpdateProjectFirebaseData = {
 
 export type UpdateProjectFirebaseErrors = {
     /**
-     * Invalid app ID, or Crashlytics refused; the message says what to change
+     * Invalid app ID, or not a Google service account key
      */
     400: ApiError;
     /**
@@ -11587,10 +11756,6 @@ export type UpdateProjectFirebaseErrors = {
      * App not found
      */
     404: ApiError;
-    /**
-     * Google did not answer
-     */
-    502: ApiError;
 };
 
 export type UpdateProjectFirebaseError = UpdateProjectFirebaseErrors[keyof UpdateProjectFirebaseErrors];
@@ -11603,6 +11768,49 @@ export type UpdateProjectFirebaseResponses = {
 };
 
 export type UpdateProjectFirebaseResponse = UpdateProjectFirebaseResponses[keyof UpdateProjectFirebaseResponses];
+
+export type ListProjectFirebaseAppsData = {
+    body?: never;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+    };
+    query: {
+        /**
+         * The service account's credential ID
+         */
+        credential_id: string;
+    };
+    url: '/v1/projects/{project_id}/firebase/apps';
+};
+
+export type ListProjectFirebaseAppsErrors = {
+    /**
+     * Not a credential the app can use
+     */
+    400: ApiError;
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * App not found
+     */
+    404: ApiError;
+};
+
+export type ListProjectFirebaseAppsError = ListProjectFirebaseAppsErrors[keyof ListProjectFirebaseAppsErrors];
+
+export type ListProjectFirebaseAppsResponses = {
+    /**
+     * Firebase apps
+     */
+    200: ListFirebaseAppsResponse;
+};
+
+export type ListProjectFirebaseAppsResponse = ListProjectFirebaseAppsResponses[keyof ListProjectFirebaseAppsResponses];
 
 export type RemoveProjectLogoData = {
     body?: never;
@@ -12797,10 +13005,6 @@ export type DeleteProjectGooglePlayConnectionErrors = {
      * App not found
      */
     404: ApiError;
-    /**
-     * Pipelines upload with this connection
-     */
-    409: ApiError;
 };
 
 export type DeleteProjectGooglePlayConnectionError = DeleteProjectGooglePlayConnectionErrors[keyof DeleteProjectGooglePlayConnectionErrors];

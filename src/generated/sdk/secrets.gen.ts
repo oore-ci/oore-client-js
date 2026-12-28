@@ -47,7 +47,7 @@ export const updateCredential = <ThrowOnError extends boolean = true>(options: O
 /**
  * Remove a credential from apps
  *
- * Takes it away from one app, or from every app, and keeps it stored. The apps are disconnected from the store or service it opened, and pipelines that signed or uploaded with it stop doing so until they are given another. Requires the manage pipelines project permission on the app, or instance settings write access to remove a shared one everywhere.
+ * Takes it away from one app, or from every app, and keeps it stored. The apps are disconnected from the store or service it opened, and pipelines that signed or uploaded with it stop doing so until the app is given another. `delete_unused` also deletes an app's own credential once nothing uses it. Requires the manage pipelines project permission on the app, or instance settings write access to remove a shared one everywhere.
  */
 export const detachCredential = <ThrowOnError extends boolean = true>(options: Options<DetachCredentialData, ThrowOnError>): RequestResult<DetachCredentialResponses, DetachCredentialErrors, ThrowOnError, 'data'> => options.client.post<DetachCredentialResponses, DetachCredentialErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',

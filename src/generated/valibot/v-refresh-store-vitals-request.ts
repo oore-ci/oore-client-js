@@ -3,5 +3,6 @@
 import * as v from 'valibot'
 
 export const vRefreshStoreVitalsRequest = v.object({
-    project_id: v.nullish(v.string())
+    project_id: v.nullish(v.string()),
+    wait: v.nullish(v.boolean())
 });

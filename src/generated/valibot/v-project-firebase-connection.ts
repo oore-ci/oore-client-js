@@ -4,9 +4,12 @@ import * as v from 'valibot'
 import { vProjectFirebaseApp } from './v-project-firebase-app.js'
 
 export const vProjectFirebaseConnection = v.object({
+    account: v.nullish(v.string()),
     apps: v.array(vProjectFirebaseApp),
+    credential_id: v.nullish(v.string()),
     service_account_secret: v.string(),
     service_account_secret_present: v.boolean(),
+    shared: v.boolean(),
     updated_at: v.pipe(v.union([
         v.number(),
         v.string(),

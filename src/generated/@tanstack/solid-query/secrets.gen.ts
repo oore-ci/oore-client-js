@@ -66,7 +66,7 @@ export const detachCredentialMutationKey = (options?: Partial<Options<DetachCred
 /**
  * Remove a credential from apps
  *
- * Takes it away from one app, or from every app, and keeps it stored. The apps are disconnected from the store or service it opened, and pipelines that signed or uploaded with it stop doing so until they are given another. Requires the manage pipelines project permission on the app, or instance settings write access to remove a shared one everywhere.
+ * Takes it away from one app, or from every app, and keeps it stored. The apps are disconnected from the store or service it opened, and pipelines that signed or uploaded with it stop doing so until the app is given another. `delete_unused` also deletes an app's own credential once nothing uses it. Requires the manage pipelines project permission on the app, or instance settings write access to remove a shared one everywhere.
  */
 export const detachCredentialMutation = (options?: Partial<Options<DetachCredentialData>>): MutationOptions<DetachCredentialResponse2, DetachCredentialError, Options<DetachCredentialData>> => {
     const mutationOptions: MutationOptions<DetachCredentialResponse2, DetachCredentialError, Options<DetachCredentialData>> = {
