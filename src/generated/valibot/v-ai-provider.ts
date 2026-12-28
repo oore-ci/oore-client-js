@@ -2,4 +2,8 @@
 
 import * as v from 'valibot'
 
-export const vAiProvider = v.picklist(['anthropic', 'openai_compatible']);
+export const vAiProvider = v.picklist([
+    'anthropic',
+    'openai_compatible',
+    'chatgpt'
+]);
