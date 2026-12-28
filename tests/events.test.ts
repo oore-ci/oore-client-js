@@ -24,6 +24,9 @@ test('live event streaming types each Oore event and skips keepalives', async ()
         'event: release',
         'data: {"build_id":"b1","project_id":"p1","release_id":"rel1","rollout_fraction":0.1,"state":"rolling","updated_at":11}',
         '',
+        'event: store',
+        'data: {"project_id":"p1","reading":true}',
+        '',
         'event: resync',
         'data: {"reason":"lagged"}',
         '',
@@ -72,6 +75,7 @@ test('live event streaming types each Oore event and skips keepalives', async ()
       },
       type: 'release',
     },
+    { store: { project_id: 'p1', reading: true }, type: 'store' },
     { reason: 'lagged', type: 'resync' },
     { reason: 'authorization_ended', type: 'done' },
   ])

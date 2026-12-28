@@ -2308,6 +2308,17 @@ export type FirebaseAppChoice = {
     platform: string;
 };
 
+export type FirebaseAppRead = {
+    app_id: string;
+    /**
+     * `android` or `ios`.
+     */
+    platform: string;
+    project_id: string;
+    project_name: string;
+    status: StoreReadStatus;
+};
+
 /**
  * A test that failed and then passed on the same commit, so the failure
  * was not the code's.
@@ -5087,6 +5098,10 @@ export type SecretScope = 'instance' | 'project' | 'pipeline';
  */
 export type SecretSummary = {
     created_at: number;
+    /**
+     * What a store connection picks it by, as `credential_id`.
+     */
+    id: string;
     name: string;
     pipeline_id?: string | null;
     project_id?: string | null;
@@ -5772,6 +5787,10 @@ export type StoreVitalsRefresh = {
 
 export type StoreVitalsResponse = {
     apps: Array<StoreAppVitals>;
+    /**
+     * How the last read of each connected Firebase app went.
+     */
+    firebase: Array<FirebaseAppRead>;
     refresh?: null | StoreVitalsRefresh;
 };
 
