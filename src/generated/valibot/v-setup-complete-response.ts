@@ -5,5 +5,6 @@ import { vSetupState } from './v-setup-state.js'
 
 export const vSetupCompleteResponse = v.object({
     instance_id: v.string(),
+    sign_in_capability: v.nullish(v.string()),
     state: vSetupState
 });

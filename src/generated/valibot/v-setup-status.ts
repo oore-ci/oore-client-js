@@ -6,6 +6,7 @@ import { vRuntimeMode } from './v-runtime-mode.js'
 import { vSetupState } from './v-setup-state.js'
 
 export const vSetupStatus = v.object({
+    container: v.optional(v.boolean()),
     instance_id: v.string(),
     is_configured: v.boolean(),
     remote_auth_mode: vRemoteAuthMode,
