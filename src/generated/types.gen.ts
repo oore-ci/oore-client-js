@@ -858,8 +858,34 @@ export type BuildContext = {
     runner_name?: string | null;
 };
 
+/**
+ * A store a finished build can go to.
+ */
+export type BuildDestination = {
+    /**
+     * The package name or bundle ID the file has.
+     */
+    app_id?: string | null;
+    /**
+     * The build that uploads, or uploaded, the file when it is a later one.
+     */
+    build_id?: string | null;
+    state: BuildDestinationState;
+    store: ReleaseStore;
+};
+
+/**
+ * How a finished build stands with one store.
+ */
+export type BuildDestinationState = 'ready' | 'not_connected' | 'no_file' | 'sending' | 'sent';
+
 export type BuildDetailResponse = {
     build: Build;
+    /**
+     * The stores this finished build's files belong in, and what stands in
+     * the way. `POST /v1/builds/{build_id}/send` sends it to one.
+     */
+    destinations?: Array<BuildDestination>;
     events: Array<BuildEvent>;
     queue?: null | BuildQueueEstimate;
     release_notes?: null | VersionReleaseNotes;
@@ -1730,6 +1756,14 @@ export type CreateReleaseRequest = {
     track: string;
     version_code?: number | null;
     version_name?: string | null;
+};
+
+export type CreateRunnerInviteResponse = {
+    /**
+     * Registers one runner, once. It gives no other access.
+     */
+    code: string;
+    expires_at: number;
 };
 
 export type CreateScopedDownloadTokenRequest = {
@@ -2737,6 +2771,10 @@ export type IosSigningMode = 'manual' | 'api' | 'hybrid';
 
 export type JobStatusResponse = {
     status: string;
+};
+
+export type JoinRunnerRequest = RegisterRunnerRequest & {
+    code: string;
 };
 
 export type KeyStorageMode = 'keychain' | 'file';
@@ -5109,6 +5147,30 @@ export type SecretSummary = {
     updated_at: number;
 };
 
+export type SendBuildRequest = {
+    /**
+     * Google Play: leave the release as a draft. Play asks for this until an
+     * app has had its first release.
+     */
+    draft?: boolean;
+    /**
+     * Google Play production and open testing: the share of users, in
+     * percent, that gets it first. Omitted means everyone.
+     */
+    rollout_percent?: number | null;
+    store: ReleaseStore;
+    /**
+     * TestFlight groups that get the build. Without any, it waits in
+     * TestFlight until someone adds a group.
+     */
+    testflight_groups?: Array<string>;
+    /**
+     * Google Play: `internal`, `closed`, `open`, `production` or a custom
+     * track. App Store: `testflight` or `app_store`.
+     */
+    track: string;
+};
+
 export type SendBuildToGroupRequest = {
     group_id: string;
     /**
@@ -5127,6 +5189,11 @@ export type SetReleaseFreezeRequest = {
 
 export type SetupCompleteResponse = {
     instance_id: string;
+    /**
+     * Signs the new owner in once, in a container without an identity
+     * provider. Send it as `recovery_capability` to the local login.
+     */
+    sign_in_capability?: string | null;
     state: SetupState;
 };
 
@@ -5175,6 +5242,11 @@ export type SetupPreferencesResponse = {
 export type SetupState = 'uninitialized' | 'bootstrap_pending' | 'idp_configured' | 'owner_created' | 'ready';
 
 export type SetupStatus = {
+    /**
+     * Oore runs in a container: it reads no folders of its host, and a person
+     * signs in through a link from the terminal instead of over loopback.
+     */
+    container?: boolean;
     instance_id: string;
     is_configured: boolean;
     remote_auth_mode: RemoteAuthMode;
@@ -8948,6 +9020,54 @@ export type RetryBuildStepResponses = {
 };
 
 export type RetryBuildStepResponse = RetryBuildStepResponses[keyof RetryBuildStepResponses];
+
+export type SendBuildData = {
+    body: SendBuildRequest;
+    headers?: {
+        /**
+         * Send the same key when you retry: a request with a key already used in the last 24 hours, with the same body, answers with the first response and the header `Idempotent-Replayed: true` instead of acting again. The same key with another body answers 409 `idempotency_key_reused`.
+         */
+        'Idempotency-Key'?: string | null;
+    };
+    path: {
+        /**
+         * Build to send
+         */
+        build_id: string;
+    };
+    query?: never;
+    url: '/v1/builds/{build_id}/send';
+};
+
+export type SendBuildErrors = {
+    /**
+     * The store has no such track or rollout
+     */
+    400: ApiError;
+    /**
+     * Permission denied
+     */
+    403: ApiError;
+    /**
+     * Build not found
+     */
+    404: ApiError;
+    /**
+     * The build has no file for that store, no key, or is already there
+     */
+    409: ApiError;
+};
+
+export type SendBuildError = SendBuildErrors[keyof SendBuildErrors];
+
+export type SendBuildResponses = {
+    /**
+     * Upload queued
+     */
+    201: RerunBuildResponse;
+};
+
+export type SendBuildResponse = SendBuildResponses[keyof SendBuildResponses];
 
 export type ListBuildSharesData = {
     body?: never;
@@ -14386,6 +14506,47 @@ export type ListRunnersResponses = {
 };
 
 export type ListRunnersResponse2 = ListRunnersResponses[keyof ListRunnersResponses];
+
+export type CreateRunnerInviteData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/runners/invites';
+};
+
+export type CreateRunnerInviteResponses = {
+    /**
+     * The join code
+     */
+    200: CreateRunnerInviteResponse;
+};
+
+export type CreateRunnerInviteResponse2 = CreateRunnerInviteResponses[keyof CreateRunnerInviteResponses];
+
+export type JoinRunnerData = {
+    body: JoinRunnerRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/runners/join';
+};
+
+export type JoinRunnerErrors = {
+    /**
+     * The code is wrong, expired or used
+     */
+    401: ApiError;
+};
+
+export type JoinRunnerError = JoinRunnerErrors[keyof JoinRunnerErrors];
+
+export type JoinRunnerResponses = {
+    /**
+     * Runner registered
+     */
+    200: RegisterRunnerResponse;
+};
+
+export type JoinRunnerResponse = JoinRunnerResponses[keyof JoinRunnerResponses];
 
 export type RegisterRunnerData = {
     body: RegisterRunnerRequest;

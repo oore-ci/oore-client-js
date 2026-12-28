@@ -2,6 +2,7 @@
 
 import * as v from 'valibot'
 import { vBuild } from './v-build.js'
+import { vBuildDestination } from './v-build-destination.js'
 import { vBuildEvent } from './v-build-event.js'
 import { vBuildQueueEstimate } from './v-build-queue-estimate.js'
 import { vBuildRetention } from './v-build-retention.js'
@@ -10,6 +11,7 @@ import { vVersionReleaseNotes } from './v-version-release-notes.js'
 
 export const vBuildDetailResponse = v.object({
     build: vBuild,
+    destinations: v.optional(v.array(vBuildDestination)),
     events: v.array(vBuildEvent),
     queue: v.nullish(vBuildQueueEstimate),
     release_notes: v.nullish(vVersionReleaseNotes),
