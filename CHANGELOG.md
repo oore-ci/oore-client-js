@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.70.0](https://github.com/oore-ci/oore-client-js/compare/v0.69.0...v0.70.0) (2026-12-28)
+
+
+### Features
+
+* send a build to a store, and runner join codes ([#174](https://github.com/oore-ci/oore-client-js/issues/174)) ([9206d80](https://github.com/oore-ci/oore-client-js/commit/9206d80dd954cdd594ee3468327851f5b45f9d29))
+
 ## [0.69.0](https://github.com/oore-ci/oore-client-js/compare/v0.68.0...v0.69.0) (2026-12-28)
 
 
