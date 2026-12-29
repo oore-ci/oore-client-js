@@ -93,9 +93,10 @@ export const updateProject = <ThrowOnError extends boolean = true>(options: Opti
 /**
  * Detect the app in the repository
  *
- * Reads `pubspec.yaml`, the platform folders and Oore config files on
- * the project's default branch through its source provider, so the web
- * UI can propose the app's first pipelines.
+ * Reads `pubspec.yaml`, `package.json` or the Gradle settings, the
+ * platform folders and Oore config files on the project's default
+ * branch through its source provider, so the web UI can propose the
+ * app's first pipelines.
  */
 export const detectProjectApp = <ThrowOnError extends boolean = true>(options: Options<DetectProjectAppData, ThrowOnError>): RequestResult<DetectProjectAppResponses, DetectProjectAppErrors, ThrowOnError, 'data'> => options.client.get<DetectProjectAppResponses, DetectProjectAppErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',

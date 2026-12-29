@@ -204,9 +204,10 @@ export const detectProjectAppQueryKey = (options: Options<DetectProjectAppData>)
 /**
  * Detect the app in the repository
  *
- * Reads `pubspec.yaml`, the platform folders and Oore config files on
- * the project's default branch through its source provider, so the web
- * UI can propose the app's first pipelines.
+ * Reads `pubspec.yaml`, `package.json` or the Gradle settings, the
+ * platform folders and Oore config files on the project's default
+ * branch through its source provider, so the web UI can propose the
+ * app's first pipelines.
  */
 export const detectProjectAppOptions = (options: Options<DetectProjectAppData>) => queryOptions<DetectProjectAppResponse, DetectProjectAppError, DetectProjectAppResponse, ReturnType<typeof detectProjectAppQueryKey>>({
     queryFn: async ({ queryKey, signal }) => await detectProjectApp({
@@ -221,9 +222,10 @@ export const detectProjectAppOptions = (options: Options<DetectProjectAppData>) 
 /**
  * Detect the app in the repository
  *
- * Reads `pubspec.yaml`, the platform folders and Oore config files on
- * the project's default branch through its source provider, so the web
- * UI can propose the app's first pipelines.
+ * Reads `pubspec.yaml`, `package.json` or the Gradle settings, the
+ * platform folders and Oore config files on the project's default
+ * branch through its source provider, so the web UI can propose the
+ * app's first pipelines.
  */
 export const useDetectProjectAppQuery = (options: Options<DetectProjectAppData>) => useQuery(detectProjectAppOptions(options));
 
