@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.74.0](https://github.com/oore-ci/oore-client-js/compare/v0.73.0...v0.74.0) (2026-12-29)
+
+
+### Features
+
+* **schema:** non-fatal errors from Crashlytics ([#182](https://github.com/oore-ci/oore-client-js/issues/182)) ([8f44dc2](https://github.com/oore-ci/oore-client-js/commit/8f44dc236c1d2e30af2cdd62832748ba6247b54a))
+
 ## [0.73.0](https://github.com/oore-ci/oore-client-js/compare/v0.72.0...v0.73.0) (2026-12-29)
 
 
