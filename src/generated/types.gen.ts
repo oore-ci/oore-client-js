@@ -1599,7 +1599,7 @@ export type CrashReach = {
 };
 
 /**
- * One crash, ANR or caught error of an app: what Crashlytics counts of it, over the last
+ * One crash or ANR of an app: what Crashlytics counts of it, over the last
  * 7 days, and its newest reports.
  */
 export type CrashReport = {
@@ -1705,15 +1705,10 @@ export type CrashlyticsCrashes = {
      * devices first, up to 25.
      */
     issues: Array<CrashlyticsIssue>;
-    /**
-     * The same of errors the app caught and reported, after which it went
-     * on. Absent until they were read.
-     */
-    non_fatals?: Array<CrashlyticsIssue> | null;
 };
 
 /**
- * An open crash, ANR or caught error of an app, in whichever versions it happens.
+ * An open crash or ANR of an app, in whichever versions it happens.
  */
 export type CrashlyticsIssue = {
     /**
@@ -1730,7 +1725,7 @@ export type CrashlyticsIssue = {
     first_version?: string | null;
     id: string;
     /**
-     * `crash`, `anr`, or `non_fatal`: an error the app caught and reported.
+     * `crash` or `anr`.
      */
     kind: string;
     last_seen_at?: number | null;
@@ -3171,7 +3166,7 @@ export type ListBuildsResponse = {
 
 /**
  * `GET /v1/projects/{project_id}/crashes`: the open crashes and ANRs of one
- * version, or its non-fatal errors, in the last 7 days, most devices first, up to 100.
+ * version in the last 7 days, most devices first, up to 100.
  */
 export type ListCrashesResponse = {
     crashes: Array<CrashlyticsIssue>;
@@ -11849,10 +11844,6 @@ export type ListCrashesData = {
          * Version and build, such as `2.4.0 (141)`
          */
         version: string;
-        /**
-         * List non-fatal errors instead of crashes and ANRs
-         */
-        non_fatal?: boolean;
     };
     url: '/v1/projects/{project_id}/crashes';
 };

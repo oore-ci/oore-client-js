@@ -5,6 +5,5 @@ import { vReleaseStore } from './v-release-store.js'
 
 export const vListCrashesQuery = v.object({
     store: vReleaseStore,
-    version: v.string(),
-    non_fatal: v.optional(v.boolean())
+    version: v.string()
 });
