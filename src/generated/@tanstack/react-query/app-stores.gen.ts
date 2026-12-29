@@ -11,7 +11,7 @@ export const listCrashesQueryKey = (options: Options<ListCrashesData>) => create
 /**
  * List the crashes of a version
  *
- * The open crashes and ANRs Crashlytics counted in one version in the last 7 days, most devices first. Asks Crashlytics each time. Crashes of all versions are in `GET /v1/projects/{project_id}/version-use`. Requires project read access.
+ * The open crashes and ANRs Crashlytics counted in one version in the last 7 days, most devices first. With `non_fatal=true`, the errors the app caught and reported instead. Asks Crashlytics each time. Crashes of all versions are in `GET /v1/projects/{project_id}/version-use`. Requires project read access.
  */
 export const listCrashesOptions = (options: Options<ListCrashesData>) => queryOptions<ListCrashesResponse2, ListCrashesError, ListCrashesResponse2, ReturnType<typeof listCrashesQueryKey>>({
     queryFn: async ({ queryKey, signal }) => await listCrashes({
@@ -26,7 +26,7 @@ export const listCrashesOptions = (options: Options<ListCrashesData>) => queryOp
 /**
  * List the crashes of a version
  *
- * The open crashes and ANRs Crashlytics counted in one version in the last 7 days, most devices first. Asks Crashlytics each time. Crashes of all versions are in `GET /v1/projects/{project_id}/version-use`. Requires project read access.
+ * The open crashes and ANRs Crashlytics counted in one version in the last 7 days, most devices first. With `non_fatal=true`, the errors the app caught and reported instead. Asks Crashlytics each time. Crashes of all versions are in `GET /v1/projects/{project_id}/version-use`. Requires project read access.
  */
 export const useListCrashesQuery = (options: Options<ListCrashesData>) => useQuery(listCrashesOptions(options));
 
@@ -35,7 +35,7 @@ export const getCrashQueryKey = (options: Options<GetCrashData>) => createQueryK
 /**
  * Get a crash
  *
- * One crash or ANR: how often it happened each day, in which versions, on which devices and systems, its newest reports and the stack trace of the newest one. Asks Crashlytics each time. Requires project read access.
+ * One crash, ANR or non-fatal error: how often it happened each day, in which versions, on which devices and systems, its newest reports and the stack trace of the newest one. Asks Crashlytics each time. Requires project read access.
  */
 export const getCrashOptions = (options: Options<GetCrashData>) => queryOptions<GetCrashResponse, GetCrashError, GetCrashResponse, ReturnType<typeof getCrashQueryKey>>({
     queryFn: async ({ queryKey, signal }) => await getCrash({
@@ -50,7 +50,7 @@ export const getCrashOptions = (options: Options<GetCrashData>) => queryOptions<
 /**
  * Get a crash
  *
- * One crash or ANR: how often it happened each day, in which versions, on which devices and systems, its newest reports and the stack trace of the newest one. Asks Crashlytics each time. Requires project read access.
+ * One crash, ANR or non-fatal error: how often it happened each day, in which versions, on which devices and systems, its newest reports and the stack trace of the newest one. Asks Crashlytics each time. Requires project read access.
  */
 export const useGetCrashQuery = (options: Options<GetCrashData>) => useQuery(getCrashOptions(options));
 

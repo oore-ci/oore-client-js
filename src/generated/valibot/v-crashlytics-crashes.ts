@@ -6,5 +6,6 @@ import { vCrashlyticsIssue } from './v-crashlytics-issue.js'
 export const vCrashlyticsCrashes = v.object({
     crash_free_days: v.array(v.nullable(v.number())),
     crash_free_users: v.nullish(v.number()),
-    issues: v.array(vCrashlyticsIssue)
+    issues: v.array(vCrashlyticsIssue),
+    non_fatals: v.nullish(v.array(vCrashlyticsIssue))
 });
