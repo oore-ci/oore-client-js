@@ -7,7 +7,7 @@ import type { RequestResult } from '../client/index.js'
 /**
  * List the crashes of a version
  *
- * The open crashes and ANRs Crashlytics counted in one version in the last 7 days, most devices first. Asks Crashlytics each time. Crashes of all versions are in `GET /v1/projects/{project_id}/version-use`. Requires project read access.
+ * The open crashes and ANRs Crashlytics counted in one version in the last 7 days, most devices first. With `non_fatal=true`, the errors the app caught and reported instead. Asks Crashlytics each time. Crashes of all versions are in `GET /v1/projects/{project_id}/version-use`. Requires project read access.
  */
 export const listCrashes = <ThrowOnError extends boolean = true>(options: Options<ListCrashesData, ThrowOnError>): RequestResult<ListCrashesResponses, ListCrashesErrors, ThrowOnError, 'data'> => options.client.get<ListCrashesResponses, ListCrashesErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
@@ -19,7 +19,7 @@ export const listCrashes = <ThrowOnError extends boolean = true>(options: Option
 /**
  * Get a crash
  *
- * One crash or ANR: how often it happened each day, in which versions, on which devices and systems, its newest reports and the stack trace of the newest one. Asks Crashlytics each time. Requires project read access.
+ * One crash, ANR or non-fatal error: how often it happened each day, in which versions, on which devices and systems, its newest reports and the stack trace of the newest one. Asks Crashlytics each time. Requires project read access.
  */
 export const getCrash = <ThrowOnError extends boolean = true>(options: Options<GetCrashData, ThrowOnError>): RequestResult<GetCrashResponses, GetCrashErrors, ThrowOnError, 'data'> => options.client.get<GetCrashResponses, GetCrashErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
