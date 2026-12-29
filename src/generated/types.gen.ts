@@ -201,6 +201,30 @@ export type ApiTokenSummary = {
     service_account?: boolean;
 };
 
+/**
+ * What an app is built with, as far as its build commands differ.
+ */
+export type AppFramework = 'flutter' | 'react_native' | 'expo' | 'capacitor' | 'android';
+
+/**
+ * A first build that needs no signing.
+ */
+export type AppStarter = {
+    /**
+     * The files the build leaves, as artifact patterns.
+     */
+    artifacts: Array<string>;
+    /**
+     * The command that builds the app.
+     */
+    build: string;
+    platform: BuildPlatform;
+    /**
+     * Commands that run before the build, in order.
+     */
+    prepare: Array<StarterCommand>;
+};
+
 export type AppStoreConnectKeyResponse = {
     key: AppStoreConnectKeySummary;
 };
@@ -4061,7 +4085,7 @@ export type Project = {
  */
 export type ProjectAppDetection = {
     /**
-     * The `name` in `pubspec.yaml`.
+     * The app's name in `pubspec.yaml`, `package.json` or `settings.gradle`.
      */
     app_name?: string | null;
     /**
@@ -4072,6 +4096,7 @@ export type ProjectAppDetection = {
      * The repository has a `pubspec.yaml` that depends on Flutter.
      */
     flutter: boolean;
+    framework?: null | AppFramework;
     /**
      * Platform folders found, such as `android/` and `ios/`.
      */
@@ -4080,6 +4105,10 @@ export type ProjectAppDetection = {
      * The branch or commit Oore read.
      */
     reference: string;
+    /**
+     * First builds Oore proposes for an app that is not a Flutter one.
+     */
+    starters?: Array<AppStarter>;
 };
 
 /**
@@ -5834,6 +5863,14 @@ export type StartDeviceLoginResponse = {
      * The same page with the code filled in.
      */
     verification_url_complete: string;
+};
+
+/**
+ * A command with the name logs and checks show.
+ */
+export type StarterCommand = {
+    name: string;
+    run: string;
 };
 
 /**
