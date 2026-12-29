@@ -1456,6 +1456,62 @@ export type ConfigureExternalAccessOidcResponse = {
     has_client_secret: boolean;
 };
 
+/**
+ * How often an app crashed on one store, as Crashlytics counts it.
+ */
+export type CrashlyticsCrashes = {
+    /**
+     * `crash_free_users` for each of the store's `days`.
+     */
+    crash_free_days: Array<number | null>;
+    /**
+     * The part of its devices it never crashed on in the last 7 days, 0..1.
+     */
+    crash_free_users?: number | null;
+    /**
+     * Open crashes and ANRs of the last 7 days in every version, most
+     * devices first, up to 25.
+     */
+    issues: Array<CrashlyticsIssue>;
+};
+
+/**
+ * An open crash or ANR of an app, in whichever versions it happens.
+ */
+export type CrashlyticsIssue = {
+    /**
+     * Devices it happened on in the last 7 days.
+     */
+    devices?: number | null;
+    /**
+     * Times it happened in the last 7 days.
+     */
+    events?: number | null;
+    /**
+     * The oldest and the newest version it was seen in, by name.
+     */
+    first_version?: string | null;
+    id: string;
+    /**
+     * `crash` or `anr`.
+     */
+    kind: string;
+    last_seen_at?: number | null;
+    last_version?: string | null;
+    /**
+     * Usually the error.
+     */
+    subtitle: string;
+    /**
+     * Usually the file or method it happened in.
+     */
+    title: string;
+    /**
+     * The issue in the Firebase console.
+     */
+    url?: string | null;
+};
+
 export type CreateApiTokenRequest = {
     /**
      * What the token may do. Leave out for `read` and `build`. `read` is
@@ -5730,6 +5786,7 @@ export type StoreSyncResponse = {
  * Who has each version of an app on one store.
  */
 export type StoreVersionUse = {
+    crashes?: null | CrashlyticsCrashes;
     /**
      * The UTC days of every version's `shares`, oldest first. The last one is
      * today, which is not over.
