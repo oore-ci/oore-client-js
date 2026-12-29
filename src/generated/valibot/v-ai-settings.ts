@@ -18,6 +18,7 @@ export const vAiSettings = v.object({
         v.bigint()
     ]), v.transform(x => BigInt(x)), v.minValue(BigInt('-9223372036854775808'), 'Invalid value: Expected int64 to be >= -9223372036854775808'), v.maxValue(BigInt('9223372036854775807'), 'Invalid value: Expected int64 to be <= 9223372036854775807')),
     enabled: v.boolean(),
+    explain_crashes: v.optional(v.boolean()),
     has_api_key: v.boolean(),
     model: v.string(),
     provider: vAiProvider,

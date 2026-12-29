@@ -750,7 +750,7 @@ export const useScheduleSubmissionMutation = (mutationOptions?: Partial<Omit<Use
 export const getStoreVitalsQueryKey = (options?: Options<GetStoreVitalsData>) => createQueryKey('getStoreVitals', options, false, ['Releases']);
 
 /**
- * Get store vitals
+ * Get crash rates and other store vitals
  *
  * Google Play crash and ANR rates with top issues and rates per app
  * version, and App Store hang rate and launch time, for every app the caller's projects released to a
@@ -768,7 +768,7 @@ export const getStoreVitalsOptions = (options: Options<GetStoreVitalsData>) => q
 });
 
 /**
- * Get store vitals
+ * Get crash rates and other store vitals
  *
  * Google Play crash and ANR rates with top issues and rates per app
  * version, and App Store hang rate and launch time, for every app the caller's projects released to a
