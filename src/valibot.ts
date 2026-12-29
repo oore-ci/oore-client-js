@@ -84,6 +84,8 @@ export { vCompleteArtifactResponse } from './generated/valibot/v-complete-artifa
 export { vConcurrencyPolicy } from './generated/valibot/v-concurrency-policy.js'
 export { vConfigureExternalAccessOidcRequest } from './generated/valibot/v-configure-external-access-oidc-request.js'
 export { vConfigureExternalAccessOidcResponse } from './generated/valibot/v-configure-external-access-oidc-response.js'
+export { vCrashlyticsIssue } from './generated/valibot/v-crashlytics-issue.js'
+export { vCrashlyticsCrashes } from './generated/valibot/v-crashlytics-crashes.js'
 export { vCreateAppStoreConnectKeyRequest } from './generated/valibot/v-create-app-store-connect-key-request.js'
 export { vCreateArtifactRequest } from './generated/valibot/v-create-artifact-request.js'
 export { vCreateArtifactResponse } from './generated/valibot/v-create-artifact-response.js'
