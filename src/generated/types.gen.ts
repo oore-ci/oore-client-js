@@ -53,6 +53,11 @@ export type AiSettings = {
      * Off until the owner turns it on. While off, nothing is sent anywhere.
      */
     enabled: boolean;
+    /**
+     * Let people have crashes from Firebase explained too. Off until the
+     * owner turns it on. A crash is sent only when someone asks.
+     */
+    explain_crashes?: boolean;
     has_api_key: boolean;
     /**
      * Model ID, such as `claude-opus-5-5`.
@@ -1457,6 +1462,233 @@ export type ConfigureExternalAccessOidcResponse = {
 };
 
 /**
+ * Everything one device reported about a crash.
+ */
+export type CrashEvent = {
+    /**
+     * Such as `arm64`.
+     */
+    architecture?: string | null;
+    event: CrashEventSummary;
+    /**
+     * Bytes.
+     */
+    memory_free?: number | null;
+    memory_used?: number | null;
+    /**
+     * The device is jailbroken or rooted.
+     */
+    modified_system?: boolean;
+    /**
+     * `portrait` or `landscape`.
+     */
+    orientation?: string | null;
+    /**
+     * `foreground` or `background`, as the app said it.
+     */
+    process_state?: string | null;
+    session?: null | CrashSession;
+    storage_free?: number | null;
+    storage_used?: number | null;
+    /**
+     * The exceptions first, then the threads that crashed or are blamed,
+     * then the other threads.
+     */
+    traces: Array<CrashTrace>;
+};
+
+/**
+ * One report of a crash, from one device.
+ */
+export type CrashEventSummary = {
+    at?: number | null;
+    device: string;
+    id: string;
+    /**
+     * Such as `Android (14)`.
+     */
+    system: string;
+    /**
+     * Such as `2.4.0 (141)`.
+     */
+    version: string;
+};
+
+/**
+ * A language model's explanation of a crash and how to fix it, written from
+ * its stack trace and where it happens. The text is model-written: check it
+ * before acting on it. `cause` and `fix_steps` may hold `backticks` around
+ * code.
+ */
+export type CrashExplanation = {
+    /**
+     * Why, in a few sentences. Set when `ready`.
+     */
+    cause?: string | null;
+    confidence?: null | ExplanationConfidence;
+    crash_id: string;
+    error?: null | ExplanationError;
+    /**
+     * A short example of the fix. The model has not seen the app's code.
+     */
+    example?: string | null;
+    finished_at?: number | null;
+    /**
+     * What to do about it, in order. May be empty.
+     */
+    fix_steps?: Array<string>;
+    model: string;
+    provider: AiProvider;
+    /**
+     * The lines of the stack trace it rests on, exactly as sent.
+     */
+    relevant_lines?: Array<string>;
+    requested_at: number;
+    /**
+     * User ID of who asked.
+     */
+    requested_by?: string | null;
+    status: ExplanationStatus;
+    /**
+     * One sentence: what goes wrong. Set when `ready`.
+     */
+    summary?: string | null;
+};
+
+/**
+ * One call in a stack, the innermost first.
+ */
+export type CrashFrame = {
+    /**
+     * The frame Crashlytics sees the fault in.
+     */
+    blamed?: boolean;
+    file?: string | null;
+    /**
+     * The library it is in.
+     */
+    library?: string | null;
+    line?: number | null;
+    /**
+     * The app's own code, not a library's or the system's.
+     */
+    own?: boolean;
+    symbol: string;
+};
+
+export type CrashKey = {
+    name: string;
+    value: string;
+};
+
+export type CrashMoment = {
+    at?: number | null;
+    text: string;
+};
+
+/**
+ * How often a crash happened on a day, in a version or on a kind of device.
+ */
+export type CrashReach = {
+    /**
+     * Devices it happened on; approximate.
+     */
+    devices?: number | null;
+    events?: number | null;
+    name: string;
+};
+
+/**
+ * One crash or ANR of an app: what Crashlytics counts of it, over the last
+ * 7 days, and its newest reports.
+ */
+export type CrashReport = {
+    /**
+     * Each of the last 7 UTC days, oldest first. The last one is today,
+     * which is not over.
+     */
+    days: Array<CrashReach>;
+    devices: Array<CrashReach>;
+    /**
+     * The newest reports, up to 50. Of a frequent crash Google keeps a part.
+     */
+    events: Array<CrashEventSummary>;
+    first_seen_at?: number | null;
+    issue: CrashlyticsIssue;
+    /**
+     * What Crashlytics noticed: `early` (soon after the app starts),
+     * `fresh`, `regressed` (closed before, and back) or `repetitive` (often
+     * on the same device).
+     */
+    signals: Array<string>;
+    /**
+     * The stack trace of the newest report as text. Email addresses, long
+     * numbers, tokens and what follows `?` in links are taken out of its
+     * messages. An AI explanation is written from this text.
+     */
+    stack_trace?: string | null;
+    /**
+     * `open`, `closed` or `muted` in Crashlytics.
+     */
+    state: string;
+    systems: Array<CrashReach>;
+    /**
+     * The versions it happened in, whichever version was asked for. Named as
+     * `version` takes them, such as `2.4.0 (141)`.
+     */
+    versions: Array<CrashReach>;
+};
+
+/**
+ * What an app recorded before it crashed. It can name a person.
+ */
+export type CrashSession = {
+    /**
+     * Analytics events, oldest first.
+     */
+    breadcrumbs: Array<CrashMoment>;
+    /**
+     * The app's custom keys.
+     */
+    keys: Array<CrashKey>;
+    /**
+     * Log lines, oldest first.
+     */
+    logs: Array<CrashMoment>;
+    /**
+     * The ID the app gave its user.
+     */
+    user_id?: string | null;
+};
+
+/**
+ * The stack of an exception, an error or a thread.
+ */
+export type CrashTrace = {
+    /**
+     * Where it crashed, or where Crashlytics sees the fault.
+     */
+    blamed?: boolean;
+    /**
+     * The exception before this one was thrown because of it.
+     */
+    caused_previous?: boolean;
+    frames: Array<CrashFrame>;
+    /**
+     * `exception` or `thread`.
+     */
+    kind: string;
+    /**
+     * What the exception said.
+     */
+    message: string;
+    /**
+     * The exception, or the thread's name.
+     */
+    title: string;
+};
+
+/**
  * How often an app crashed on one store, as Crashlytics counts it.
  */
 export type CrashlyticsCrashes = {
@@ -2268,6 +2500,17 @@ export type ExplainBuildRequest = {
 };
 
 /**
+ * `POST /v1/projects/{project_id}/crashes/{crash_id}/explanation`.
+ */
+export type ExplainCrashRequest = {
+    /**
+     * Write a new explanation even when one exists. Ignored for one written
+     * in the last 5 minutes.
+     */
+    refresh?: boolean;
+};
+
+/**
  * How sure the model is of its explanation. New values may be added.
  */
 export type ExplanationConfidence = 'high' | 'medium' | 'low';
@@ -2919,6 +3162,14 @@ export type ListBuildSharesResponse = {
 export type ListBuildsResponse = {
     builds: Array<Build>;
     total: number;
+};
+
+/**
+ * `GET /v1/projects/{project_id}/crashes`: the open crashes and ANRs of one
+ * version in the last 7 days, most devices first, up to 100.
+ */
+export type ListCrashesResponse = {
+    crashes: Array<CrashlyticsIssue>;
 };
 
 export type ListCredentialsResponse = {
@@ -6106,6 +6357,7 @@ export type UpdateAiSettingsRequest = {
     auto_explain?: boolean | null;
     base_url?: string | null;
     enabled?: boolean | null;
+    explain_crashes?: boolean | null;
     model?: string | null;
     provider?: null | AiProvider;
 };
@@ -11574,6 +11826,256 @@ export type PreviewBuildChangelogResponses = {
 };
 
 export type PreviewBuildChangelogResponse = PreviewBuildChangelogResponses[keyof PreviewBuildChangelogResponses];
+
+export type ListCrashesData = {
+    body?: never;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+    };
+    query: {
+        /**
+         * Whose phones: `google_play` or `app_store`
+         */
+        store: ReleaseStore;
+        /**
+         * Version and build, such as `2.4.0 (141)`
+         */
+        version: string;
+    };
+    url: '/v1/projects/{project_id}/crashes';
+};
+
+export type ListCrashesErrors = {
+    /**
+     * App or crash not found
+     */
+    404: ApiError;
+    /**
+     * The app is not connected to Firebase on this store (`firebase_not_connected`)
+     */
+    409: ApiError;
+    /**
+     * Crashlytics did not answer or refused (`crashlytics_unavailable`)
+     */
+    502: ApiError;
+};
+
+export type ListCrashesError = ListCrashesErrors[keyof ListCrashesErrors];
+
+export type ListCrashesResponses = {
+    /**
+     * Crashes
+     */
+    200: ListCrashesResponse;
+};
+
+export type ListCrashesResponse2 = ListCrashesResponses[keyof ListCrashesResponses];
+
+export type GetCrashData = {
+    body?: never;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+        /**
+         * Crash ID, as Crashlytics names it
+         */
+        crash_id: string;
+    };
+    query: {
+        /**
+         * Whose phones: `google_play` or `app_store`
+         */
+        store: ReleaseStore;
+        /**
+         * Only count this version, such as `2.4.0 (141)`
+         */
+        version?: string;
+    };
+    url: '/v1/projects/{project_id}/crashes/{crash_id}';
+};
+
+export type GetCrashErrors = {
+    /**
+     * App or crash not found
+     */
+    404: ApiError;
+    /**
+     * The app is not connected to Firebase on this store (`firebase_not_connected`)
+     */
+    409: ApiError;
+    /**
+     * Crashlytics did not answer or refused (`crashlytics_unavailable`)
+     */
+    502: ApiError;
+};
+
+export type GetCrashError = GetCrashErrors[keyof GetCrashErrors];
+
+export type GetCrashResponses = {
+    /**
+     * Crash
+     */
+    200: CrashReport;
+};
+
+export type GetCrashResponse = GetCrashResponses[keyof GetCrashResponses];
+
+export type GetCrashEventData = {
+    body?: never;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+        /**
+         * Crash ID, as Crashlytics names it
+         */
+        crash_id: string;
+        /**
+         * Report ID, from the crash's `events`
+         */
+        event_id: string;
+    };
+    query: {
+        /**
+         * Whose phones: `google_play` or `app_store`
+         */
+        store: ReleaseStore;
+    };
+    url: '/v1/projects/{project_id}/crashes/{crash_id}/events/{event_id}';
+};
+
+export type GetCrashEventErrors = {
+    /**
+     * App or crash not found
+     */
+    404: ApiError;
+    /**
+     * The app is not connected to Firebase on this store (`firebase_not_connected`)
+     */
+    409: ApiError;
+    /**
+     * Crashlytics did not answer or refused (`crashlytics_unavailable`)
+     */
+    502: ApiError;
+};
+
+export type GetCrashEventError = GetCrashEventErrors[keyof GetCrashEventErrors];
+
+export type GetCrashEventResponses = {
+    /**
+     * Report
+     */
+    200: CrashEvent;
+};
+
+export type GetCrashEventResponse = GetCrashEventResponses[keyof GetCrashEventResponses];
+
+export type GetCrashExplanationData = {
+    body?: never;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+        /**
+         * Crash ID, as Crashlytics names it
+         */
+        crash_id: string;
+    };
+    query: {
+        /**
+         * Whose phones: `google_play` or `app_store`
+         */
+        store: ReleaseStore;
+    };
+    url: '/v1/projects/{project_id}/crashes/{crash_id}/explanation';
+};
+
+export type GetCrashExplanationErrors = {
+    /**
+     * App not found, or the crash was never explained (`explanation_not_found`)
+     */
+    404: ApiError;
+};
+
+export type GetCrashExplanationError = GetCrashExplanationErrors[keyof GetCrashExplanationErrors];
+
+export type GetCrashExplanationResponses = {
+    /**
+     * Explanation
+     */
+    200: CrashExplanation;
+};
+
+export type GetCrashExplanationResponse = GetCrashExplanationResponses[keyof GetCrashExplanationResponses];
+
+export type ExplainCrashData = {
+    /**
+     * Optional
+     */
+    body?: null | ExplainCrashRequest;
+    path: {
+        /**
+         * App ID
+         */
+        project_id: string;
+        /**
+         * Crash ID, as Crashlytics names it
+         */
+        crash_id: string;
+    };
+    query: {
+        /**
+         * Whose phones: `google_play` or `app_store`
+         */
+        store: ReleaseStore;
+    };
+    url: '/v1/projects/{project_id}/crashes/{crash_id}/explanation';
+};
+
+export type ExplainCrashErrors = {
+    /**
+     * Not allowed to run builds in this app
+     */
+    403: ApiError;
+    /**
+     * App or crash not found
+     */
+    404: ApiError;
+    /**
+     * AI explanations are off (`ai_not_enabled`), Google keeps no stack trace (`crash_without_trace`), or the app is not connected to Firebase (`firebase_not_connected`)
+     */
+    409: ApiError;
+    /**
+     * The instance's daily limit of model calls is reached (`ai_limit_reached`)
+     */
+    429: ApiError;
+    /**
+     * Crashlytics did not answer or refused (`crashlytics_unavailable`)
+     */
+    502: ApiError;
+};
+
+export type ExplainCrashError = ExplainCrashErrors[keyof ExplainCrashErrors];
+
+export type ExplainCrashResponses = {
+    /**
+     * Stored explanation
+     */
+    200: CrashExplanation;
+    /**
+     * Being written
+     */
+    202: CrashExplanation;
+};
+
+export type ExplainCrashResponse = ExplainCrashResponses[keyof ExplainCrashResponses];
 
 export type ListProjectCredentialsData = {
     body?: never;

@@ -8,6 +8,7 @@ export const vUpdateAiSettingsRequest = v.object({
     auto_explain: v.nullish(v.boolean()),
     base_url: v.nullish(v.string()),
     enabled: v.nullish(v.boolean()),
+    explain_crashes: v.nullish(v.boolean()),
     model: v.nullish(v.string()),
     provider: v.nullish(vAiProvider)
 });
