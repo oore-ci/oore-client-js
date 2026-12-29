@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.72.0](https://github.com/oore-ci/oore-client-js/compare/v0.71.0...v0.72.0) (2026-12-29)
+
+
+### Features
+
+* **schema:** crash-free rates and top crashes from Crashlytics ([#178](https://github.com/oore-ci/oore-client-js/issues/178)) ([5019522](https://github.com/oore-ci/oore-client-js/commit/50195229f75807a4c46a5ef2893efb41efe55411))
+
 ## [0.71.0](https://github.com/oore-ci/oore-client-js/compare/v0.70.0...v0.71.0) (2026-12-28)
 
 
