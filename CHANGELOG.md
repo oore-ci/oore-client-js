@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.75.0](https://github.com/oore-ci/oore-client-js/compare/v0.74.0...v0.75.0) (2026-12-29)
+
+
+### Features
+
+* **schema:** app framework and first builds in app detection ([#185](https://github.com/oore-ci/oore-client-js/issues/185)) ([e3be603](https://github.com/oore-ci/oore-client-js/commit/e3be6030b645d50dfeec648831c456771b8e8510))
+
 ## [0.74.0](https://github.com/oore-ci/oore-client-js/compare/v0.73.0...v0.74.0) (2026-12-29)
 
 
