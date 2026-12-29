@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.73.0](https://github.com/oore-ci/oore-client-js/compare/v0.72.0...v0.73.0) (2026-12-29)
+
+
+### Features
+
+* **schema:** crashes from Crashlytics and their AI explanations ([#180](https://github.com/oore-ci/oore-client-js/issues/180)) ([d470214](https://github.com/oore-ci/oore-client-js/commit/d470214501ea58616f429e7453d8473dac609131))
+
 ## [0.72.0](https://github.com/oore-ci/oore-client-js/compare/v0.71.0...v0.72.0) (2026-12-29)
 
 
