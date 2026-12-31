@@ -142,6 +142,7 @@ export type ApiError = {
      * What to do next, in plain words, when Oore knows.
      */
     hint?: string | null;
+    needs_ability?: null | TokenAbility;
     /**
      * Whether sending the same request again later may succeed.
      */
@@ -187,6 +188,11 @@ export type ApiTokenSummary = {
      */
     issued_by_email?: string | null;
     last_used_at?: number | null;
+    /**
+     * Whether an app got it by signing in to the MCP server, so it works
+     * only there.
+     */
+    mcp_only?: boolean;
     name: string;
     prefix: string;
     /**
@@ -2215,6 +2221,51 @@ export type CredentialUse = {
     project_id: string;
     project_name: string;
     purpose: CredentialPurpose;
+};
+
+/**
+ * The API token a request was sent with, as `GET /v1/users/me` describes it.
+ * It never holds the token itself.
+ */
+export type CurrentToken = {
+    abilities: Array<TokenAbility>;
+    /**
+     * Whether `abilities` was chosen when the token was made, rather than
+     * implied by its role. Release tools over MCP need that.
+     */
+    abilities_chosen: boolean;
+    /**
+     * Abilities whose calls wait for a person to approve them.
+     */
+    approval_abilities: Array<TokenAbility>;
+    /**
+     * The apps the token is limited to. Empty means every app its owner
+     * reaches.
+     */
+    apps: Array<CurrentTokenApp>;
+    /**
+     * Unix time the token stops working. Left out when it never does.
+     */
+    expires_at?: number | null;
+    id: string;
+    /**
+     * Whether an app got it by signing in to the MCP server, so it works
+     * only there.
+     */
+    mcp_only: boolean;
+    name: string;
+    /**
+     * The role the token acts with, which can be below its owner's.
+     */
+    role: UserRole;
+};
+
+export type CurrentTokenApp = {
+    id: string;
+    /**
+     * Left out when the app is gone or the token's owner left it.
+     */
+    name?: string | null;
 };
 
 export type DeleteNotificationChannelResponse = {
@@ -5619,6 +5670,8 @@ export type SetupTrustedProxyConfigureResponse = {
     state: SetupState;
 };
 
+export type SignedInWith = 'session' | 'api_token';
+
 /**
  * A named signing identity. Key material is never returned.
  */
@@ -6814,6 +6867,8 @@ export type User = {
 export type UserKind = 'person' | 'service';
 
 export type UserProfileResponse = {
+    signed_in_with?: null | SignedInWith;
+    token?: null | CurrentToken;
     user: User;
 };
 
