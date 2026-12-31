@@ -9,6 +9,7 @@ export const vProjectGooglePlayConnection = v.object({
     credential_id: v.nullish(v.string()),
     last_check: v.nullish(vGooglePlayCredentialsTestResponse),
     package_name: v.nullish(v.string()),
+    reports_bucket: v.nullish(v.string()),
     service_account_secret: v.string(),
     service_account_secret_present: v.boolean(),
     shared: v.boolean(),

@@ -4275,6 +4275,11 @@ export type ProjectGooglePlayConnection = {
     last_check?: null | GooglePlayCredentialsTestResponse;
     package_name?: string | null;
     /**
+     * The Cloud Storage bucket with the developer account's monthly reports,
+     * read for the devices that have each version installed.
+     */
+    reports_bucket?: string | null;
+    /**
      * Name of the secret holding the service account JSON key.
      */
     service_account_secret: string;
@@ -5917,6 +5922,7 @@ export type StoreAppVitals = {
      * Why the last read failed, such as missing credentials or access.
      */
     error?: string | null;
+    installs?: null | StoreInstalls;
     /**
      * The issues that reached the most people in the last 28 days. Google
      * Play only.
@@ -5969,6 +5975,27 @@ export type StoreErrorIssue = {
      */
     url?: string | null;
     users: number;
+};
+
+/**
+ * How many devices have the app installed, from Google Play's monthly
+ * reports. They are three to seven days behind.
+ */
+export type StoreInstalls = {
+    /**
+     * The last 14 days counted, `YYYY-MM-DD`, oldest first. Empty until a
+     * report has been read.
+     */
+    days: Array<string>;
+    /**
+     * Devices with any version on the newest of `days`.
+     */
+    devices?: number | null;
+    problem?: null | StoreProblem;
+    /**
+     * The 20 versions on most devices and the newest one, newest first.
+     */
+    versions: Array<StoreVersionInstalls>;
 };
 
 /**
@@ -6073,6 +6100,26 @@ export type StoreSyncResponse = {
      * Apps that could not be read, with why.
      */
     errors: Array<string>;
+};
+
+/**
+ * How many devices have one app version installed.
+ */
+export type StoreVersionInstalls = {
+    /**
+     * Devices that have it on the newest day and were on in the 30 days
+     * before.
+     */
+    devices: number;
+    /**
+     * Its part of all devices with the app, for each of `days`, 0..1.
+     */
+    shares: Array<number | null>;
+    version_code: number;
+    /**
+     * Known when a build or release of the app has this version code.
+     */
+    version_name?: string | null;
 };
 
 /**
@@ -6624,6 +6671,12 @@ export type UpdateProjectGooglePlayConnectionRequest = {
      */
     credential_id?: string | null;
     package_name?: string | null;
+    /**
+     * The bucket with the developer account's monthly reports, as Play
+     * Console copies it (`gs://pubsite_prod_rev_…`). Omitted keeps the one
+     * that is saved; empty forgets it.
+     */
+    reports_bucket?: string | null;
     /**
      * Name of the secret with the service account key: the app's own before
      * a shared one. Not needed with `credential_id`.

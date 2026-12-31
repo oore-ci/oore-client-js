@@ -752,8 +752,8 @@ export const getStoreVitalsQueryKey = (options?: Options<GetStoreVitalsData>) =>
 /**
  * Get crash rates and other store vitals
  *
- * Google Play crash and ANR rates with top issues and rates per app
- * version, and App Store hang rate and launch time, for every app the caller's projects released to a
+ * Google Play crash and ANR rates with top issues, rates per app version
+ * and the devices that have each version installed, and App Store hang rate and launch time, for every app the caller's projects released to a
  * store. The daemon reads the stores every few hours with the projects'
  * publishing credentials and serves its latest copy.
  */
@@ -770,8 +770,8 @@ export const getStoreVitalsOptions = (options: Options<GetStoreVitalsData>) => q
 /**
  * Get crash rates and other store vitals
  *
- * Google Play crash and ANR rates with top issues and rates per app
- * version, and App Store hang rate and launch time, for every app the caller's projects released to a
+ * Google Play crash and ANR rates with top issues, rates per app version
+ * and the devices that have each version installed, and App Store hang rate and launch time, for every app the caller's projects released to a
  * store. The daemon reads the stores every few hours with the projects'
  * publishing credentials and serves its latest copy.
  */
