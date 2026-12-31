@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.76.0](https://github.com/oore-ci/oore-client-js/compare/v0.75.0...v0.76.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* **schema:** drop config_path_explicit from pipelines ([#188](https://github.com/oore-ci/oore-client-js/issues/188))
+
+### Features
+
+* add installed devices per version ([#189](https://github.com/oore-ci/oore-client-js/issues/189)) ([84ac03b](https://github.com/oore-ci/oore-client-js/commit/84ac03bb301bbd58ec0e24878e4b02fa02dd9e87))
+* **schema:** drop config_path_explicit from pipelines ([#188](https://github.com/oore-ci/oore-client-js/issues/188)) ([8058ce7](https://github.com/oore-ci/oore-client-js/commit/8058ce7bc41a3b760c572b58db3e3d2c79ecf20b))
+* **schema:** what a token may do, and the ability a refusal names ([b035db6](https://github.com/oore-ci/oore-client-js/commit/b035db6fc47918046b51a5a94bd876beade9c1bb))
+
 ## [0.75.0](https://github.com/oore-ci/oore-client-js/compare/v0.74.0...v0.75.0) (2026-12-29)
 
 

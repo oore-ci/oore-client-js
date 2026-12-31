@@ -1,6 +1,6 @@
 {
   "name": "@oore/client",
-  "version": "0.75.0",
+  "version": "0.76.0",
   "description": "Typed, tree-shakeable client for the Oore API",
   "type": "module",
   "sideEffects": false,
