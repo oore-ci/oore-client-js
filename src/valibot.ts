@@ -445,6 +445,8 @@ export { vRunnerRehearsalReportResponse } from './generated/valibot/v-runner-reh
 export { vStoreReadinessResponse } from './generated/valibot/v-store-readiness-response.js'
 export { vStoreSyncRequest } from './generated/valibot/v-store-sync-request.js'
 export { vStoreSyncResponse } from './generated/valibot/v-store-sync-response.js'
+export { vStoreVersionInstalls } from './generated/valibot/v-store-version-installs.js'
+export { vStoreInstalls } from './generated/valibot/v-store-installs.js'
 export { vStoreVersionVitals } from './generated/valibot/v-store-version-vitals.js'
 export { vStoreVitalKind } from './generated/valibot/v-store-vital-kind.js'
 export { vStoreVitalPoint } from './generated/valibot/v-store-vital-point.js'
