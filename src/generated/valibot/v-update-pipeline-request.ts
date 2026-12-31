@@ -11,7 +11,6 @@ export const vUpdatePipelineRequest = v.object({
     approval: v.nullish(vApprovalPolicy),
     concurrency: v.nullish(vConcurrencyPolicy),
     config_path: v.nullish(v.string()),
-    config_path_explicit: v.nullish(v.boolean()),
     enabled: v.nullish(v.boolean()),
     execution_config: v.nullish(vPipelineExecutionConfig),
     name: v.nullish(v.string()),
