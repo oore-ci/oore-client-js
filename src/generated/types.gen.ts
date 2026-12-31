@@ -1988,12 +1988,6 @@ export type CreatePipelineRequest = {
     approval?: null | ApprovalPolicy;
     concurrency?: null | ConcurrencyPolicy;
     config_path?: string | null;
-    /**
-     * Deprecated and ignored: `config_path` always names the file.
-     *
-     * @deprecated
-     */
-    config_path_explicit?: boolean | null;
     execution_config?: null | PipelineExecutionConfig;
     name: string;
     size_budget?: null | SizeBudget;
@@ -3709,12 +3703,6 @@ export type Pipeline = {
      * `.oore.yaml` and missing, a legacy `.oore.yml` is read instead.
      */
     config_path: string;
-    /**
-     * Deprecated: always true. `config_path` always names the file.
-     *
-     * @deprecated
-     */
-    config_path_explicit: boolean;
     created_at: number;
     enabled: boolean;
     execution_config: PipelineExecutionConfig;
@@ -6537,12 +6525,6 @@ export type UpdatePipelineRequest = {
     approval?: null | ApprovalPolicy;
     concurrency?: null | ConcurrencyPolicy;
     config_path?: string | null;
-    /**
-     * Deprecated and ignored: `config_path` always names the file.
-     *
-     * @deprecated
-     */
-    config_path_explicit?: boolean | null;
     enabled?: boolean | null;
     execution_config?: null | PipelineExecutionConfig;
     name?: string | null;
@@ -6802,12 +6784,6 @@ export type ValidatePipelineRequest = {
     approval?: null | ApprovalPolicy;
     concurrency?: null | ConcurrencyPolicy;
     config_path?: string | null;
-    /**
-     * Deprecated and ignored: `config_path` always names the file.
-     *
-     * @deprecated
-     */
-    config_path_explicit?: boolean | null;
     execution_config?: null | PipelineExecutionConfig;
     repository_yaml?: string | null;
     size_budget?: null | SizeBudget;

@@ -12,7 +12,6 @@ export const vPipeline = v.object({
     approval: vApprovalPolicy,
     concurrency: vConcurrencyPolicy,
     config_path: v.string(),
-    config_path_explicit: v.boolean(),
     created_at: v.pipe(v.union([
         v.number(),
         v.string(),
