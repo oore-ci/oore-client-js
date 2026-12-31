@@ -2,6 +2,7 @@
 
 import * as v from 'valibot'
 import { vApiErrorField } from './v-api-error-field.js'
+import { vTokenAbility } from './v-token-ability.js'
 
 export const vApiError = v.object({
     code: v.string(),
@@ -9,5 +10,6 @@ export const vApiError = v.object({
     error: v.string(),
     fields: v.nullish(v.array(vApiErrorField)),
     hint: v.nullish(v.string()),
+    needs_ability: v.nullish(vTokenAbility),
     retryable: v.nullish(v.boolean())
 });

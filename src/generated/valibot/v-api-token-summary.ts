@@ -29,6 +29,7 @@ export const vApiTokenSummary = v.object({
         v.string(),
         v.bigint()
     ]), v.transform(x => BigInt(x)), v.minValue(BigInt('-9223372036854775808'), 'Invalid value: Expected int64 to be >= -9223372036854775808'), v.maxValue(BigInt('9223372036854775807'), 'Invalid value: Expected int64 to be <= 9223372036854775807'))),
+    mcp_only: v.optional(v.boolean()),
     name: v.string(),
     prefix: v.string(),
     project_ids: v.optional(v.array(v.string())),
