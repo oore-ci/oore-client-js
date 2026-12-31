@@ -1,7 +1,7 @@
 # @oore/client
 
 The TypeScript client for the Oore API, generated from the OpenAPI spec in
-oore-ci/oore (`contracts/openapi.json`), plus hand-written helpers.
+karyalabs/oore (`contracts/openapi.json`), plus hand-written helpers.
 
 ## Commands
 

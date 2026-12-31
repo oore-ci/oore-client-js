@@ -4,7 +4,7 @@ interface GitHubRelease {
   published_at: string | null
 }
 
-const SOURCE_REPOSITORY = 'oore-ci/oore'
+const SOURCE_REPOSITORY = 'karyalabs/oore'
 // The newest published Oore release, in any channel. Its spec holds
 // only operations that a released server serves. docs.oore.build tracks
 // stable only and blocks GitHub-hosted runners, so it is not used.
