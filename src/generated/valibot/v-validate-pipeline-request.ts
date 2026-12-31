@@ -11,7 +11,6 @@ export const vValidatePipelineRequest = v.object({
     approval: v.nullish(vApprovalPolicy),
     concurrency: v.nullish(vConcurrencyPolicy),
     config_path: v.nullish(v.string()),
-    config_path_explicit: v.nullish(v.boolean()),
     execution_config: v.nullish(vPipelineExecutionConfig),
     repository_yaml: v.nullish(v.string()),
     size_budget: v.nullish(vSizeBudget),
