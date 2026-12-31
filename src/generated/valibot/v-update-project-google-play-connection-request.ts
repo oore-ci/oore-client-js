@@ -5,6 +5,7 @@ import * as v from 'valibot'
 export const vUpdateProjectGooglePlayConnectionRequest = v.strictObject({
     credential_id: v.nullish(v.string()),
     package_name: v.nullish(v.string()),
+    reports_bucket: v.nullish(v.string()),
     service_account_secret: v.nullish(v.string()),
     turn_on_uploads: v.nullish(v.boolean())
 });

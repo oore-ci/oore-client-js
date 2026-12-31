@@ -3,6 +3,7 @@
 import * as v from 'valibot'
 import { vReleaseStore } from './v-release-store.js'
 import { vStoreErrorIssue } from './v-store-error-issue.js'
+import { vStoreInstalls } from './v-store-installs.js'
 import { vStoreReadStatus } from './v-store-read-status.js'
 import { vStoreVersionVitals } from './v-store-version-vitals.js'
 import { vStoreVital } from './v-store-vital.js'
@@ -10,6 +11,7 @@ import { vStoreVital } from './v-store-vital.js'
 export const vStoreAppVitals = v.object({
     app_identifier: v.string(),
     error: v.nullish(v.string()),
+    installs: v.nullish(vStoreInstalls),
     issues: v.array(vStoreErrorIssue),
     project_id: v.string(),
     project_name: v.string(),
