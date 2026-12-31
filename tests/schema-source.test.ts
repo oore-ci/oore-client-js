@@ -1,14 +1,14 @@
 import { expect, test } from 'bun:test'
 import { fetchSchema } from '../scripts/schema-source'
 
-const base = 'https://raw.githubusercontent.com/oore-ci/oore/v1'
+const base = 'https://raw.githubusercontent.com/karyalabs/oore/v1'
 const current = `${base}/contracts/openapi.json`
 
 async function resolve(status: number, override?: string) {
   const paths: string[] = []
   const result = await fetchSchema(override, async (url) => {
     if (
-      url === 'https://api.github.com/repos/oore-ci/oore/releases?per_page=100'
+      url === 'https://api.github.com/repos/karyalabs/oore/releases?per_page=100'
     ) {
       return Response.json([
         { tag_name: 'draft', draft: true, published_at: '2026-12-03' },

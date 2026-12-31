@@ -56,7 +56,7 @@ if (packageJson.private === true || packageJson.publishConfig?.access !== 'publi
 }
 if (
   packageJson.repository?.url !==
-  'git+https://github.com/oore-ci/oore-client-js.git'
+  'git+https://github.com/karyalabs/oore-client-js.git'
 ) {
   throw new Error('The package repository must match npm trusted publishing')
 }

@@ -10,12 +10,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oore-ci/oore-client-js.git"
+    "url": "git+https://github.com/karyalabs/oore-client-js.git"
   },
   "bugs": {
-    "url": "https://github.com/oore-ci/oore-client-js/issues"
+    "url": "https://github.com/karyalabs/oore-client-js/issues"
   },
-  "homepage": "https://github.com/oore-ci/oore-client-js#readme",
+  "homepage": "https://github.com/karyalabs/oore-client-js#readme",
   "publishConfig": {
     "access": "public"
   },
