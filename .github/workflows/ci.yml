@@ -14,14 +14,14 @@ permissions:
 
 concurrency:
   group: ci-${{ github.event_name == 'push' && github.sha || github.ref }}
-  # A newer push replaces a pull request's run, never the run of a commit on main.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # A newer run replaces an older one, but never that of a commit on main.
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
   check:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
-    # Four times what it takes, so that a slower check is noticed.
+    # Far more than it takes, so that a slower check is noticed.
     timeout-minutes: 5
     steps:
       - name: Check out repository
