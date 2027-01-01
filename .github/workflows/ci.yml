@@ -4,6 +4,7 @@ on:
   pull_request:
     # Drafts are skipped below, so marking a PR ready must start a run.
     types: [opened, synchronize, reopened, ready_for_review]
+  merge_group:
   push:
     branches: [main]
   workflow_dispatch:
@@ -11,15 +12,17 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same PR or branch supersedes the running check.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name == 'push' && github.sha || github.ref }}
+  # A newer run replaces an older one, but never that of a commit on main.
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
   check:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    # Far more than it takes, so that a slower check is noticed.
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
